@@ -1,0 +1,699 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:uipath="http://uipath.org/schema/bpmn" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="x-uipath-initial-diagram" targetNamespace="http://www.omg.org/spec/BPMN/20100524/MODEL" exporter="UiPath Studio Web (https://uipath.com)" exporterVersion="b843c3d2">
+  <bpmn:process id="Process_Meridian" name="Meridian Unified Decisioning Pipeline">
+    <bpmn:extensionElements>
+      <uipath:variables version="v1">
+        <uipath:inputOutput id="p_fileUrl" name="FileURL" type="string" elementId="Process_Meridian" default="=vars.trig.URL" custom="true" />
+        <uipath:inputOutput id="trig_id" name="ID" type="string" elementId="Event_FileUploaded" />
+        <uipath:inputOutput id="trig" name="response" type="jsonSchema" elementId="Event_FileUploaded"><![CDATA[{"$schema":"http://json-schema.org/draft-07/schema#","type":"object","properties":{"ParentID":{"type":"string"},"URL":{"type":"string"},"Extension":{"type":"string"},"FullName":{"type":"string"},"ID":{"type":"string"}}}]]></uipath:inputOutput>
+        <uipath:inputOutput id="trig_err" name="Error" type="jsonSchema" elementId="Event_FileUploaded"><![CDATA[{"type":"object","properties":{"code":{"type":"string"},"message":{"type":"string"},"detail":{"type":"string"},"category":{"type":"string"},"status":{"type":"number"},"element":{"type":"string"}}}]]></uipath:inputOutput>
+        <uipath:inputOutput id="router_err" name="Error" type="jsonSchema" elementId="Activity_IntakeRouter"><![CDATA[{"type":"object","properties":{"code":{"type":"string"},"message":{"type":"string"},"detail":{"type":"string"},"category":{"type":"string"},"status":{"type":"number"},"element":{"type":"string"}}}]]></uipath:inputOutput>
+        <uipath:inputOutput id="u_docType" name="DocType" type="string" elementId="Activity_IntakeRouter" />
+        <uipath:inputOutput id="u_routerContent" name="content" type="string" elementId="Activity_IntakeRouter" />
+        <uipath:inputOutput id="cl_rpa_err" name="Error" type="jsonSchema" elementId="Activity_ExtractClaim"><![CDATA[{"type":"object","properties":{"code":{"type":"string"},"message":{"type":"string"},"detail":{"type":"string"},"category":{"type":"string"},"status":{"type":"number"},"element":{"type":"string"}}}]]></uipath:inputOutput>
+        <uipath:inputOutput id="cl_claimId" name="ClaimID" type="string" elementId="Activity_ExtractClaim" />
+        <uipath:inputOutput id="cl_serviceDate" name="ServiceDate" type="string" elementId="Activity_ExtractClaim" />
+        <uipath:inputOutput id="cl_memberId" name="MemberID" type="string" elementId="Activity_ExtractClaim" />
+        <uipath:inputOutput id="cl_memberDob" name="MemberDOB" type="string" elementId="Activity_ExtractClaim" />
+        <uipath:inputOutput id="cl_memberSex" name="MemberSex" type="string" elementId="Activity_ExtractClaim" />
+        <uipath:inputOutput id="cl_networkStatus" name="NetworkStatus" type="string" elementId="Activity_ExtractClaim" />
+        <uipath:inputOutput id="cl_providerName" name="ProviderName" type="string" elementId="Activity_ExtractClaim" />
+        <uipath:inputOutput id="cl_npi" name="RenderingProviderNPI" type="string" elementId="Activity_ExtractClaim" />
+        <uipath:inputOutput id="cl_claimType" name="ClaimType" type="string" elementId="Activity_ExtractClaim" />
+        <uipath:inputOutput id="cl_pos" name="PlaceOfService" type="string" elementId="Activity_ExtractClaim" />
+        <uipath:inputOutput id="cl_cpt" name="CPTCode" type="string" elementId="Activity_ExtractClaim" />
+        <uipath:inputOutput id="cl_dx" name="DiagnosisCode" type="string" elementId="Activity_ExtractClaim" />
+        <uipath:inputOutput id="cl_billed" name="BilledAmount" type="number" elementId="Activity_ExtractClaim" />
+        <uipath:inputOutput id="cl_priorAuth" name="PriorAuthNumber" type="string" elementId="Activity_ExtractClaim" />
+        <uipath:inputOutput id="ln_rpa_err" name="Error" type="jsonSchema" elementId="Activity_ExtractLoan"><![CDATA[{"type":"object","properties":{"code":{"type":"string"},"message":{"type":"string"},"detail":{"type":"string"},"category":{"type":"string"},"status":{"type":"number"},"element":{"type":"string"}}}]]></uipath:inputOutput>
+        <uipath:inputOutput id="ln_appId" name="applicationID" type="string" elementId="Activity_ExtractLoan" />
+        <uipath:inputOutput id="ln_submittedDate" name="submittedDate" type="string" elementId="Activity_ExtractLoan" />
+        <uipath:inputOutput id="ln_loanAmount" name="loanAmount" type="number" elementId="Activity_ExtractLoan" />
+        <uipath:inputOutput id="ln_loanPurpose" name="loanPurpose" type="string" elementId="Activity_ExtractLoan" />
+        <uipath:inputOutput id="ln_creditScore" name="creditScore" type="number" elementId="Activity_ExtractLoan" />
+        <uipath:inputOutput id="ln_annualIncome" name="annualIncome" type="number" elementId="Activity_ExtractLoan" />
+        <uipath:inputOutput id="ln_employmentStatus" name="employmentStatus" type="string" elementId="Activity_ExtractLoan" />
+        <uipath:inputOutput id="ln_state" name="state" type="string" elementId="Activity_ExtractLoan" />
+        <uipath:inputOutput id="ln_applicantName" name="applicantName" type="string" elementId="Activity_ExtractLoan" />
+        <uipath:inputOutput id="cl_intake_err" name="Error" type="jsonSchema" elementId="Activity_ClaimsIntake"><![CDATA[{"type":"object","properties":{"code":{"type":"string"},"message":{"type":"string"},"detail":{"type":"string"},"category":{"type":"string"},"status":{"type":"number"},"element":{"type":"string"}}}]]></uipath:inputOutput>
+        <uipath:inputOutput id="u_eventType" name="EventType" type="string" elementId="Activity_ClaimsIntake" />
+        <uipath:inputOutput id="u_subjectId" name="SubjectID" type="string" elementId="Activity_ClaimsIntake" />
+        <uipath:inputOutput id="u_subjectName" name="SubjectName" type="string" elementId="Activity_ClaimsIntake" />
+        <uipath:inputOutput id="u_intakeQueue" name="Queue" type="string" elementId="Activity_ClaimsIntake" />
+        <uipath:inputOutput id="u_intakeReason" name="Reason" type="string" elementId="Activity_ClaimsIntake" />
+        <uipath:inputOutput id="u_intakeConfidence" name="Confidence" type="number" elementId="Activity_ClaimsIntake" />
+        <uipath:inputOutput id="ln_intake_err" name="Error" type="jsonSchema" elementId="Activity_LoanIntake"><![CDATA[{"type":"object","properties":{"code":{"type":"string"},"message":{"type":"string"},"detail":{"type":"string"},"category":{"type":"string"},"status":{"type":"number"},"element":{"type":"string"}}}]]></uipath:inputOutput>
+        <uipath:inputOutput id="risk_err" name="Error" type="jsonSchema" elementId="Activity_RiskScoring"><![CDATA[{"type":"object","properties":{"code":{"type":"string"},"message":{"type":"string"},"detail":{"type":"string"},"category":{"type":"string"},"status":{"type":"number"},"element":{"type":"string"}}}]]></uipath:inputOutput>
+        <uipath:inputOutput id="u_riskContent" name="content" type="string" elementId="Activity_RiskScoring" />
+        <uipath:inputOutput id="u_riskScore" name="RiskScore" type="string" elementId="Activity_RiskScoring" />
+        <uipath:inputOutput id="u_riskTier" name="RiskTier" type="string" elementId="Activity_RiskScoring" />
+        <uipath:inputOutput id="u_riskFactors" name="RiskFactors" type="string" elementId="Activity_RiskScoring" />
+        <uipath:inputOutput id="u_riskRecommend" name="RecommendAction" type="string" elementId="Activity_RiskScoring" />
+        <uipath:inputOutput id="comp_err" name="Error" type="jsonSchema" elementId="Activity_Compliance"><![CDATA[{"type":"object","properties":{"code":{"type":"string"},"message":{"type":"string"},"detail":{"type":"string"},"category":{"type":"string"},"status":{"type":"number"},"element":{"type":"string"}}}]]></uipath:inputOutput>
+        <uipath:inputOutput id="u_compContent" name="content" type="string" elementId="Activity_Compliance" />
+        <uipath:inputOutput id="u_compStatus" name="ComplianceStatus" type="string" elementId="Activity_Compliance" />
+        <uipath:inputOutput id="u_compNotes" name="ComplianceNotes" type="string" elementId="Activity_Compliance" />
+        <uipath:inputOutput id="u_compRegRef" name="RegulatoryReference" type="string" elementId="Activity_Compliance" />
+        <uipath:inputOutput id="u_compNeedHITL" name="RequiresHITL" type="string" elementId="Activity_Compliance" />
+        <uipath:inputOutput id="u_disposition" name="Disposition" type="string" elementId="Process_Meridian" default="review" custom="true" />
+        <uipath:inputOutput id="hitl_err" name="Error" type="jsonSchema" elementId="Activity_HITL"><![CDATA[{"type":"object","properties":{"code":{"type":"string"},"message":{"type":"string"},"detail":{"type":"string"},"category":{"type":"string"},"status":{"type":"number"},"element":{"type":"string"}}}]]></uipath:inputOutput>
+        <uipath:inputOutput id="u_hitlAction" name="Action" type="string" elementId="Process_Meridian" default="" custom="true" />
+        <uipath:inputOutput id="u_hitlComment" name="Comment" type="string" elementId="Process_Meridian" default="" custom="true" />
+        <uipath:inputOutput id="comm_err" name="Error" type="jsonSchema" elementId="Activity_Communication"><![CDATA[{"type":"object","properties":{"code":{"type":"string"},"message":{"type":"string"},"detail":{"type":"string"},"category":{"type":"string"},"status":{"type":"number"},"element":{"type":"string"}}}]]></uipath:inputOutput>
+        <uipath:inputOutput id="u_commContent" name="content" type="string" elementId="Activity_Communication" />
+        <uipath:inputOutput id="u_commStatus" name="Status" type="string" elementId="Activity_Communication" />
+        <uipath:inputOutput id="u_letterSubject" name="LetterSubject" type="string" elementId="Activity_Communication" />
+        <uipath:inputOutput id="u_letterBody" name="LetterBody" type="string" elementId="Activity_Communication" />
+        <uipath:inputOutput id="de_err" name="Error" type="jsonSchema" elementId="Activity_WriteDecisionEvent"><![CDATA[{"type":"object","properties":{"code":{"type":"string"},"message":{"type":"string"},"detail":{"type":"string"},"category":{"type":"string"},"status":{"type":"number"},"element":{"type":"string"}}}]]></uipath:inputOutput>
+        <uipath:inputOutput id="de_id" name="Id" type="string" elementId="Activity_WriteDecisionEvent" />
+        <uipath:inputOutput id="de_resp" name="response" type="jsonSchema" elementId="Activity_WriteDecisionEvent"><![CDATA[{"$schema":"http://json-schema.org/draft-07/schema#","type":"object","properties":{"Id":{"type":"string"},"EventID":{"type":"string"}}}]]></uipath:inputOutput>
+        <uipath:inputOutput id="q_claimapproved_err" name="Error" type="jsonSchema" elementId="Activity_Q_ClaimApproved"><![CDATA[{"type":"object","properties":{"code":{"type":"string"},"message":{"type":"string"},"detail":{"type":"string"},"category":{"type":"string"},"status":{"type":"number"},"element":{"type":"string"}}}]]></uipath:inputOutput>
+        <uipath:inputOutput id="q_claimapproved_resp" name="response" type="jsonSchema" elementId="Activity_Q_ClaimApproved"><![CDATA[{"type":"object","properties":{"Id":{"type":"integer"},"Status":{"type":"string"},"Reference":{"type":"string"}}}]]></uipath:inputOutput>
+        <uipath:inputOutput id="q_loanapproved_err" name="Error" type="jsonSchema" elementId="Activity_Q_LoanApproved"><![CDATA[{"type":"object","properties":{"code":{"type":"string"},"message":{"type":"string"},"detail":{"type":"string"},"category":{"type":"string"},"status":{"type":"number"},"element":{"type":"string"}}}]]></uipath:inputOutput>
+        <uipath:inputOutput id="q_loanapproved_resp" name="response" type="jsonSchema" elementId="Activity_Q_LoanApproved"><![CDATA[{"type":"object","properties":{"Id":{"type":"integer"},"Status":{"type":"string"},"Reference":{"type":"string"}}}]]></uipath:inputOutput>
+        <uipath:inputOutput id="q_claimdenied_err" name="Error" type="jsonSchema" elementId="Activity_Q_ClaimDenied"><![CDATA[{"type":"object","properties":{"code":{"type":"string"},"message":{"type":"string"},"detail":{"type":"string"},"category":{"type":"string"},"status":{"type":"number"},"element":{"type":"string"}}}]]></uipath:inputOutput>
+        <uipath:inputOutput id="q_claimdenied_resp" name="response" type="jsonSchema" elementId="Activity_Q_ClaimDenied"><![CDATA[{"type":"object","properties":{"Id":{"type":"integer"},"Status":{"type":"string"},"Reference":{"type":"string"}}}]]></uipath:inputOutput>
+        <uipath:inputOutput id="q_loandenied_err" name="Error" type="jsonSchema" elementId="Activity_Q_LoanDenied"><![CDATA[{"type":"object","properties":{"code":{"type":"string"},"message":{"type":"string"},"detail":{"type":"string"},"category":{"type":"string"},"status":{"type":"number"},"element":{"type":"string"}}}]]></uipath:inputOutput>
+        <uipath:inputOutput id="q_loandenied_resp" name="response" type="jsonSchema" elementId="Activity_Q_LoanDenied"><![CDATA[{"type":"object","properties":{"Id":{"type":"integer"},"Status":{"type":"string"},"Reference":{"type":"string"}}}]]></uipath:inputOutput>
+        <uipath:inputOutput id="q_claimescalated_err" name="Error" type="jsonSchema" elementId="Activity_Q_ClaimEscalated"><![CDATA[{"type":"object","properties":{"code":{"type":"string"},"message":{"type":"string"},"detail":{"type":"string"},"category":{"type":"string"},"status":{"type":"number"},"element":{"type":"string"}}}]]></uipath:inputOutput>
+        <uipath:inputOutput id="q_claimescalated_resp" name="response" type="jsonSchema" elementId="Activity_Q_ClaimEscalated"><![CDATA[{"type":"object","properties":{"Id":{"type":"integer"},"Status":{"type":"string"},"Reference":{"type":"string"}}}]]></uipath:inputOutput>
+        <uipath:inputOutput id="q_loanescalated_err" name="Error" type="jsonSchema" elementId="Activity_Q_LoanEscalated"><![CDATA[{"type":"object","properties":{"code":{"type":"string"},"message":{"type":"string"},"detail":{"type":"string"},"category":{"type":"string"},"status":{"type":"number"},"element":{"type":"string"}}}]]></uipath:inputOutput>
+        <uipath:inputOutput id="q_loanescalated_resp" name="response" type="jsonSchema" elementId="Activity_Q_LoanEscalated"><![CDATA[{"type":"object","properties":{"Id":{"type":"integer"},"Status":{"type":"string"},"Reference":{"type":"string"}}}]]></uipath:inputOutput>
+        <uipath:inputOutput id="q_claimreview_err" name="Error" type="jsonSchema" elementId="Activity_Q_ClaimReview"><![CDATA[{"type":"object","properties":{"code":{"type":"string"},"message":{"type":"string"},"detail":{"type":"string"},"category":{"type":"string"},"status":{"type":"number"},"element":{"type":"string"}}}]]></uipath:inputOutput>
+        <uipath:inputOutput id="q_claimreview_resp" name="response" type="jsonSchema" elementId="Activity_Q_ClaimReview"><![CDATA[{"type":"object","properties":{"Id":{"type":"integer"},"Status":{"type":"string"},"Reference":{"type":"string"}}}]]></uipath:inputOutput>
+        <uipath:inputOutput id="q_loanreview_err" name="Error" type="jsonSchema" elementId="Activity_Q_LoanReview"><![CDATA[{"type":"object","properties":{"code":{"type":"string"},"message":{"type":"string"},"detail":{"type":"string"},"category":{"type":"string"},"status":{"type":"number"},"element":{"type":"string"}}}]]></uipath:inputOutput>
+        <uipath:inputOutput id="q_loanreview_resp" name="response" type="jsonSchema" elementId="Activity_Q_LoanReview"><![CDATA[{"type":"object","properties":{"Id":{"type":"integer"},"Status":{"type":"string"},"Reference":{"type":"string"}}}]]></uipath:inputOutput>
+      </uipath:variables>
+      <uipath:bindings version="v1">
+        <uipath:binding id="b_drive_conn" name="uipath-google-drive connection" type="string" default="7bd5ef2d-5e53-49f4-8948-f871f6d7b5c7" resource="Connection" resourceKey="7bd5ef2d-5e53-49f4-8948-f871f6d7b5c7" propertyAttribute="ConnectionId" />
+        <uipath:binding id="b_drive_fld" name="FolderKey" type="string" default="e2307eb7-a851-4622-957a-fdf5c5bd05bb" resource="Connection" resourceKey="7bd5ef2d-5e53-49f4-8948-f871f6d7b5c7" propertyAttribute="folderKey" />
+        <uipath:binding id="b_ds_conn" name="uipath-uipath-dataservice connection" type="string" default="97c48cba-eddc-486a-bd1e-642b2040a2eb" resource="Connection" resourceKey="97c48cba-eddc-486a-bd1e-642b2040a2eb" propertyAttribute="ConnectionId" />
+        <uipath:binding id="b_ds_fld" name="FolderKey" type="string" default="9175a31a-52e6-4ab9-bf6f-2fc4dc657394" resource="Connection" resourceKey="97c48cba-eddc-486a-bd1e-642b2040a2eb" propertyAttribute="folderKey" />
+        <uipath:binding id="b_claims_rpa_path" name="folderPath" type="string" resource="process" resourceKey="Claims_RPA_Workflow" propertyAttribute="folderPath" />
+        <uipath:binding id="b_claims_rpa_name" name="name" type="string" default="Claims_RPA_Workflow" resource="process" resourceKey="Claims_RPA_Workflow" propertyAttribute="name" />
+        <uipath:binding id="b_loan_rpa_path" name="folderPath" type="string" resource="process" resourceKey="RPA Workflow" propertyAttribute="folderPath" />
+        <uipath:binding id="b_loan_rpa_name" name="name" type="string" default="RPA Workflow" resource="process" resourceKey="RPA Workflow" propertyAttribute="name" />
+        <uipath:binding id="b_claims_agt_path" name="folderPath" type="string" resource="process" resourceSubType="Agent" resourceKey="ClaimsLoanAgent" propertyAttribute="folderPath" />
+        <uipath:binding id="b_claims_agt_name" name="name" type="string" default="ClaimsAgent" resource="process" resourceSubType="Agent" resourceKey="ClaimsLoanAgent" propertyAttribute="name" />
+        <uipath:binding id="b_loan_agt_path" name="folderPath" type="string" resource="process" resourceSubType="Agent" resourceKey="LoanAgent" propertyAttribute="folderPath" />
+        <uipath:binding id="b_loan_agt_name" name="name" type="string" default="LoanAgent" resource="process" resourceSubType="Agent" resourceKey="LoanAgent" propertyAttribute="name" />
+        <uipath:binding id="b_router_agt_path" name="folderPath" type="string" resource="process" resourceSubType="Agent" resourceKey="IntakeRouterAgent" propertyAttribute="folderPath" />
+        <uipath:binding id="b_router_agt_name" name="name" type="string" default="IntakeRouterAgent" resource="process" resourceSubType="Agent" resourceKey="IntakeRouterAgent" propertyAttribute="name" />
+        <uipath:binding id="b_risk_agt_path" name="folderPath" type="string" resource="process" resourceSubType="Agent" resourceKey="RiskScoringAgent" propertyAttribute="folderPath" />
+        <uipath:binding id="b_risk_agt_name" name="name" type="string" default="RiskScoringAgent" resource="process" resourceSubType="Agent" resourceKey="RiskScoringAgent" propertyAttribute="name" />
+        <uipath:binding id="b_comp_agt_path" name="folderPath" type="string" resource="process" resourceSubType="Agent" resourceKey="ComplianceCheckAgent" propertyAttribute="folderPath" />
+        <uipath:binding id="b_comp_agt_name" name="name" type="string" default="ComplianceCheckAgent" resource="process" resourceSubType="Agent" resourceKey="ComplianceCheckAgent" propertyAttribute="name" />
+        <uipath:binding id="b_comm_agt_path" name="folderPath" type="string" resource="process" resourceSubType="Agent" resourceKey="CustomerCommunicationAgent" propertyAttribute="folderPath" />
+        <uipath:binding id="b_comm_agt_name" name="name" type="string" default="CustomerCommunicationAgent" resource="process" resourceSubType="Agent" resourceKey="CustomerCommunicationAgent" propertyAttribute="name" />
+        <uipath:binding id="b_hitl_path" name="folderPath" type="string" resource="app" resourceKey="MeridianReviewApp" propertyAttribute="folderPath" />
+        <uipath:binding id="b_hitl_name" name="name" type="string" default="MeridianReviewApp" resource="app" resourceKey="MeridianReviewApp" propertyAttribute="name" />
+        <uipath:binding id="b_claimapproved_path" name="folderPath" type="string" resource="queue" resourceKey="CascadeClaims_AutoPay" propertyAttribute="folderPath" />
+        <uipath:binding id="b_claimapproved_name" name="name" type="string" default="CascadeClaims_AutoPay" resource="queue" resourceKey="CascadeClaims_AutoPay" propertyAttribute="name" />
+        <uipath:binding id="b_loanapproved_path" name="folderPath" type="string" resource="queue" resourceKey="LoanApplications_AutoApprove" propertyAttribute="folderPath" />
+        <uipath:binding id="b_loanapproved_name" name="name" type="string" default="LoanApplications_AutoApprove" resource="queue" resourceKey="LoanApplications_AutoApprove" propertyAttribute="name" />
+        <uipath:binding id="b_claimdenied_path" name="folderPath" type="string" resource="queue" resourceKey="CascadeClaims_AutoDeny" propertyAttribute="folderPath" />
+        <uipath:binding id="b_claimdenied_name" name="name" type="string" default="CascadeClaims_AutoDeny" resource="queue" resourceKey="CascadeClaims_AutoDeny" propertyAttribute="name" />
+        <uipath:binding id="b_loandenied_path" name="folderPath" type="string" resource="queue" resourceKey="LoanApplications_Reject" propertyAttribute="folderPath" />
+        <uipath:binding id="b_loandenied_name" name="name" type="string" default="LoanApplications_Reject" resource="queue" resourceKey="LoanApplications_Reject" propertyAttribute="name" />
+        <uipath:binding id="b_claimescalated_path" name="folderPath" type="string" resource="queue" resourceKey="CascadeClaims_SIUReferral" propertyAttribute="folderPath" />
+        <uipath:binding id="b_claimescalated_name" name="name" type="string" default="CascadeClaims_SIUReferral" resource="queue" resourceKey="CascadeClaims_SIUReferral" propertyAttribute="name" />
+        <uipath:binding id="b_loanescalated_path" name="folderPath" type="string" resource="queue" resourceKey="LoanApplications_HighValueReview" propertyAttribute="folderPath" />
+        <uipath:binding id="b_loanescalated_name" name="name" type="string" default="LoanApplications_HighValueReview" resource="queue" resourceKey="LoanApplications_HighValueReview" propertyAttribute="name" />
+        <uipath:binding id="b_claimreview_path" name="folderPath" type="string" resource="queue" resourceKey="CascadeClaims_ManualReview" propertyAttribute="folderPath" />
+        <uipath:binding id="b_claimreview_name" name="name" type="string" default="CascadeClaims_ManualReview" resource="queue" resourceKey="CascadeClaims_ManualReview" propertyAttribute="name" />
+        <uipath:binding id="b_loanreview_path" name="folderPath" type="string" resource="queue" resourceKey="LoanApplications_ManualReview" propertyAttribute="folderPath" />
+        <uipath:binding id="b_loanreview_name" name="name" type="string" default="LoanApplications_ManualReview" resource="queue" resourceKey="LoanApplications_ManualReview" propertyAttribute="name" />
+      </uipath:bindings>
+      <uipath:migrationVersion version="14" />
+    </bpmn:extensionElements>
+
+    <bpmn:startEvent id="Event_FileUploaded" name="Document Uploaded">
+      <bpmn:extensionElements>
+        <uipath:entryPointId value="fca6eb09-8892-4f6f-a3a1-1c62635f8043" />
+        <uipath:event version="v1">
+          <uipath:type value="Intsvc.EventTrigger" version="v1" />
+          <uipath:context>
+            <uipath:input name="connectorKey" type="string" value="uipath-google-drive" />
+            <uipath:input name="connection" type="string" value="=bindings.b_drive_conn" />
+            <uipath:input name="folderKey" type="string" value="=bindings.b_drive_fld" />
+            <uipath:input name="resourceKey" type="string" value="1str1EjPPljhN1aGd-BqSXivgOQ0_yaCm" />
+            <uipath:input name="operation" type="string" value="FILE_CREATED" />
+            <uipath:input name="objectName" type="string" value="File" />
+            <uipath:input name="metadata" type="json"><![CDATA[{"designTimeMetadata":{"activityConfig":{"isCurated":true,"operation":"FILE_CREATED"},"triggerActivity":{"eventFields":{"ParentID":"1str1EjPPljhN1aGd-BqSXivgOQ0_yaCm"},"filterBuilder":{"expression":""}},"designTimeLookups":{"ParentID":[{"id":"1str1EjPPljhN1aGd-BqSXivgOQ0_yaCm","title":"Document Uploaded"}],"ParentDriveID":[{"id":"0APMtVLxjNdIyUk9PVA","title":"My Drive"}]}},"telemetryData":{"operation":"FILE_CREATED","objectName":"File","connectorKey":"uipath-google-drive","primaryKeyName":"ID"},"inputMetadata":{},"errorState":{"hasError":false},"bindings":[{"resource":"Property","key":"FILE_CREATED","value":{"ParentDriveID":{"defaultValue":"0APMtVLxjNdIyUk9PVA","isExpression":false}},"metadata":{"TriggerCreateParameters":"ParentDriveID","BindingsVersion":"2.2","ObjectName":"File"}}]}]]></uipath:input>
+          </uipath:context>
+          <uipath:input name="body" type="json" target="body"><![CDATA[{"filters":{"expression":"(ParentID == '1str1EjPPljhN1aGd-BqSXivgOQ0_yaCm')","variables":{}},"parameters":{"ParentDriveID":"0APMtVLxjNdIyUk9PVA"}}]]></uipath:input>
+          <uipath:output name="ID" type="string" source="=response.ID" var="trig_id" />
+          <uipath:output name="response" type="jsonSchema" source="=response" var="trig" />
+          <uipath:output name="Error" type="jsonSchema" source="=Error" var="trig_err" />
+        </uipath:event>
+      </bpmn:extensionElements>
+      <bpmn:outgoing>f_to_router</bpmn:outgoing>
+      <bpmn:messageEventDefinition />
+    </bpmn:startEvent>
+    <bpmn:serviceTask id="Activity_IntakeRouter" name="Intake Router Agent">
+      <bpmn:documentation>Content-based document classifier. Receives the uploaded PDF URL from the single unified inbox and determines whether the document is a loan application or an insurance claim. Returns DocType (loan|claim), which drives Gateway_DocType. Replaces the two folder-specific triggers with one intake point + intelligent routing.</bpmn:documentation>
+      <bpmn:extensionElements>
+        <uipath:activity version="v1">
+          <uipath:type value="Orchestrator.StartAgentJob" version="v2" />
+          <uipath:context>
+            <uipath:input name="name" type="string" value="=bindings.b_router_agt_name" />
+            <uipath:input name="folderPath" type="string" value="=bindings.b_router_agt_path" />
+            <uipath:input name="_label" type="string" value="IntakeRouterAgent" />
+            <uipath:inputSchema type="jsonSchema"><![CDATA[{"$schema":"http://json-schema.org/draft-07/schema#","type":"object","properties":{"FileURL":{"type":"string"}},"required":["FileURL"]}]]></uipath:inputSchema>
+          </uipath:context>
+          <uipath:input name="JobArguments" type="json" target="bodyField"><![CDATA[{"FileURL":"=vars.trig.URL"}]]></uipath:input>
+          <uipath:output name="Error" type="jsonSchema" source="=Error" var="router_err" />
+          <uipath:output name="DocType" type="string" source="=DocType" var="u_docType" />
+          <uipath:output name="content" type="string" source="=content" var="u_routerContent" />
+        </uipath:activity>
+      </bpmn:extensionElements>
+      <bpmn:incoming>f_to_router</bpmn:incoming>
+      <bpmn:outgoing>f_router_out</bpmn:outgoing>
+    </bpmn:serviceTask>    <bpmn:exclusiveGateway id="Gateway_DocType" name="Document Type Routing" default="f_dt_claim">
+      <bpmn:incoming>f_router_out</bpmn:incoming>
+      <bpmn:outgoing>f_dt_claim</bpmn:outgoing>
+      <bpmn:outgoing>f_dt_loan</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:serviceTask id="Activity_ExtractClaim" name="Extract Claim Details">
+      <bpmn:extensionElements>
+        <uipath:activity version="v1">
+          <uipath:type value="Orchestrator.StartJob" version="v2" />
+          <uipath:context>
+            <uipath:input name="name" type="string" value="=bindings.b_claims_rpa_name" />
+            <uipath:input name="folderPath" type="string" value="=bindings.b_claims_rpa_path" />
+            <uipath:input name="_label" type="string" value="Claims_RPA_Workflow" />
+            <uipath:inputSchema type="jsonSchema"><![CDATA[{"$schema":"http://json-schema.org/draft-07/schema#","type":"object","properties":{"FileURL":{"type":"string"}},"required":[]}]]></uipath:inputSchema>
+          </uipath:context>
+          <uipath:input name="JobArguments" type="json" target="bodyField"><![CDATA[{"FileURL":"=vars.trig.URL"}]]></uipath:input>
+          <uipath:output name="Error" type="jsonSchema" source="=Error" var="cl_rpa_err" />
+          <uipath:output name="ClaimID" type="string" source="=ClaimID" var="cl_claimId" />
+          <uipath:output name="ServiceDate" type="string" source="=ServiceDate" var="cl_serviceDate" />
+          <uipath:output name="MemberID" type="string" source="=MemberID" var="cl_memberId" />
+          <uipath:output name="MemberDOB" type="string" source="=MemberDOB" var="cl_memberDob" />
+          <uipath:output name="MemberSex" type="string" source="=MemberSex" var="cl_memberSex" />
+          <uipath:output name="NetworkStatus" type="string" source="=NetworkStatus" var="cl_networkStatus" />
+          <uipath:output name="ProviderName" type="string" source="=ProviderName" var="cl_providerName" />
+          <uipath:output name="RenderingProviderNPI" type="string" source="=RenderingProviderNPI" var="cl_npi" />
+          <uipath:output name="ClaimType" type="string" source="=ClaimType" var="cl_claimType" />
+          <uipath:output name="PlaceOfService" type="string" source="=PlaceOfService" var="cl_pos" />
+          <uipath:output name="CPTCode" type="string" source="=CPTCode" var="cl_cpt" />
+          <uipath:output name="DiagnosisCode" type="string" source="=DiagnosisCode" var="cl_dx" />
+          <uipath:output name="BilledAmount" type="number" source="=BilledAmount" var="cl_billed" />
+          <uipath:output name="PriorAuthNumber" type="string" source="=PriorAuthNumber" var="cl_priorAuth" />
+        </uipath:activity>
+      </bpmn:extensionElements>
+      <bpmn:incoming>f_dt_claim</bpmn:incoming>
+      <bpmn:outgoing>f_cl_intake</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:serviceTask id="Activity_ExtractLoan" name="Extract Loan Details">
+      <bpmn:extensionElements>
+        <uipath:activity version="v1">
+          <uipath:type value="Orchestrator.StartJob" version="v2" />
+          <uipath:context>
+            <uipath:input name="name" type="string" value="=bindings.b_loan_rpa_name" />
+            <uipath:input name="folderPath" type="string" value="=bindings.b_loan_rpa_path" />
+            <uipath:input name="_label" type="string" value="RPA Workflow" />
+            <uipath:inputSchema type="jsonSchema"><![CDATA[{"$schema":"http://json-schema.org/draft-07/schema#","type":"object","properties":{"FileURL":{"type":"string"}},"required":[]}]]></uipath:inputSchema>
+          </uipath:context>
+          <uipath:input name="JobArguments" type="json" target="bodyField"><![CDATA[{"FileURL":"=vars.trig.URL"}]]></uipath:input>
+          <uipath:output name="Error" type="jsonSchema" source="=Error" var="ln_rpa_err" />
+          <uipath:output name="applicationID" type="string" source="=applicationID" var="ln_appId" />
+          <uipath:output name="submittedDate" type="string" source="=submittedDate" var="ln_submittedDate" />
+          <uipath:output name="loanAmount" type="number" source="=loanAmount" var="ln_loanAmount" />
+          <uipath:output name="loanPurpose" type="string" source="=loanPurpose" var="ln_loanPurpose" />
+          <uipath:output name="creditScore" type="number" source="=creditScore" var="ln_creditScore" />
+          <uipath:output name="annualIncome" type="number" source="=annualIncome" var="ln_annualIncome" />
+          <uipath:output name="employmentStatus" type="string" source="=employmentStatus" var="ln_employmentStatus" />
+          <uipath:output name="state" type="string" source="=state" var="ln_state" />
+          <uipath:output name="applicantName" type="string" source="=applicantName" var="ln_applicantName" />
+        </uipath:activity>
+      </bpmn:extensionElements>
+      <bpmn:incoming>f_dt_loan</bpmn:incoming>
+      <bpmn:outgoing>f_ln_intake</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:serviceTask id="Activity_ClaimsIntake" name="Intake — Claims Agent">
+      <bpmn:documentation>Repurposes the Week 2 ClaimsAgent as the Intake stage. Emits the unified decision contract consumed by the shared downstream chain.</bpmn:documentation>
+      <bpmn:extensionElements>
+        <uipath:activity version="v1">
+          <uipath:type value="Orchestrator.StartAgentJob" version="v2" />
+          <uipath:context>
+            <uipath:input name="name" type="string" value="=bindings.b_claims_agt_name" />
+            <uipath:input name="folderPath" type="string" value="=bindings.b_claims_agt_path" />
+            <uipath:input name="_label" type="string" value="ClaimsAgent" />
+            <uipath:inputSchema type="jsonSchema"><![CDATA[{"$schema":"http://json-schema.org/draft-07/schema#","type":"object","properties":{"ClaimID":{"type":"string"},"ServiceDate":{"type":"string"},"MemberID":{"type":"string"},"MemberDOB":{"type":"string"},"MemberSex":{"type":"string"},"NetworkStatus":{"type":"string"},"ProviderName":{"type":"string"},"RenderingProviderNPI":{"type":"string"},"ClaimType":{"type":"string"},"PlaceOfService":{"type":"string"},"CPTCode":{"type":"string"},"DiagnosisCode":{"type":"string"},"BilledAmount":{"type":"number"},"PriorAuthNumber":{"type":"string"}},"required":[]}]]></uipath:inputSchema>
+          </uipath:context>
+          <uipath:input name="JobArguments" type="json" target="bodyField"><![CDATA[{"ClaimID":"=vars.cl_claimId","ServiceDate":"=vars.cl_serviceDate","MemberID":"=vars.cl_memberId","MemberDOB":"=vars.cl_memberDob","MemberSex":"=vars.cl_memberSex","NetworkStatus":"=vars.cl_networkStatus","ProviderName":"=vars.cl_providerName","RenderingProviderNPI":"=vars.cl_npi","ClaimType":"=vars.cl_claimType","PlaceOfService":"=vars.cl_pos","CPTCode":"=vars.cl_cpt","DiagnosisCode":"=vars.cl_dx","BilledAmount":"=vars.cl_billed","PriorAuthNumber":"=vars.cl_priorAuth"}]]></uipath:input>
+          <uipath:output name="Error" type="jsonSchema" source="=Error" var="cl_intake_err" />
+          <uipath:output name="EventType" type="string" source="=&quot;claim&quot;" var="u_eventType" />
+          <uipath:output name="SubjectID" type="string" source="=vars.cl_claimId" var="u_subjectId" />
+          <uipath:output name="SubjectName" type="string" source="=vars.cl_providerName" var="u_subjectName" />
+          <uipath:output name="Queue" type="string" source="=Queue" var="u_intakeQueue" />
+          <uipath:output name="Reason" type="string" source="=Reason" var="u_intakeReason" />
+          <uipath:output name="Confidence" type="number" source="=Confidence" var="u_intakeConfidence" />
+        </uipath:activity>
+      </bpmn:extensionElements>
+      <bpmn:incoming>f_cl_intake</bpmn:incoming>
+      <bpmn:outgoing>f_cl_converge</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:serviceTask id="Activity_LoanIntake" name="Intake — Loan Agent">
+      <bpmn:documentation>Repurposes the Week 1 LoanAgent as the Intake stage. Emits the same unified decision contract as the claims branch, so both converge into one shared pipeline.</bpmn:documentation>
+      <bpmn:extensionElements>
+        <uipath:activity version="v1">
+          <uipath:type value="Orchestrator.StartAgentJob" version="v2" />
+          <uipath:context>
+            <uipath:input name="name" type="string" value="=bindings.b_loan_agt_name" />
+            <uipath:input name="folderPath" type="string" value="=bindings.b_loan_agt_path" />
+            <uipath:input name="_label" type="string" value="LoanAgent" />
+            <uipath:inputSchema type="jsonSchema"><![CDATA[{"$schema":"http://json-schema.org/draft-07/schema#","type":"object","properties":{"ApplicantName":{"type":"string"},"ApplicationID":{"type":"string"},"SubmittedDate":{"type":"string"},"LoanAmount":{"type":"number"},"LoanPurpose":{"type":"string"},"CreditScore":{"type":"number"},"AnnualIncome":{"type":"number"},"EmploymentStatus":{"type":"string"},"State":{"type":"string"}},"required":[]}]]></uipath:inputSchema>
+          </uipath:context>
+          <uipath:input name="JobArguments" type="json" target="bodyField"><![CDATA[{"ApplicantName":"=vars.ln_applicantName","ApplicationID":"=vars.ln_appId","SubmittedDate":"=vars.ln_submittedDate","LoanAmount":"=vars.ln_loanAmount","LoanPurpose":"=vars.ln_loanPurpose","CreditScore":"=vars.ln_creditScore","AnnualIncome":"=vars.ln_annualIncome","EmploymentStatus":"=vars.ln_employmentStatus","State":"=vars.ln_state"}]]></uipath:input>
+          <uipath:output name="Error" type="jsonSchema" source="=Error" var="ln_intake_err" />
+          <uipath:output name="EventType" type="string" source="=&quot;loan&quot;" var="u_eventType" />
+          <uipath:output name="SubjectID" type="string" source="=vars.ln_appId" var="u_subjectId" />
+          <uipath:output name="SubjectName" type="string" source="=vars.ln_applicantName" var="u_subjectName" />
+          <uipath:output name="Queue" type="string" source="=Queue" var="u_intakeQueue" />
+          <uipath:output name="Reason" type="string" source="=Reason" var="u_intakeReason" />
+          <uipath:output name="Confidence" type="number" source="=Confidence" var="u_intakeConfidence" />
+        </uipath:activity>
+      </bpmn:extensionElements>
+      <bpmn:incoming>f_ln_intake</bpmn:incoming>
+      <bpmn:outgoing>f_ln_converge</bpmn:outgoing>
+    </bpmn:serviceTask>    <bpmn:exclusiveGateway id="Gateway_Converge" name="Maestro — Unified Pipeline">
+      <bpmn:incoming>f_cl_converge</bpmn:incoming>
+      <bpmn:incoming>f_ln_converge</bpmn:incoming>
+      <bpmn:outgoing>f_to_risk</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:serviceTask id="Activity_RiskScoring" name="Risk Scoring Agent">
+      <bpmn:documentation>Shared Week 3 agent. Scores risk for both claim and loan events from the unified intake contract.</bpmn:documentation>
+      <bpmn:extensionElements>
+        <uipath:activity version="v1">
+          <uipath:type value="Orchestrator.StartAgentJob" version="v2" />
+          <uipath:context>
+            <uipath:input name="name" type="string" value="=bindings.b_risk_agt_name" />
+            <uipath:input name="folderPath" type="string" value="=bindings.b_risk_agt_path" />
+            <uipath:input name="_label" type="string" value="RiskScoringAgent" />
+            <uipath:inputSchema type="jsonSchema"><![CDATA[{"type":"object","required":["Domain","InputData"],"properties":{"Domain":{"type":"string"},"InputData":{"type":"string"}}}]]></uipath:inputSchema>
+          </uipath:context>
+          <uipath:input name="JobArguments" type="json" target="bodyField"><![CDATA[{"Domain":"=vars.u_eventType","InputData":"=\"EventType: \" + vars.u_eventType + \"; SubjectID: \" + vars.u_subjectId + \"; SubjectName: \" + vars.u_subjectName + \"; IntakeQueue: \" + vars.u_intakeQueue + \"; IntakeReason: \" + vars.u_intakeReason + \"; IntakeConfidence: \" + vars.u_intakeConfidence + \"; ClaimDetail[CPT/DX/Billed/Network]: \" + vars.cl_cpt + \"/\" + vars.cl_dx + \"/\" + vars.cl_billed + \"/\" + vars.cl_networkStatus + \"; LoanDetail[Amount/Credit/Income/Purpose]: \" + vars.ln_loanAmount + \"/\" + vars.ln_creditScore + \"/\" + vars.ln_annualIncome + \"/\" + vars.ln_loanPurpose"}]]></uipath:input>
+          <uipath:output name="Error" type="jsonSchema" source="=Error" var="risk_err" />
+          <uipath:output name="content" type="string" source="=content" var="u_riskContent" />
+          <uipath:output name="RiskScore" type="string" source="=RiskScore" var="u_riskScore" />
+          <uipath:output name="RiskTier" type="string" source="=RiskTier" var="u_riskTier" />
+          <uipath:output name="RiskFactors" type="string" source="=RiskFactors" var="u_riskFactors" />
+          <uipath:output name="RecommendAction" type="string" source="=RecommendAction" var="u_riskRecommend" />
+        </uipath:activity>
+      </bpmn:extensionElements>
+      <bpmn:incoming>f_to_risk</bpmn:incoming>
+      <bpmn:outgoing>f_to_comp</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:serviceTask id="Activity_Compliance" name="Compliance Check Agent">
+      <bpmn:documentation>Shared Week 3 agent. Verifies the decision against regulation and emits a compliance status plus regulatory references. Grounded by the DeepWiki MCP server (open-standard Model Context Protocol) for policy lookup. Compliance output drives the hard vetoes in the disposition gateway.</bpmn:documentation>
+      <bpmn:extensionElements>
+        <uipath:activity version="v1">
+          <uipath:type value="Orchestrator.StartAgentJob" version="v2" />
+          <uipath:context>
+            <uipath:input name="name" type="string" value="=bindings.b_comp_agt_name" />
+            <uipath:input name="folderPath" type="string" value="=bindings.b_comp_agt_path" />
+            <uipath:input name="_label" type="string" value="ComplianceCheckAgent" />
+            <uipath:inputSchema type="jsonSchema"><![CDATA[{"type":"object","required":["Domain","DecisionData"],"properties":{"Domain":{"type":"string"},"DecisionData":{"type":"string"},"RiskContext":{"type":"string"}}}]]></uipath:inputSchema>
+          </uipath:context>
+          <uipath:input name="JobArguments" type="json" target="bodyField"><![CDATA[{"Domain":"=vars.u_eventType","DecisionData":"=\"EventType: \" + vars.u_eventType + \"; SubjectID: \" + vars.u_subjectId + \"; IntakeQueue: \" + vars.u_intakeQueue + \"; IntakeConfidence: \" + vars.u_intakeConfidence ","RiskContext":"=\"RiskTier: \" + vars.u_riskTier + \"; RiskScore: \" + vars.u_riskScore + \"; RiskFactors: \" + vars.u_riskFactors + \"; RiskRecommend: \" + vars.u_riskRecommend"}]]></uipath:input>
+          <uipath:output name="Error" type="jsonSchema" source="=Error" var="comp_err" />
+          <uipath:output name="content" type="string" source="=content" var="u_compContent" />
+          <uipath:output name="ComplianceStatus" type="string" source="=ComplianceStatus" var="u_compStatus" />
+          <uipath:output name="ComplianceNotes" type="string" source="=ComplianceNotes" var="u_compNotes" />
+          <uipath:output name="RegulatoryReference" type="string" source="=RegulatoryReference" var="u_compRegRef" />
+          <uipath:output name="RequiresHITL" type="string" source="=RequiresHITL" var="u_compNeedHITL" />
+        </uipath:activity>
+      </bpmn:extensionElements>
+      <bpmn:incoming>f_to_comp</bpmn:incoming>
+      <bpmn:outgoing>f_to_disp</bpmn:outgoing>
+    </bpmn:serviceTask>    <bpmn:exclusiveGateway id="Gateway_Disposition" name="Disposition Routing" default="f_disp_review">
+      <bpmn:incoming>f_to_disp</bpmn:incoming>
+      <bpmn:outgoing>f_disp_approved</bpmn:outgoing>
+      <bpmn:outgoing>f_disp_denied</bpmn:outgoing>
+      <bpmn:outgoing>f_disp_escalated</bpmn:outgoing>
+      <bpmn:outgoing>f_disp_review</bpmn:outgoing>
+    </bpmn:exclusiveGateway>    <bpmn:exclusiveGateway id="Gateway_ApprovedDomain" name="Approved — by Domain" default="f_appr_claim">
+      <bpmn:incoming>f_disp_approved</bpmn:incoming>
+      <bpmn:outgoing>f_appr_claim</bpmn:outgoing>
+      <bpmn:outgoing>f_appr_loan</bpmn:outgoing>
+    </bpmn:exclusiveGateway>    <bpmn:exclusiveGateway id="Gateway_DeniedDomain" name="Denied — by Domain" default="f_deny_claim">
+      <bpmn:incoming>f_disp_denied</bpmn:incoming>
+      <bpmn:outgoing>f_deny_claim</bpmn:outgoing>
+      <bpmn:outgoing>f_deny_loan</bpmn:outgoing>
+    </bpmn:exclusiveGateway>    <bpmn:exclusiveGateway id="Gateway_EscalDomain" name="Escalated — by Domain" default="f_esc_claim">
+      <bpmn:incoming>f_disp_escalated</bpmn:incoming>
+      <bpmn:outgoing>f_esc_claim</bpmn:outgoing>
+      <bpmn:outgoing>f_esc_loan</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:userTask id="Activity_HITL" name="Human Review — Action Center">
+      <bpmn:documentation>Unified human review gate (Action Center). Reached when disposition routes to review: a hard veto fired (compliance not pass, risk tier high, or RequiresHITL true), confidence missed the Week 1/2 threshold, or the agent queue was manual-review. One MeridianReviewApp serves both claim and loan events. 240-minute SLA timer.</bpmn:documentation>
+      <bpmn:extensionElements>
+        <uipath:activity version="v1">
+          <uipath:type value="Actions.HITL" version="v2" />
+          <uipath:context>
+            <uipath:input name="name" type="string" value="=bindings.b_hitl_name" />
+            <uipath:input name="folderPath" type="string" value="=bindings.b_hitl_path" />
+            <uipath:input name="_label" type="string" value="MeridianReviewApp" />
+            <uipath:input name="taskTitle" type="string" value="Meridian Decision Review" />
+            <uipath:input name="assignmentCriteria" type="string" value="user" />
+            <uipath:input name="recipient" type="json" />
+            <uipath:input name="priority" type="string" value="Medium" />
+            <uipath:input name="labels" type="string" />
+            <uipath:input name="actionCatalogName" type="string" />
+            <uipath:input name="enableActionableNotifications" type="boolean" value="false" />
+            <uipath:input name="StartCriteria" type="string" value="0" />
+            <uipath:input name="EndCriteria" type="string" value="2" />
+            <uipath:input name="Timer" type="number" value="240" />
+            <uipath:input name="ActionDataOutcome" type="string" value="0" />
+            <uipath:inputSchema type="jsonSchema"><![CDATA[{"$schema":"http://json-schema.org/draft-07/schema#","type":"object","properties":{"Content":{"type":"string"},"Comment":{"type":"string"}},"required":[]}]]></uipath:inputSchema>
+          </uipath:context>
+          <uipath:input name="HitlTaskArguments" type="json" target="bodyField"><![CDATA[{"Content":"=\"=== MERIDIAN DECISION REVIEW ===\" + \"\\n\" + \"Event Type: \" + vars.u_eventType + \"\\n\" + \"Subject: \" + vars.u_subjectId + \" | \" + vars.u_subjectName + \"\\n\" + \"Proposed Disposition: \" + vars.u_disposition + \"\\n\\n\" + \"=== INTAKE ===\" + \"\\n\" + \"Queue: \" + vars.u_intakeQueue + \" | Confidence: \" + vars.u_intakeConfidence + \"\\n\" + \"Reason: \" + vars.u_intakeReason + \"\\n\\n\" + \"=== RISK ===\" + \"\\n\" + \"Tier: \" + vars.u_riskTier + \" | Score: \" + vars.u_riskScore + \"\\n\" + \"Factors: \" + vars.u_riskFactors + \"\\n\" + \"Recommended: \" + vars.u_riskRecommend + \"\\n\\n\" + \"=== COMPLIANCE ===\" + \"\\n\" + \"Status: \" + vars.u_compStatus + \"\\n\" + \"Notes: \" + vars.u_compNotes + \"\\n\" + \"Regulatory Reference: \" + vars.u_compRegRef","Comment":null}]]></uipath:input>
+          <uipath:output name="Error" type="jsonSchema" source="=Error" var="hitl_err" />
+          <uipath:output name="Comment" type="string" source="=Comment" var="u_hitlComment" />
+          <uipath:output name="Action" type="string" source="=Action" var="u_hitlAction" options="[{&#34;value&#34;:&#34;approve&#34;,&#34;label&#34;:&#34;approve&#34;},{&#34;value&#34;:&#34;reject&#34;,&#34;label&#34;:&#34;reject&#34;}]" />
+        </uipath:activity>
+      </bpmn:extensionElements>
+      <bpmn:incoming>f_disp_review</bpmn:incoming>
+      <bpmn:outgoing>f_to_reviewdomain</bpmn:outgoing>
+    </bpmn:userTask>    <bpmn:exclusiveGateway id="Gateway_ReviewDomain" name="Review — by Domain" default="f_rev_claim">
+      <bpmn:incoming>f_to_reviewdomain</bpmn:incoming>
+      <bpmn:outgoing>f_rev_claim</bpmn:outgoing>
+      <bpmn:outgoing>f_rev_loan</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:sendTask id="Activity_Q_ClaimApproved" name="Queue: CascadeClaims_AutoPay">
+      <bpmn:documentation>Disposition = approved. Writes a queue item to the existing Week 1/2 queue CascadeClaims_AutoPay so downstream fulfillment bots pick up the work. Reuses the established queue rather than creating a new one.</bpmn:documentation>
+      <bpmn:extensionElements>
+        <uipath:activity version="v1">
+          <uipath:type value="Orchestrator.CreateQueueItem" version="v2" />
+          <uipath:context>
+            <uipath:input name="name" type="string" value="=bindings.b_claimapproved_name" />
+            <uipath:input name="folderPath" type="string" value="=bindings.b_claimapproved_path" />
+            <uipath:input name="_label" type="string" value="CascadeClaims_AutoPay" />
+            <uipath:inputSchema type="jsonSchema"><![CDATA[{"$schema":"http://json-schema.org/draft-07/schema#","type":"object","properties":{"SpecificContent":{"type":"object"},"DueDate":{"type":"datetime"},"DeferDate":{"type":"datetime"},"Priority":{"type":"dropdown"},"Reference":{"type":"string"}},"required":[]}]]></uipath:inputSchema>
+          </uipath:context>
+          <uipath:input name="ItemData" type="json" target="body"><![CDATA[{"SpecificContent":{"EventType":"=vars.u_eventType","SubjectID":"=vars.u_subjectId","SubjectName":"=vars.u_subjectName","IntakeQueue":"=vars.u_intakeQueue","IntakeReason":"=vars.u_intakeReason","IntakeConfidence":"=vars.u_intakeConfidence","RiskTier":"=vars.u_riskTier","RiskScore":"=vars.u_riskScore","RiskRecommendation":"=vars.u_riskRecommend","ComplianceStatus":"=vars.u_compStatus","RegulatoryReference":"=vars.u_compRegRef","HITLAction":"=vars.u_hitlAction","HITLComment":"=vars.u_hitlComment","Disposition":"approved"},"DueDate":null,"DeferDate":null,"Priority":null,"Reference":"=vars.u_subjectId"}]]></uipath:input>
+          <uipath:output name="response" type="jsonSchema" source="=result" var="q_claimapproved_resp" />
+          <uipath:output name="Error" type="jsonSchema" source="=Error" var="q_claimapproved_err" />
+        </uipath:activity>
+      </bpmn:extensionElements>
+      <bpmn:incoming>f_appr_claim</bpmn:incoming>
+      <bpmn:outgoing>f_qdone_1</bpmn:outgoing>
+    </bpmn:sendTask>
+    <bpmn:sendTask id="Activity_Q_LoanApproved" name="Queue: LoanApplications_AutoApprove">
+      <bpmn:documentation>Disposition = approved. Writes a queue item to the existing Week 1/2 queue LoanApplications_AutoApprove so downstream fulfillment bots pick up the work. Reuses the established queue rather than creating a new one.</bpmn:documentation>
+      <bpmn:extensionElements>
+        <uipath:activity version="v1">
+          <uipath:type value="Orchestrator.CreateQueueItem" version="v2" />
+          <uipath:context>
+            <uipath:input name="name" type="string" value="=bindings.b_loanapproved_name" />
+            <uipath:input name="folderPath" type="string" value="=bindings.b_loanapproved_path" />
+            <uipath:input name="_label" type="string" value="LoanApplications_AutoApprove" />
+            <uipath:inputSchema type="jsonSchema"><![CDATA[{"$schema":"http://json-schema.org/draft-07/schema#","type":"object","properties":{"SpecificContent":{"type":"object"},"DueDate":{"type":"datetime"},"DeferDate":{"type":"datetime"},"Priority":{"type":"dropdown"},"Reference":{"type":"string"}},"required":[]}]]></uipath:inputSchema>
+          </uipath:context>
+          <uipath:input name="ItemData" type="json" target="body"><![CDATA[{"SpecificContent":{"EventType":"=vars.u_eventType","SubjectID":"=vars.u_subjectId","SubjectName":"=vars.u_subjectName","IntakeQueue":"=vars.u_intakeQueue","IntakeReason":"=vars.u_intakeReason","IntakeConfidence":"=vars.u_intakeConfidence","RiskTier":"=vars.u_riskTier","RiskScore":"=vars.u_riskScore","RiskRecommendation":"=vars.u_riskRecommend","ComplianceStatus":"=vars.u_compStatus","RegulatoryReference":"=vars.u_compRegRef","HITLAction":"=vars.u_hitlAction","HITLComment":"=vars.u_hitlComment","Disposition":"approved"},"DueDate":null,"DeferDate":null,"Priority":null,"Reference":"=vars.u_subjectId"}]]></uipath:input>
+          <uipath:output name="response" type="jsonSchema" source="=result" var="q_loanapproved_resp" />
+          <uipath:output name="Error" type="jsonSchema" source="=Error" var="q_loanapproved_err" />
+        </uipath:activity>
+      </bpmn:extensionElements>
+      <bpmn:incoming>f_appr_loan</bpmn:incoming>
+      <bpmn:outgoing>f_qdone_2</bpmn:outgoing>
+    </bpmn:sendTask>
+    <bpmn:sendTask id="Activity_Q_ClaimDenied" name="Queue: CascadeClaims_AutoDeny">
+      <bpmn:documentation>Disposition = denied. Writes a queue item to the existing Week 1/2 queue CascadeClaims_AutoDeny so downstream fulfillment bots pick up the work. Reuses the established queue rather than creating a new one.</bpmn:documentation>
+      <bpmn:extensionElements>
+        <uipath:activity version="v1">
+          <uipath:type value="Orchestrator.CreateQueueItem" version="v2" />
+          <uipath:context>
+            <uipath:input name="name" type="string" value="=bindings.b_claimdenied_name" />
+            <uipath:input name="folderPath" type="string" value="=bindings.b_claimdenied_path" />
+            <uipath:input name="_label" type="string" value="CascadeClaims_AutoDeny" />
+            <uipath:inputSchema type="jsonSchema"><![CDATA[{"$schema":"http://json-schema.org/draft-07/schema#","type":"object","properties":{"SpecificContent":{"type":"object"},"DueDate":{"type":"datetime"},"DeferDate":{"type":"datetime"},"Priority":{"type":"dropdown"},"Reference":{"type":"string"}},"required":[]}]]></uipath:inputSchema>
+          </uipath:context>
+          <uipath:input name="ItemData" type="json" target="body"><![CDATA[{"SpecificContent":{"EventType":"=vars.u_eventType","SubjectID":"=vars.u_subjectId","SubjectName":"=vars.u_subjectName","IntakeQueue":"=vars.u_intakeQueue","IntakeReason":"=vars.u_intakeReason","IntakeConfidence":"=vars.u_intakeConfidence","RiskTier":"=vars.u_riskTier","RiskScore":"=vars.u_riskScore","RiskRecommendation":"=vars.u_riskRecommend","ComplianceStatus":"=vars.u_compStatus","RegulatoryReference":"=vars.u_compRegRef","HITLAction":"=vars.u_hitlAction","HITLComment":"=vars.u_hitlComment","Disposition":"denied"},"DueDate":null,"DeferDate":null,"Priority":null,"Reference":"=vars.u_subjectId"}]]></uipath:input>
+          <uipath:output name="response" type="jsonSchema" source="=result" var="q_claimdenied_resp" />
+          <uipath:output name="Error" type="jsonSchema" source="=Error" var="q_claimdenied_err" />
+        </uipath:activity>
+      </bpmn:extensionElements>
+      <bpmn:incoming>f_deny_claim</bpmn:incoming>
+      <bpmn:outgoing>f_qdone_3</bpmn:outgoing>
+    </bpmn:sendTask>
+    <bpmn:sendTask id="Activity_Q_LoanDenied" name="Queue: LoanApplications_Reject">
+      <bpmn:documentation>Disposition = denied. Writes a queue item to the existing Week 1/2 queue LoanApplications_Reject so downstream fulfillment bots pick up the work. Reuses the established queue rather than creating a new one.</bpmn:documentation>
+      <bpmn:extensionElements>
+        <uipath:activity version="v1">
+          <uipath:type value="Orchestrator.CreateQueueItem" version="v2" />
+          <uipath:context>
+            <uipath:input name="name" type="string" value="=bindings.b_loandenied_name" />
+            <uipath:input name="folderPath" type="string" value="=bindings.b_loandenied_path" />
+            <uipath:input name="_label" type="string" value="LoanApplications_Reject" />
+            <uipath:inputSchema type="jsonSchema"><![CDATA[{"$schema":"http://json-schema.org/draft-07/schema#","type":"object","properties":{"SpecificContent":{"type":"object"},"DueDate":{"type":"datetime"},"DeferDate":{"type":"datetime"},"Priority":{"type":"dropdown"},"Reference":{"type":"string"}},"required":[]}]]></uipath:inputSchema>
+          </uipath:context>
+          <uipath:input name="ItemData" type="json" target="body"><![CDATA[{"SpecificContent":{"EventType":"=vars.u_eventType","SubjectID":"=vars.u_subjectId","SubjectName":"=vars.u_subjectName","IntakeQueue":"=vars.u_intakeQueue","IntakeReason":"=vars.u_intakeReason","IntakeConfidence":"=vars.u_intakeConfidence","RiskTier":"=vars.u_riskTier","RiskScore":"=vars.u_riskScore","RiskRecommendation":"=vars.u_riskRecommend","ComplianceStatus":"=vars.u_compStatus","RegulatoryReference":"=vars.u_compRegRef","HITLAction":"=vars.u_hitlAction","HITLComment":"=vars.u_hitlComment","Disposition":"denied"},"DueDate":null,"DeferDate":null,"Priority":null,"Reference":"=vars.u_subjectId"}]]></uipath:input>
+          <uipath:output name="response" type="jsonSchema" source="=result" var="q_loandenied_resp" />
+          <uipath:output name="Error" type="jsonSchema" source="=Error" var="q_loandenied_err" />
+        </uipath:activity>
+      </bpmn:extensionElements>
+      <bpmn:incoming>f_deny_loan</bpmn:incoming>
+      <bpmn:outgoing>f_qdone_4</bpmn:outgoing>
+    </bpmn:sendTask>
+    <bpmn:sendTask id="Activity_Q_ClaimEscalated" name="Queue: CascadeClaims_SIUReferral">
+      <bpmn:documentation>Disposition = escalated. Writes a queue item to the existing Week 1/2 queue CascadeClaims_SIUReferral so downstream fulfillment bots pick up the work. Reuses the established queue rather than creating a new one.</bpmn:documentation>
+      <bpmn:extensionElements>
+        <uipath:activity version="v1">
+          <uipath:type value="Orchestrator.CreateQueueItem" version="v2" />
+          <uipath:context>
+            <uipath:input name="name" type="string" value="=bindings.b_claimescalated_name" />
+            <uipath:input name="folderPath" type="string" value="=bindings.b_claimescalated_path" />
+            <uipath:input name="_label" type="string" value="CascadeClaims_SIUReferral" />
+            <uipath:inputSchema type="jsonSchema"><![CDATA[{"$schema":"http://json-schema.org/draft-07/schema#","type":"object","properties":{"SpecificContent":{"type":"object"},"DueDate":{"type":"datetime"},"DeferDate":{"type":"datetime"},"Priority":{"type":"dropdown"},"Reference":{"type":"string"}},"required":[]}]]></uipath:inputSchema>
+          </uipath:context>
+          <uipath:input name="ItemData" type="json" target="body"><![CDATA[{"SpecificContent":{"EventType":"=vars.u_eventType","SubjectID":"=vars.u_subjectId","SubjectName":"=vars.u_subjectName","IntakeQueue":"=vars.u_intakeQueue","IntakeReason":"=vars.u_intakeReason","IntakeConfidence":"=vars.u_intakeConfidence","RiskTier":"=vars.u_riskTier","RiskScore":"=vars.u_riskScore","RiskRecommendation":"=vars.u_riskRecommend","ComplianceStatus":"=vars.u_compStatus","RegulatoryReference":"=vars.u_compRegRef","HITLAction":"=vars.u_hitlAction","HITLComment":"=vars.u_hitlComment","Disposition":"escalated"},"DueDate":null,"DeferDate":null,"Priority":null,"Reference":"=vars.u_subjectId"}]]></uipath:input>
+          <uipath:output name="response" type="jsonSchema" source="=result" var="q_claimescalated_resp" />
+          <uipath:output name="Error" type="jsonSchema" source="=Error" var="q_claimescalated_err" />
+        </uipath:activity>
+      </bpmn:extensionElements>
+      <bpmn:incoming>f_esc_claim</bpmn:incoming>
+      <bpmn:outgoing>f_qdone_5</bpmn:outgoing>
+    </bpmn:sendTask>
+    <bpmn:sendTask id="Activity_Q_LoanEscalated" name="Queue: LoanApplications_HighValueReview">
+      <bpmn:documentation>Disposition = escalated. Writes a queue item to the existing Week 1/2 queue LoanApplications_HighValueReview so downstream fulfillment bots pick up the work. Reuses the established queue rather than creating a new one.</bpmn:documentation>
+      <bpmn:extensionElements>
+        <uipath:activity version="v1">
+          <uipath:type value="Orchestrator.CreateQueueItem" version="v2" />
+          <uipath:context>
+            <uipath:input name="name" type="string" value="=bindings.b_loanescalated_name" />
+            <uipath:input name="folderPath" type="string" value="=bindings.b_loanescalated_path" />
+            <uipath:input name="_label" type="string" value="LoanApplications_HighValueReview" />
+            <uipath:inputSchema type="jsonSchema"><![CDATA[{"$schema":"http://json-schema.org/draft-07/schema#","type":"object","properties":{"SpecificContent":{"type":"object"},"DueDate":{"type":"datetime"},"DeferDate":{"type":"datetime"},"Priority":{"type":"dropdown"},"Reference":{"type":"string"}},"required":[]}]]></uipath:inputSchema>
+          </uipath:context>
+          <uipath:input name="ItemData" type="json" target="body"><![CDATA[{"SpecificContent":{"EventType":"=vars.u_eventType","SubjectID":"=vars.u_subjectId","SubjectName":"=vars.u_subjectName","IntakeQueue":"=vars.u_intakeQueue","IntakeReason":"=vars.u_intakeReason","IntakeConfidence":"=vars.u_intakeConfidence","RiskTier":"=vars.u_riskTier","RiskScore":"=vars.u_riskScore","RiskRecommendation":"=vars.u_riskRecommend","ComplianceStatus":"=vars.u_compStatus","RegulatoryReference":"=vars.u_compRegRef","HITLAction":"=vars.u_hitlAction","HITLComment":"=vars.u_hitlComment","Disposition":"escalated"},"DueDate":null,"DeferDate":null,"Priority":null,"Reference":"=vars.u_subjectId"}]]></uipath:input>
+          <uipath:output name="response" type="jsonSchema" source="=result" var="q_loanescalated_resp" />
+          <uipath:output name="Error" type="jsonSchema" source="=Error" var="q_loanescalated_err" />
+        </uipath:activity>
+      </bpmn:extensionElements>
+      <bpmn:incoming>f_esc_loan</bpmn:incoming>
+      <bpmn:outgoing>f_qdone_6</bpmn:outgoing>
+    </bpmn:sendTask>
+    <bpmn:sendTask id="Activity_Q_ClaimReview" name="Queue: CascadeClaims_ManualReview">
+      <bpmn:documentation>Disposition = review. Writes a queue item to the existing Week 1/2 queue CascadeClaims_ManualReview so downstream fulfillment bots pick up the work. Reuses the established queue rather than creating a new one.</bpmn:documentation>
+      <bpmn:extensionElements>
+        <uipath:activity version="v1">
+          <uipath:type value="Orchestrator.CreateQueueItem" version="v2" />
+          <uipath:context>
+            <uipath:input name="name" type="string" value="=bindings.b_claimreview_name" />
+            <uipath:input name="folderPath" type="string" value="=bindings.b_claimreview_path" />
+            <uipath:input name="_label" type="string" value="CascadeClaims_ManualReview" />
+            <uipath:inputSchema type="jsonSchema"><![CDATA[{"$schema":"http://json-schema.org/draft-07/schema#","type":"object","properties":{"SpecificContent":{"type":"object"},"DueDate":{"type":"datetime"},"DeferDate":{"type":"datetime"},"Priority":{"type":"dropdown"},"Reference":{"type":"string"}},"required":[]}]]></uipath:inputSchema>
+          </uipath:context>
+          <uipath:input name="ItemData" type="json" target="body"><![CDATA[{"SpecificContent":{"EventType":"=vars.u_eventType","SubjectID":"=vars.u_subjectId","SubjectName":"=vars.u_subjectName","IntakeQueue":"=vars.u_intakeQueue","IntakeReason":"=vars.u_intakeReason","IntakeConfidence":"=vars.u_intakeConfidence","RiskTier":"=vars.u_riskTier","RiskScore":"=vars.u_riskScore","RiskRecommendation":"=vars.u_riskRecommend","ComplianceStatus":"=vars.u_compStatus","RegulatoryReference":"=vars.u_compRegRef","HITLAction":"=vars.u_hitlAction","HITLComment":"=vars.u_hitlComment","Disposition":"review"},"DueDate":null,"DeferDate":null,"Priority":null,"Reference":"=vars.u_subjectId"}]]></uipath:input>
+          <uipath:output name="response" type="jsonSchema" source="=result" var="q_claimreview_resp" />
+          <uipath:output name="Error" type="jsonSchema" source="=Error" var="q_claimreview_err" />
+        </uipath:activity>
+      </bpmn:extensionElements>
+      <bpmn:incoming>f_rev_claim</bpmn:incoming>
+      <bpmn:outgoing>f_qdone_7</bpmn:outgoing>
+    </bpmn:sendTask>
+    <bpmn:sendTask id="Activity_Q_LoanReview" name="Queue: LoanApplications_ManualReview">
+      <bpmn:documentation>Disposition = review. Writes a queue item to the existing Week 1/2 queue LoanApplications_ManualReview so downstream fulfillment bots pick up the work. Reuses the established queue rather than creating a new one.</bpmn:documentation>
+      <bpmn:extensionElements>
+        <uipath:activity version="v1">
+          <uipath:type value="Orchestrator.CreateQueueItem" version="v2" />
+          <uipath:context>
+            <uipath:input name="name" type="string" value="=bindings.b_loanreview_name" />
+            <uipath:input name="folderPath" type="string" value="=bindings.b_loanreview_path" />
+            <uipath:input name="_label" type="string" value="LoanApplications_ManualReview" />
+            <uipath:inputSchema type="jsonSchema"><![CDATA[{"$schema":"http://json-schema.org/draft-07/schema#","type":"object","properties":{"SpecificContent":{"type":"object"},"DueDate":{"type":"datetime"},"DeferDate":{"type":"datetime"},"Priority":{"type":"dropdown"},"Reference":{"type":"string"}},"required":[]}]]></uipath:inputSchema>
+          </uipath:context>
+          <uipath:input name="ItemData" type="json" target="body"><![CDATA[{"SpecificContent":{"EventType":"=vars.u_eventType","SubjectID":"=vars.u_subjectId","SubjectName":"=vars.u_subjectName","IntakeQueue":"=vars.u_intakeQueue","IntakeReason":"=vars.u_intakeReason","IntakeConfidence":"=vars.u_intakeConfidence","RiskTier":"=vars.u_riskTier","RiskScore":"=vars.u_riskScore","RiskRecommendation":"=vars.u_riskRecommend","ComplianceStatus":"=vars.u_compStatus","RegulatoryReference":"=vars.u_compRegRef","HITLAction":"=vars.u_hitlAction","HITLComment":"=vars.u_hitlComment","Disposition":"review"},"DueDate":null,"DeferDate":null,"Priority":null,"Reference":"=vars.u_subjectId"}]]></uipath:input>
+          <uipath:output name="response" type="jsonSchema" source="=result" var="q_loanreview_resp" />
+          <uipath:output name="Error" type="jsonSchema" source="=Error" var="q_loanreview_err" />
+        </uipath:activity>
+      </bpmn:extensionElements>
+      <bpmn:incoming>f_rev_loan</bpmn:incoming>
+      <bpmn:outgoing>f_qdone_8</bpmn:outgoing>
+    </bpmn:sendTask>    <bpmn:exclusiveGateway id="Gateway_PostQueue" name="Converge to Communication">
+      <bpmn:incoming>f_qdone_1</bpmn:incoming>
+      <bpmn:incoming>f_qdone_2</bpmn:incoming>
+      <bpmn:incoming>f_qdone_3</bpmn:incoming>
+      <bpmn:incoming>f_qdone_4</bpmn:incoming>
+      <bpmn:incoming>f_qdone_5</bpmn:incoming>
+      <bpmn:incoming>f_qdone_6</bpmn:incoming>
+      <bpmn:incoming>f_qdone_7</bpmn:incoming>
+      <bpmn:incoming>f_qdone_8</bpmn:incoming>
+      <bpmn:outgoing>f_to_comm</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:serviceTask id="Activity_Communication" name="Customer Communication Agent">
+      <bpmn:documentation>Shared Week 3 agent. Drafts the customer-facing outcome letter for EVERY disposition — auto and reviewed alike.</bpmn:documentation>
+      <bpmn:extensionElements>
+        <uipath:activity version="v1">
+          <uipath:type value="Orchestrator.StartAgentJob" version="v2" />
+          <uipath:context>
+            <uipath:input name="name" type="string" value="=bindings.b_comm_agt_name" />
+            <uipath:input name="folderPath" type="string" value="=bindings.b_comm_agt_path" />
+            <uipath:input name="_label" type="string" value="CustomerCommunicationAgent" />
+            <uipath:inputSchema type="jsonSchema"><![CDATA[{"type":"object","required":["Domain","CustomerName","OutcomeSummary"],"properties":{"Domain":{"type":"string"},"CustomerName":{"type":"string"},"OutcomeSummary":{"type":"string"}}}]]></uipath:inputSchema>
+          </uipath:context>
+          <uipath:input name="JobArguments" type="json" target="bodyField"><![CDATA[{"Domain":"=vars.u_eventType","CustomerName":"=vars.u_subjectName","OutcomeSummary":"=\"EventType: \" + vars.u_eventType + \"; Subject: \" + vars.u_subjectId + \"; Disposition: \" + vars.u_disposition + \"; IntakeQueue: \" + vars.u_intakeQueue + \"; RiskTier: \" + vars.u_riskTier + \"; ComplianceStatus: \" + vars.u_compStatus + \"; HITLAction: \" + vars.u_hitlAction "}]]></uipath:input>
+          <uipath:output name="Error" type="jsonSchema" source="=Error" var="comm_err" />
+          <uipath:output name="content" type="string" source="=content" var="u_commContent" />
+          <uipath:output name="Status" type="string" source="=Status" var="u_commStatus" />
+          <uipath:output name="LetterSubject" type="string" source="=LetterSubject" var="u_letterSubject" />
+          <uipath:output name="LetterBody" type="string" source="=LetterBody" var="u_letterBody" />
+        </uipath:activity>
+      </bpmn:extensionElements>
+      <bpmn:incoming>f_to_comm</bpmn:incoming>
+      <bpmn:outgoing>f_to_de</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:sendTask id="Activity_WriteDecisionEvent" name="Write DecisionEvent (Audit Trail)">
+      <bpmn:documentation>Persists the full decision lifecycle to the unified DecisionEvent entity. Every stage logged under one stable EventID. FinalStatus carries the unified disposition. Six-year retention satisfies the post-merger audit window and SR 11-7 evidence requirement.</bpmn:documentation>
+      <bpmn:extensionElements>
+        <uipath:activity version="v1">
+          <uipath:type value="Intsvc.ActivityExecution" version="v1" />
+          <uipath:context>
+            <uipath:input name="connectorKey" type="string" value="uipath-uipath-dataservice" />
+            <uipath:input name="connection" type="string" value="=bindings.b_ds_conn" />
+            <uipath:input name="folderKey" type="string" value="=bindings.b_ds_fld" />
+            <uipath:input name="resourceKey" type="string" value="97c48cba-eddc-486a-bd1e-642b2040a2eb" />
+            <uipath:input name="operation" type="string" value="CreateEntityRecordCurated" />
+            <uipath:input name="objectName" type="string" value="CreateEntityRecordCurated" />
+            <uipath:input name="method" type="string" value="POST" />
+            <uipath:input name="path" type="string" value="/v2/{entityName}/CreateEntityRecord" />
+            <uipath:input name="metadata" type="json"><![CDATA[{"designTimeMetadata":{"activityConfig":{"isCurated":true},"designTimeLookups":{"entityName":[{"id":"DecisionEvent","title":"DecisionEvent"}]}},"telemetryData":{"operationType":"Create","objectName":"CreateEntityRecordCurated","connectorKey":"uipath-uipath-dataservice","primaryKeyName":"Id"},"inputMetadata":{},"errorState":{"hasError":false},"bindings":[]}]]></uipath:input>
+          </uipath:context>
+          <uipath:input name="entityName" type="string" value="DecisionEvent" target="path" />
+          <uipath:input name="expansionLevel" type="string" value="3" target="query" />
+          <uipath:input name="body" type="json" target="body"><![CDATA[{"EventID":"=vars.u_subjectId","EventType":"=vars.u_eventType","SubjectID":"=vars.u_subjectId","SubjectName":"=vars.u_subjectName","IntakeQueue":"=vars.u_intakeQueue","IntakeReason":"=vars.u_intakeReason","IntakeConfidence":"=vars.u_intakeConfidence","RiskScore":"=vars.u_riskScore","RiskTier":"=vars.u_riskTier","RiskFactors":"=vars.u_riskFactors","RiskRecommendation":"=vars.u_riskRecommend","ComplianceStatus":"=vars.u_compStatus","ComplianceNotes":"=vars.u_compNotes","ComplianceCitations":"=vars.u_compRegRef","RequiresHITL":"=vars.u_compNeedHITL","HITLAction":"=vars.u_hitlAction","HITLComment":"=vars.u_hitlComment","CommunicationDraft":"=vars.u_letterBody","FinalStatus":"=vars.u_disposition"}]]></uipath:input>
+          <uipath:output name="Id" type="string" source="=response.Id" var="de_id" />
+          <uipath:output name="response" type="jsonSchema" source="=response" var="de_resp" />
+          <uipath:output name="Error" type="jsonSchema" source="=Error" var="de_err" />
+        </uipath:activity>
+      </bpmn:extensionElements>
+      <bpmn:incoming>f_to_de</bpmn:incoming>
+      <bpmn:outgoing>f_to_end</bpmn:outgoing>
+    </bpmn:sendTask>    <bpmn:endEvent id="Event_End" name="Decision Complete"><bpmn:incoming>f_to_end</bpmn:incoming></bpmn:endEvent>
+    <bpmn:sequenceFlow id="f_to_router" sourceRef="Event_FileUploaded" targetRef="Activity_IntakeRouter" />
+    <bpmn:sequenceFlow id="f_router_out" sourceRef="Activity_IntakeRouter" targetRef="Gateway_DocType" />
+    <bpmn:sequenceFlow id="f_dt_loan" name="loan" sourceRef="Gateway_DocType" targetRef="Activity_ExtractLoan"><bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">=vars.u_docType == "loan"</bpmn:conditionExpression></bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="f_dt_claim" name="claim (default)" sourceRef="Gateway_DocType" targetRef="Activity_ExtractClaim" />
+    <bpmn:sequenceFlow id="f_cl_intake" sourceRef="Activity_ExtractClaim" targetRef="Activity_ClaimsIntake" />
+    <bpmn:sequenceFlow id="f_ln_intake" sourceRef="Activity_ExtractLoan" targetRef="Activity_LoanIntake" />
+    <bpmn:sequenceFlow id="f_cl_converge" sourceRef="Activity_ClaimsIntake" targetRef="Gateway_Converge" />
+    <bpmn:sequenceFlow id="f_ln_converge" sourceRef="Activity_LoanIntake" targetRef="Gateway_Converge" />
+    <bpmn:sequenceFlow id="f_to_risk" sourceRef="Gateway_Converge" targetRef="Activity_RiskScoring" />
+    <bpmn:sequenceFlow id="f_to_comp" sourceRef="Activity_RiskScoring" targetRef="Activity_Compliance" />
+    <bpmn:sequenceFlow id="f_to_disp" sourceRef="Activity_Compliance" targetRef="Gateway_Disposition" />
+    <bpmn:sequenceFlow id="f_disp_approved" name="approved" sourceRef="Gateway_Disposition" targetRef="Gateway_ApprovedDomain"><bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">=(vars.u_compStatus == "pass" &amp;&amp; vars.u_riskTier != "high" &amp;&amp; vars.u_compNeedHITL != "true") &amp;&amp; ((vars.u_eventType == "claim" &amp;&amp; vars.u_intakeQueue == "auto-pay" &amp;&amp; vars.u_intakeConfidence &gt;= 0.9) || (vars.u_eventType == "loan" &amp;&amp; vars.u_intakeQueue == "auto-approve" &amp;&amp; vars.u_intakeConfidence &gt;= 0.7))</bpmn:conditionExpression></bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="f_disp_denied" name="denied" sourceRef="Gateway_Disposition" targetRef="Gateway_DeniedDomain"><bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">=(vars.u_compStatus == "pass" &amp;&amp; vars.u_riskTier != "high" &amp;&amp; vars.u_compNeedHITL != "true") &amp;&amp; ((vars.u_eventType == "claim" &amp;&amp; vars.u_intakeQueue == "auto-deny" &amp;&amp; vars.u_intakeConfidence &gt;= 0.9) || (vars.u_eventType == "loan" &amp;&amp; vars.u_intakeQueue == "reject" &amp;&amp; vars.u_intakeConfidence &gt;= 0.9))</bpmn:conditionExpression></bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="f_disp_escalated" name="escalated" sourceRef="Gateway_Disposition" targetRef="Gateway_EscalDomain"><bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">=(vars.u_eventType == "claim" &amp;&amp; vars.u_intakeQueue == "siu-referral" &amp;&amp; vars.u_intakeConfidence &gt;= 0.9) || (vars.u_eventType == "loan" &amp;&amp; (vars.u_intakeQueue == "high-value-review" || vars.ln_loanAmount &gt;= 500000))</bpmn:conditionExpression></bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="f_disp_review" name="review (default)" sourceRef="Gateway_Disposition" targetRef="Activity_HITL" />
+    <bpmn:sequenceFlow id="f_appr_claim" name="claim" sourceRef="Gateway_ApprovedDomain" targetRef="Activity_Q_ClaimApproved" />
+    <bpmn:sequenceFlow id="f_appr_loan" name="loan" sourceRef="Gateway_ApprovedDomain" targetRef="Activity_Q_LoanApproved"><bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">=vars.u_eventType == "loan"</bpmn:conditionExpression></bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="f_deny_claim" name="claim" sourceRef="Gateway_DeniedDomain" targetRef="Activity_Q_ClaimDenied" />
+    <bpmn:sequenceFlow id="f_deny_loan" name="loan" sourceRef="Gateway_DeniedDomain" targetRef="Activity_Q_LoanDenied"><bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">=vars.u_eventType == "loan"</bpmn:conditionExpression></bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="f_esc_claim" name="claim" sourceRef="Gateway_EscalDomain" targetRef="Activity_Q_ClaimEscalated" />
+    <bpmn:sequenceFlow id="f_esc_loan" name="loan" sourceRef="Gateway_EscalDomain" targetRef="Activity_Q_LoanEscalated"><bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">=vars.u_eventType == "loan"</bpmn:conditionExpression></bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="f_to_reviewdomain" sourceRef="Activity_HITL" targetRef="Gateway_ReviewDomain" />
+    <bpmn:sequenceFlow id="f_rev_claim" name="claim" sourceRef="Gateway_ReviewDomain" targetRef="Activity_Q_ClaimReview" />
+    <bpmn:sequenceFlow id="f_rev_loan" name="loan" sourceRef="Gateway_ReviewDomain" targetRef="Activity_Q_LoanReview"><bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">=vars.u_eventType == "loan"</bpmn:conditionExpression></bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="f_qdone_1" sourceRef="Activity_Q_ClaimApproved" targetRef="Gateway_PostQueue" />
+    <bpmn:sequenceFlow id="f_qdone_2" sourceRef="Activity_Q_LoanApproved" targetRef="Gateway_PostQueue" />
+    <bpmn:sequenceFlow id="f_qdone_3" sourceRef="Activity_Q_ClaimDenied" targetRef="Gateway_PostQueue" />
+    <bpmn:sequenceFlow id="f_qdone_4" sourceRef="Activity_Q_LoanDenied" targetRef="Gateway_PostQueue" />
+    <bpmn:sequenceFlow id="f_qdone_5" sourceRef="Activity_Q_ClaimEscalated" targetRef="Gateway_PostQueue" />
+    <bpmn:sequenceFlow id="f_qdone_6" sourceRef="Activity_Q_LoanEscalated" targetRef="Gateway_PostQueue" />
+    <bpmn:sequenceFlow id="f_qdone_7" sourceRef="Activity_Q_ClaimReview" targetRef="Gateway_PostQueue" />
+    <bpmn:sequenceFlow id="f_qdone_8" sourceRef="Activity_Q_LoanReview" targetRef="Gateway_PostQueue" />
+    <bpmn:sequenceFlow id="f_to_comm" sourceRef="Gateway_PostQueue" targetRef="Activity_Communication" />
+    <bpmn:sequenceFlow id="f_to_de" sourceRef="Activity_Communication" targetRef="Activity_WriteDecisionEvent" />
+    <bpmn:sequenceFlow id="f_to_end" sourceRef="Activity_WriteDecisionEvent" targetRef="Event_End" />
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="BPMNDiagram_Meridian">
+    <bpmndi:BPMNPlane id="BPMNPlane_Meridian" bpmnElement="Process_Meridian">
+      <bpmndi:BPMNShape id="S_Event_FileUploaded" bpmnElement="Event_FileUploaded"><dc:Bounds x="60" y="342" width="36" height="36" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_Activity_IntakeRouter" bpmnElement="Activity_IntakeRouter"><dc:Bounds x="140" y="320" width="120" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_Gateway_DocType" bpmnElement="Gateway_DocType"><dc:Bounds x="300" y="335" width="50" height="50" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_Activity_ExtractClaim" bpmnElement="Activity_ExtractClaim"><dc:Bounds x="400" y="200" width="120" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_Activity_ClaimsIntake" bpmnElement="Activity_ClaimsIntake"><dc:Bounds x="560" y="200" width="120" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_Activity_ExtractLoan" bpmnElement="Activity_ExtractLoan"><dc:Bounds x="400" y="440" width="120" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_Activity_LoanIntake" bpmnElement="Activity_LoanIntake"><dc:Bounds x="560" y="440" width="120" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_Gateway_Converge" bpmnElement="Gateway_Converge"><dc:Bounds x="730" y="335" width="50" height="50" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_Activity_RiskScoring" bpmnElement="Activity_RiskScoring"><dc:Bounds x="590" y="300" width="120" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_Activity_Compliance" bpmnElement="Activity_Compliance"><dc:Bounds x="750" y="300" width="120" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_Gateway_Disposition" bpmnElement="Gateway_Disposition"><dc:Bounds x="920" y="315" width="50" height="50" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_Gateway_ApprovedDomain" bpmnElement="Gateway_ApprovedDomain"><dc:Bounds x="1040" y="75" width="50" height="50" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_Gateway_DeniedDomain" bpmnElement="Gateway_DeniedDomain"><dc:Bounds x="1040" y="215" width="50" height="50" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_Gateway_EscalDomain" bpmnElement="Gateway_EscalDomain"><dc:Bounds x="1040" y="355" width="50" height="50" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_Activity_HITL" bpmnElement="Activity_HITL"><dc:Bounds x="1020" y="500" width="120" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_Gateway_ReviewDomain" bpmnElement="Gateway_ReviewDomain"><dc:Bounds x="1200" y="515" width="50" height="50" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_Activity_Q_ClaimApproved" bpmnElement="Activity_Q_ClaimApproved"><dc:Bounds x="1160" y="40" width="120" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_Activity_Q_LoanApproved" bpmnElement="Activity_Q_LoanApproved"><dc:Bounds x="1160" y="130" width="120" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_Activity_Q_ClaimDenied" bpmnElement="Activity_Q_ClaimDenied"><dc:Bounds x="1160" y="210" width="120" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_Activity_Q_LoanDenied" bpmnElement="Activity_Q_LoanDenied"><dc:Bounds x="1160" y="300" width="120" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_Activity_Q_ClaimEscalated" bpmnElement="Activity_Q_ClaimEscalated"><dc:Bounds x="1160" y="380" width="120" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_Activity_Q_LoanEscalated" bpmnElement="Activity_Q_LoanEscalated"><dc:Bounds x="1160" y="460" width="120" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_Activity_Q_ClaimReview" bpmnElement="Activity_Q_ClaimReview"><dc:Bounds x="1320" y="500" width="120" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_Activity_Q_LoanReview" bpmnElement="Activity_Q_LoanReview"><dc:Bounds x="1320" y="590" width="120" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_Gateway_PostQueue" bpmnElement="Gateway_PostQueue"><dc:Bounds x="1500" y="315" width="50" height="50" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_Activity_Communication" bpmnElement="Activity_Communication"><dc:Bounds x="1600" y="300" width="120" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_Activity_WriteDecisionEvent" bpmnElement="Activity_WriteDecisionEvent"><dc:Bounds x="1770" y="300" width="120" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_Event_End" bpmnElement="Event_End"><dc:Bounds x="1940" y="322" width="36" height="36" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="BPMNEdge_f_to_router" bpmnElement="f_to_router"><di:waypoint x="96" y="360" /><di:waypoint x="140" y="360" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="BPMNEdge_f_router_out" bpmnElement="f_router_out"><di:waypoint x="260" y="360" /><di:waypoint x="300" y="360" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="BPMNEdge_f_dt_claim" bpmnElement="f_dt_claim"><di:waypoint x="325" y="335" /><di:waypoint x="325" y="240" /><di:waypoint x="400" y="240" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="BPMNEdge_f_dt_loan" bpmnElement="f_dt_loan"><di:waypoint x="325" y="385" /><di:waypoint x="325" y="480" /><di:waypoint x="400" y="480" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="BPMNEdge_f_cl_intake" bpmnElement="f_cl_intake"><di:waypoint x="520" y="240" /><di:waypoint x="560" y="240" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="BPMNEdge_f_cl_converge" bpmnElement="f_cl_converge"><di:waypoint x="680" y="240" /><di:waypoint x="755" y="240" /><di:waypoint x="755" y="335" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="BPMNEdge_f_ln_intake" bpmnElement="f_ln_intake"><di:waypoint x="520" y="480" /><di:waypoint x="560" y="480" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="BPMNEdge_f_ln_converge" bpmnElement="f_ln_converge"><di:waypoint x="680" y="480" /><di:waypoint x="755" y="480" /><di:waypoint x="755" y="385" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="BPMNEdge_f_to_risk" bpmnElement="f_to_risk"><di:waypoint x="780" y="360" /><di:waypoint x="590" y="360" /><di:waypoint x="590" y="340" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="BPMNEdge_f_to_comp" bpmnElement="f_to_comp"><di:waypoint x="710" y="340" /><di:waypoint x="750" y="340" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="BPMNEdge_f_to_disp" bpmnElement="f_to_disp"><di:waypoint x="870" y="340" /><di:waypoint x="920" y="340" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="BPMNEdge_f_disp_approved" bpmnElement="f_disp_approved"><di:waypoint x="945" y="315" /><di:waypoint x="945" y="100" /><di:waypoint x="1040" y="100" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="BPMNEdge_f_disp_denied" bpmnElement="f_disp_denied"><di:waypoint x="945" y="330" /><di:waypoint x="1010" y="330" /><di:waypoint x="1010" y="240" /><di:waypoint x="1040" y="240" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="BPMNEdge_f_disp_escalated" bpmnElement="f_disp_escalated"><di:waypoint x="945" y="350" /><di:waypoint x="1010" y="350" /><di:waypoint x="1010" y="380" /><di:waypoint x="1040" y="380" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="BPMNEdge_f_disp_review" bpmnElement="f_disp_review"><di:waypoint x="945" y="365" /><di:waypoint x="945" y="540" /><di:waypoint x="1020" y="540" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="BPMNEdge_f_appr_claim" bpmnElement="f_appr_claim"><di:waypoint x="1065" y="75" /><di:waypoint x="1065" y="55" /><di:waypoint x="1160" y="55" /><di:waypoint x="1160" y="80" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="BPMNEdge_f_appr_loan" bpmnElement="f_appr_loan"><di:waypoint x="1090" y="100" /><di:waypoint x="1125" y="100" /><di:waypoint x="1125" y="170" /><di:waypoint x="1160" y="170" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="BPMNEdge_f_deny_claim" bpmnElement="f_deny_claim"><di:waypoint x="1065" y="215" /><di:waypoint x="1065" y="210" /><di:waypoint x="1160" y="210" /><di:waypoint x="1160" y="250" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="BPMNEdge_f_deny_loan" bpmnElement="f_deny_loan"><di:waypoint x="1090" y="240" /><di:waypoint x="1125" y="240" /><di:waypoint x="1125" y="340" /><di:waypoint x="1160" y="340" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="BPMNEdge_f_esc_claim" bpmnElement="f_esc_claim"><di:waypoint x="1065" y="355" /><di:waypoint x="1065" y="350" /><di:waypoint x="1160" y="350" /><di:waypoint x="1160" y="420" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="BPMNEdge_f_esc_loan" bpmnElement="f_esc_loan"><di:waypoint x="1090" y="380" /><di:waypoint x="1125" y="380" /><di:waypoint x="1125" y="500" /><di:waypoint x="1160" y="500" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="BPMNEdge_f_to_reviewdomain" bpmnElement="f_to_reviewdomain"><di:waypoint x="1140" y="540" /><di:waypoint x="1200" y="540" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="BPMNEdge_f_rev_claim" bpmnElement="f_rev_claim"><di:waypoint x="1225" y="515" /><di:waypoint x="1225" y="540" /><di:waypoint x="1320" y="540" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="BPMNEdge_f_rev_loan" bpmnElement="f_rev_loan"><di:waypoint x="1225" y="540" /><di:waypoint x="1280" y="540" /><di:waypoint x="1280" y="630" /><di:waypoint x="1320" y="630" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="BPMNEdge_f_qdone_1" bpmnElement="f_qdone_1"><di:waypoint x="1280" y="80" /><di:waypoint x="1525" y="80" /><di:waypoint x="1525" y="315" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="BPMNEdge_f_qdone_2" bpmnElement="f_qdone_2"><di:waypoint x="1280" y="170" /><di:waypoint x="1525" y="170" /><di:waypoint x="1525" y="315" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="BPMNEdge_f_qdone_3" bpmnElement="f_qdone_3"><di:waypoint x="1280" y="250" /><di:waypoint x="1525" y="250" /><di:waypoint x="1525" y="315" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="BPMNEdge_f_qdone_4" bpmnElement="f_qdone_4"><di:waypoint x="1280" y="340" /><di:waypoint x="1500" y="340" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="BPMNEdge_f_qdone_5" bpmnElement="f_qdone_5"><di:waypoint x="1280" y="420" /><di:waypoint x="1525" y="420" /><di:waypoint x="1525" y="365" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="BPMNEdge_f_qdone_6" bpmnElement="f_qdone_6"><di:waypoint x="1280" y="500" /><di:waypoint x="1525" y="500" /><di:waypoint x="1525" y="365" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="BPMNEdge_f_qdone_7" bpmnElement="f_qdone_7"><di:waypoint x="1440" y="540" /><di:waypoint x="1525" y="540" /><di:waypoint x="1525" y="365" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="BPMNEdge_f_qdone_8" bpmnElement="f_qdone_8"><di:waypoint x="1440" y="630" /><di:waypoint x="1525" y="630" /><di:waypoint x="1525" y="365" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="BPMNEdge_f_to_comm" bpmnElement="f_to_comm"><di:waypoint x="1550" y="340" /><di:waypoint x="1600" y="340" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="BPMNEdge_f_to_de" bpmnElement="f_to_de"><di:waypoint x="1720" y="340" /><di:waypoint x="1770" y="340" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="BPMNEdge_f_to_end" bpmnElement="f_to_end"><di:waypoint x="1890" y="340" /><di:waypoint x="1940" y="340" /></bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>
