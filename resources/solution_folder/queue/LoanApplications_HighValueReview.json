@@ -1,0 +1,55 @@
+{
+  "docVersion": "1.0.0",
+  "resource": {
+    "name": "LoanApplications_HighValueReview",
+    "kind": "queue",
+    "apiVersion": "orchestrator.uipath.com/v1",
+    "isOverridable": true,
+    "dependencies": [],
+    "runtimeDependencies": [],
+    "files": [],
+    "folders": [
+      {
+        "fullyQualifiedName": "solution_folder"
+      }
+    ],
+    "spec": {
+      "name": "LoanApplications_HighValueReview",
+      "description": "High-value loans (\u003E$500K) requiring senior approval via Action Center.",
+      "enforceUniqueReference": true,
+      "encrypted": false,
+      "acceptAutomaticallyRetry": true,
+      "maxNumberOfRetries": 3,
+      "specificDataJsonSchema": null,
+      "outputDataJsonSchema": null,
+      "analyticsDataJsonSchema": null,
+      "slaProcessRef": null,
+      "slaInHours": 0,
+      "slaInMinutes": 0,
+      "riskSlaInHours": 0,
+      "riskSlaInMinutes": 0,
+      "retentionAction": "Delete",
+      "retentionPeriod": 30,
+      "retentionBucketRef": null,
+      "staleRetentionAction": "Delete",
+      "staleRetentionPeriod": 180,
+      "staleRetentionBucketRef": null,
+      "tags": [
+        {
+          "key": "senior-approval",
+          "value": null
+        },
+        {
+          "key": "high-value",
+          "value": null
+        },
+        {
+          "key": "action-center",
+          "value": null
+        }
+      ]
+    },
+    "locks": [],
+    "key": "d5a3ad80-eedf-403c-912a-75546d482c6d"
+  }
+}

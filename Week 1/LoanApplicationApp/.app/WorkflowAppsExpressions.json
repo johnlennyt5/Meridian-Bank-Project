@@ -1,0 +1,1 @@
+{"WorkflowAppsExpressions":[{"WorkflowId":"dc3fa0d9-d930-4dfa-b980-66065c820ded","WorkflowPath":"dashboard_Table_source.xaml","AppFormId":"idbe11712c855a43019e763be1f9fce4fa","IsQueryBuilder":true,"Expressions":[{"Expression":"AppVariable.selectedStatus","Tokens":[{"Token":"selectedStatus","TokenType":"app-variable","Properties":[]}]}]}]}

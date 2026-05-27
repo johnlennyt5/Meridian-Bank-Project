@@ -1,0 +1,66 @@
+{
+  "fileName": "evaluation-set-1777599903558.json",
+  "id": "a06d993f-6522-496a-9aaa-820352625d2f",
+  "name": "Evaluation Set 2",
+  "batchSize": 10,
+  "evaluatorRefs": [
+    "ac1e79cf-5d1b-4ad2-8ebc-bba65a96a5b6",
+    "66679409-b183-43ee-8d35-8d5b783cfa0f"
+  ],
+  "evaluations": [
+    {
+      "id": "6a6aadf8-16cb-4e7a-ac2c-2f6d18d1f956",
+      "name": "Approve",
+      "inputs": {
+        "InvoiceDate": "2026-05-21",
+        "InvoiceVendor": "Cookie Supply Co.",
+        "InvoiceNumber": "INV005",
+        "InvoiceAmount": 480
+      },
+      "expectedOutput": {
+        "Status": "Approved",
+        "Reason": "within limit"
+      },
+      "simulationInstructions": "",
+      "expectedAgentBehavior": "",
+      "simulateInput": false,
+      "inputGenerationInstructions": "",
+      "simulateTools": false,
+      "toolsToSimulate": [],
+      "evalSetId": "a06d993f-6522-496a-9aaa-820352625d2f",
+      "createdAt": "2026-05-01T01:45:58.190Z",
+      "updatedAt": "2026-05-01T01:56:20.279Z",
+      "source": "manual"
+    },
+    {
+      "id": "dee275d4-6309-4222-ac26-6badd37c4d45",
+      "name": "Review",
+      "inputs": {
+        "InvoiceDate": "2026-05-21",
+        "InvoiceVendor": "Cookie Supply Co",
+        "InvoiceNumber": "INV008",
+        "InvoiceAmount": 10000
+      },
+      "expectedOutput": {
+        "Status": "review",
+        "Reason": "over limit"
+      },
+      "simulationInstructions": "",
+      "expectedAgentBehavior": "",
+      "simulateInput": false,
+      "inputGenerationInstructions": "",
+      "simulateTools": false,
+      "toolsToSimulate": [],
+      "evalSetId": "a06d993f-6522-496a-9aaa-820352625d2f",
+      "createdAt": "2026-05-01T01:46:55.524Z",
+      "updatedAt": "2026-05-01T01:56:38.492Z",
+      "source": "manual"
+    }
+  ],
+  "modelSettings": [],
+  "createdAt": "2026-05-01T01:45:03.558Z",
+  "updatedAt": "2026-05-01T01:56:38.492Z",
+  "agentMemoryEnabled": false,
+  "agentMemorySettings": [],
+  "lineByLineEvaluation": false
+}

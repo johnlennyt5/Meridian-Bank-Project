@@ -1,0 +1,82 @@
+{
+  "$schema": "https://cloud.uipath.com/draft/2024-12/entry-point",
+  "$id": "entry-points.json",
+  "entryPoints": [
+    {
+      "filePath": "/content/agent.json",
+      "type": "agent",
+      "uniqueId": "8dedf3f0-b288-43c6-8a92-75cd281d0b0e",
+      "input": {
+        "type": "object",
+        "properties": {
+          "ClaimID": {
+            "type": "string"
+          },
+          "ServiceDate": {
+            "type": "string"
+          },
+          "MemberID": {
+            "type": "string"
+          },
+          "MemberDOB": {
+            "type": "string"
+          },
+          "MemberSex": {
+            "type": "string"
+          },
+          "NetworkStatus": {
+            "type": "string"
+          },
+          "ProviderName": {
+            "type": "string"
+          },
+          "RenderingProviderNPI": {
+            "type": "string"
+          },
+          "ClaimType": {
+            "type": "string"
+          },
+          "PlaceOfService": {
+            "type": "string"
+          },
+          "CPTCode": {
+            "type": "string"
+          },
+          "DiagnosisCode": {
+            "type": "string"
+          },
+          "BilledAmount": {
+            "type": "number"
+          },
+          "PriorAuthNumber": {
+            "type": "string"
+          }
+        },
+        "title": "Inputs"
+      },
+      "output": {
+        "type": "object",
+        "required": [
+          "Confidence",
+          "Reason",
+          "Queue"
+        ],
+        "properties": {
+          "Confidence": {
+            "type": "number",
+            "description": "\"Confidence score between 0 and 1\""
+          },
+          "Reason": {
+            "type": "string",
+            "description": "Explanation for the routing decision"
+          },
+          "Queue": {
+            "type": "string",
+            "description": "Routing decision: auto-pay, auto-deny, siu-referral, or manual-review"
+          }
+        },
+        "title": "Outputs"
+      }
+    }
+  ]
+}

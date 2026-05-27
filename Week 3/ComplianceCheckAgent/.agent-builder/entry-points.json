@@ -1,0 +1,55 @@
+{
+  "$schema": "https://cloud.uipath.com/draft/2024-12/entry-point",
+  "$id": "entry-points.json",
+  "entryPoints": [
+    {
+      "filePath": "/content/agent.json",
+      "type": "agent",
+      "uniqueId": "7407d1dc-e96b-4888-acf8-64d8a9230edf",
+      "input": {
+        "type": "object",
+        "required": [
+          "Domain",
+          "DecisionData"
+        ],
+        "properties": {
+          "Domain": {
+            "type": "string"
+          },
+          "DecisionData": {
+            "type": "string"
+          },
+          "RiskContext": {
+            "type": "string"
+          }
+        },
+        "title": "Inputs"
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "content": {
+            "type": "string",
+            "description": "Output content"
+          },
+          "ComplianceStatus": {
+            "type": "string"
+          },
+          "ComplianceNotes": {
+            "type": "string"
+          },
+          "RegulatoryReference": {
+            "type": "string"
+          },
+          "RequiresHITL": {
+            "type": "string"
+          },
+          "Domain": {
+            "type": "string"
+          }
+        },
+        "title": "Outputs"
+      }
+    }
+  ]
+}

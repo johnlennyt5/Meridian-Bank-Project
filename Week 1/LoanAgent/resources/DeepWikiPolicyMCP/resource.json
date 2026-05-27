@@ -1,0 +1,79 @@
+{
+  "$resourceType": "mcp",
+  "id": "3a585f31-3dc8-4b55-8f41-994c13ed7071",
+  "name": "DeepWikiPolicyMCP",
+  "description": "Outbound MCP integration for grounding claim adjudication in public medical coding documentation, healthcare interoperability standards (HL7/FHIR), and open-source CPT/ICD-10 reference repositories. Read-only access. No PHI crosses this boundary.",
+  "folderPath": "solution_folder",
+  "slug": "deepwikipolicymcp",
+  "availableTools": [
+    {
+      "name": "read_wiki_structure",
+      "description": "Get a list of documentation topics for a GitHub repository.\n\nArgs:\n    repoName: GitHub repository in owner/repo format (e.g. \"facebook/react\")",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "repoName": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "repoName"
+        ]
+      },
+      "outputSchema": null,
+      "argumentProperties": {}
+    },
+    {
+      "name": "read_wiki_contents",
+      "description": "View documentation about a GitHub repository.\n\nArgs:\n    repoName: GitHub repository in owner/repo format (e.g. \"facebook/react\")",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "repoName": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "repoName"
+        ]
+      },
+      "outputSchema": null,
+      "argumentProperties": {}
+    },
+    {
+      "name": "ask_question",
+      "description": "Ask any question about a GitHub repository and get an AI-powered, context-grounded response.\n\nArgs:\n    repoName: GitHub repository or list of repositories (max 10) in owner/repo format\n    question: The question to ask about the repository",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "repoName": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              }
+            ]
+          },
+          "question": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "repoName",
+          "question"
+        ]
+      },
+      "outputSchema": null,
+      "argumentProperties": {}
+    }
+  ],
+  "dynamicTools": "none",
+  "solutionProperties": {
+    "resourceKey": "44486c6b-965e-4abc-bb5e-4b2fa16c89f6"
+  }
+}

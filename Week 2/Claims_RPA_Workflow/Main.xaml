@@ -1,0 +1,295 @@
+<Activity mc:Ignorable="sap sap2010" x:Class="Main"
+ xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities"
+ xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+ xmlns:p="http://schemas.uipath.com/workflow/activities/intelligentocr"
+ xmlns:s="clr-namespace:System;assembly=System.Private.CoreLib"
+ xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation"
+ xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation"
+ xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib"
+ xmlns:this="clr-namespace:"
+ xmlns:uga="clr-namespace:UiPath.GSuite.Activities;assembly=UiPath.GSuite.Activities"
+ xmlns:ugade="clr-namespace:UiPath.GSuite.Activities.Drive.Enums;assembly=UiPath.GSuite.Activities"
+ xmlns:ugam="clr-namespace:UiPath.GSuite.Activities.Models;assembly=UiPath.GSuite.Activities"
+ xmlns:ugdm="clr-namespace:UiPath.GSuite.Drive.Models;assembly=UiPath.GSuite"
+ xmlns:ui="http://schemas.uipath.com/workflow/activities"
+ xmlns:uisad="clr-namespace:UiPath.IntelligentOCR.StudioWeb.Activities.DataExtraction;assembly=UiPath.IntelligentOCR.StudioWeb.Activities"
+ xmlns:uisasecb="clr-namespace:UiPath.IntelligentOCR.StudioWeb.Activities.SWEntities.ExtendedExtractionResultsForDocumentData.CascadeClaimsExtractorCascadeHealthClaimV1.Bundle;assembly=ExtendedExtractionRe.CqDyy3FDCgN1RpCUUrBEhF3"
+ xmlns:usau="clr-namespace:UiPath.Shared.Activities.Utils;assembly=UiPath.GSuite.Activities"
+ xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <x:Members>
+    <x:Property sap2010:Annotation.AnnotationText="Unique claim identifier extracted from the PDF (e.g., CL-2026-DEMO-001)." Name="ClaimID" Type="OutArgument(x:String)" />
+    <x:Property sap2010:Annotation.AnnotationText="Date the medical service was rendered (YYYY-MM-DD)" Name="ServiceDate" Type="OutArgument(x:String)" />
+    <x:Property sap2010:Annotation.AnnotationText="Cascade Health member identifier (CHP-XXXXXXXX)." Name="MemberID" Type="OutArgument(x:String)" />
+    <x:Property sap2010:Annotation.AnnotationText="Member date of birth (YYYY-MM-DD). Persisted for audit; excluded from agent routing logic" Name="MemberDOB" Type="OutArgument(x:String)" />
+    <x:Property sap2010:Annotation.AnnotationText="Member sex (M or F). Persisted for audit; excluded from agent routing logic." Name="MemberSex" Type="OutArgument(x:String)" />
+    <x:Property sap2010:Annotation.AnnotationText="In-Network or Out-of-Network. Critical for routing — out-of-network non-emergency triggers auto-deny" Name="NetworkStatus" Type="OutArgument(x:String)" />
+    <x:Property sap2010:Annotation.AnnotationText="Rendering provider's name." Name="ProviderName" Type="OutArgument(x:String)" />
+    <x:Property sap2010:Annotation.AnnotationText="National Provider Identifier — 10-digit federal provider ID. Persisted for audit." Name="RenderingProviderNPI" Type="OutArgument(x:String)" />
+    <x:Property sap2010:Annotation.AnnotationText="Outpatient subcategory (Outpatient Visit, Lab, Imaging, Therapy, Procedure)." Name="ClaimType" Type="OutArgument(x:String)" />
+    <x:Property sap2010:Annotation.AnnotationText="CMS POS code: 11 Office, 22 Outpatient Hospital, 23 ER, 81 Independent Lab." Name="PlaceOfService" Type="OutArgument(x:String)" />
+    <x:Property sap2010:Annotation.AnnotationText="HCPCS/CPT procedure code (e.g., 99213)." Name="CPTCode" Type="OutArgument(x:String)" />
+    <x:Property sap2010:Annotation.AnnotationText="ICD-9 diagnosis code (e.g., 4019)." Name="DiagnosisCode" Type="OutArgument(x:String)" />
+    <x:Property sap2010:Annotation.AnnotationText="Prior authorization number (PA-2026-XXXXX) or &quot;N/A&quot; if not required." Name="PriorAuthNumber" Type="OutArgument(x:String)" />
+    <x:Property sap2010:Annotation.AnnotationText="Total amount billed in USD. Drives the SIU and manual-review thresholds." Name="BilledAmount" Type="OutArgument(x:Double)" />
+    <x:Property sap2010:Annotation.AnnotationText="Google Drive URL of the claim PDF in Cascade-Inbox. Set by the BPMN trigger from vars.response.URL." Name="FileURL" Type="InArgument(x:String)" />
+  </x:Members>
+  <this:Main.FileURL>
+    <InArgument x:TypeArguments="x:String" />
+  </this:Main.FileURL>
+  <TextExpression.NamespacesForImplementation>
+    <scg:List x:TypeArguments="x:String" Capacity="39">
+      <x:String>System.Activities</x:String>
+      <x:String>System.Activities.Statements</x:String>
+      <x:String>UiPath.IntelligentOCR.StudioWeb.Activities.Utils</x:String>
+      <x:String>UiPath.DU.Shared.DuAppClient</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Collections</x:String>
+      <x:String>System</x:String>
+      <x:String>System.Runtime.Serialization</x:String>
+      <x:String>UiPath.Platform.ResourceHandling</x:String>
+      <x:String>UiPath.IntelligentOCR.StudioWeb.Activities.DataExtraction</x:String>
+      <x:String>UiPath.IntelligentOCR.StudioWeb.Activities.DocumentClassification</x:String>
+      <x:String>UiPath.DocumentProcessing.Contracts.DataExtraction</x:String>
+      <x:String>UiPath.DocumentProcessing.Contracts.Results</x:String>
+      <x:String>System.Xml.Serialization</x:String>
+      <x:String>UiPath.DocumentProcessing.Contracts.Dom</x:String>
+      <x:String>UiPath.IntelligentOCR.StudioWeb.Activities</x:String>
+      <x:String>UiPath.DocumentProcessing.Contracts</x:String>
+      <x:String>UiPath.GSuite.Activities.Models</x:String>
+      <x:String>UiPath.GSuite.Drive.Models</x:String>
+      <x:String>UiPath.GSuite.Activities.Drive.Enums</x:String>
+      <x:String>UiPath.Shared.Activities.Utils</x:String>
+      <x:String>UiPath.GSuite.Activities</x:String>
+      <x:String>UiPath.Shared.Activities.ConnectionService.Contracts</x:String>
+      <x:String>UiPath.Shared.Activities</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+      <x:String>System.Activities.Expressions</x:String>
+      <x:String>System.Activities.Validation</x:String>
+      <x:String>System.Activities.XamlIntegration</x:String>
+      <x:String>Microsoft.VisualBasic</x:String>
+      <x:String>Microsoft.VisualBasic.Activities</x:String>
+      <x:String>System.Data</x:String>
+      <x:String>System.Diagnostics</x:String>
+      <x:String>System.IO</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>System.Windows.Markup</x:String>
+      <x:String>Newtonsoft.Json</x:String>
+      <x:String>Newtonsoft.Json.Linq</x:String>
+      <x:String>UiPath.IntelligentOCR.StudioWeb.Activities.SWEntities.ExtendedExtractionResultsForDocumentData.CascadeClaimsExtractorCascadeHealthClaimV1.Bundle</x:String>
+      <x:String>System.ComponentModel</x:String>
+    </scg:List>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <scg:List x:TypeArguments="AssemblyReference" Capacity="32">
+      <AssemblyReference>ExtendedExtractionRe.CqDyy3FDCgN1RpCUUrBEhF3</AssemblyReference>
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>Microsoft.VisualBasic</AssemblyReference>
+      <AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>System.Xaml</AssemblyReference>
+      <AssemblyReference>System.Net.Primitives</AssemblyReference>
+      <AssemblyReference>System.Runtime.InteropServices</AssemblyReference>
+      <AssemblyReference>Newtonsoft.Json</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>System.Private.CoreLib</AssemblyReference>
+      <AssemblyReference>UiPath.GSuite</AssemblyReference>
+      <AssemblyReference>UiPath.Platform</AssemblyReference>
+      <AssemblyReference>UiPath.GSuite.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.IntelligentOCR.StudioWeb.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.IntelligentOCR</AssemblyReference>
+      <AssemblyReference>UiPath.DocumentProcessing.Contracts</AssemblyReference>
+      <AssemblyReference>System.Private.Xml</AssemblyReference>
+      <AssemblyReference>System.ObjectModel</AssemblyReference>
+    </scg:List>
+  </TextExpression.ReferencesForImplementation>
+  <Sequence sap:VirtualizedContainerService.HintSize="356,732" sap2010:WorkflowViewState.IdRef="Sequence_1">
+    <Sequence.Variables>
+      <Variable x:TypeArguments="ugdm:GDriveRemoteItem" Name="fileOrFolder">
+        <sap:WorkflowViewStateService.ViewState>
+          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+            <x:String x:Key="SourceIdRef">GetFileFolderConnections_1</x:String>
+            <x:String x:Key="SourcePropertyName">Result</x:String>
+          </scg:Dictionary>
+        </sap:WorkflowViewStateService.ViewState>
+      </Variable>
+      <Variable x:TypeArguments="uisad:IDocumentData(uisasecb:CascadeClaimsExtractorCascadeHealthClaimV1)" Name="documentData">
+        <sap:WorkflowViewStateService.ViewState>
+          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+            <x:String x:Key="SourceIdRef">ExtractDocumentDataWithDocumentData`1_1</x:String>
+            <x:String x:Key="SourcePropertyName">ExtractionResults</x:String>
+          </scg:Dictionary>
+        </sap:WorkflowViewStateService.ViewState>
+      </Variable>
+    </Sequence.Variables>
+    <sap:WorkflowViewStateService.ViewState>
+      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+      </scg:Dictionary>
+    </sap:WorkflowViewStateService.ViewState>
+    <ui:ManualTrigger Result="{x:Null}" DisplayName="Manual Trigger" sap2010:WorkflowViewState.IdRef="ManualTrigger_1" />
+    <uga:GetFileFolderConnections BrowserFileFolderId="{x:Null}" ConnectionAccountName="{x:Null}" ContinueOnError="{x:Null}" ExistingItem="{x:Null}" FileFolderFriendlyName="{x:Null}" ManualEntryFileFolderFullPath="{x:Null}" ManualEntryFileFolderRelativePath="{x:Null}" ParentFileFolderFriendlyName="{x:Null}" ParentFileFolderId="{x:Null}" AuthScopesInvalid="False" ConnectionId="b60356ea-190c-455f-974a-56cde0f65394" DisplayName="Get File or Folder" FileFolderInputMode="EnterId" sap2010:WorkflowViewState.IdRef="GetFileFolderConnections_1" ItemInputMode="UrlOrId" ManualEntryFileFolderId="[FileURL]" Result="[fileOrFolder]" UseConnectionService="True">
+      <uga:GetFileFolderConnections.FileFolderIdBackup>
+        <usau:BackupSlot x:TypeArguments="ugade:EDriveMode" StoredValue="{x:Null}">
+          <usau:BackupSlot.BackupValues>
+            <scg:Dictionary x:TypeArguments="ugade:EDriveMode, scg:List(x:Object)" />
+          </usau:BackupSlot.BackupValues>
+        </usau:BackupSlot>
+      </uga:GetFileFolderConnections.FileFolderIdBackup>
+      <uga:GetFileFolderConnections.Item>
+        <ugam:DriveItemArgument BrowserId="{x:Null}" ConnectionDescriptor="{x:Null}" ConnectionKey="{x:Null}" DriveId="{x:Null}" Existing="{x:Null}" FriendlyName="{x:Null}" FullPath="{x:Null}" ParentId="{x:Null}" ParentIdFriendlyName="{x:Null}" RelativePath="{x:Null}" IdOrUrl="[FileURL]" InputMode="UrlOrId">
+          <ugam:DriveItemArgument.Backup>
+            <usau:BackupSlot x:TypeArguments="ugade:EDriveItemMode" StoredValue="UrlOrId">
+              <usau:BackupSlot.BackupValues>
+                <scg:List x:TypeArguments="x:Object" x:Key="Browse" Capacity="3">
+                  <x:Null />
+                  <x:Null />
+                  <x:Null />
+                </scg:List>
+                <scg:List x:TypeArguments="x:Object" x:Key="UseExisting" Capacity="1">
+                  <x:Null />
+                </scg:List>
+              </usau:BackupSlot.BackupValues>
+            </usau:BackupSlot>
+          </ugam:DriveItemArgument.Backup>
+          <ugam:DriveItemArgument.FullPathHint>
+            <InArgument x:TypeArguments="x:String">
+              <Literal x:TypeArguments="x:String" Value="" />
+            </InArgument>
+          </ugam:DriveItemArgument.FullPathHint>
+          <ugam:DriveItemArgument.ParentIdFullPathHint>
+            <InArgument x:TypeArguments="x:String">
+              <Literal x:TypeArguments="x:String" Value="" />
+            </InArgument>
+          </ugam:DriveItemArgument.ParentIdFullPathHint>
+        </ugam:DriveItemArgument>
+      </uga:GetFileFolderConnections.Item>
+    </uga:GetFileFolderConnections>
+    <p:ExtractDocumentDataWithDocumentData x:TypeArguments="uisasecb:CascadeClaimsExtractorCascadeHealthClaimV1" DocumentBounds="{x:Null}" DocumentObjectModel="{x:Null}" DocumentPath="{x:Null}" DocumentText="{x:Null}" ExtractorDocumentType="{x:Null}" ExtractorResult="{x:Null}" PersistenceId="{x:Null}" PredictionId="{x:Null}" Prompt="{x:Null}" RuntimeAssetPath="{x:Null}" RuntimeTenantUrl="{x:Null}" sap:WorkflowViewStateService.ViewState="{x:Null}" ApplyAutoValidation="False" DisplayName="Extract Document Data" DocType="1b067fc8-ca4b-f111-8ef3-000d3a1a5339" ExtractionResults="[documentData]" ExtractorName="CascadeClaimsExtractor_CascadeHealthClaim_v1" FileInput="[fileOrFolder]" GenerateData="True" sap2010:WorkflowViewState.IdRef="ExtractDocumentDataWithDocumentData`1_1" ModernDocumentTypeId="b190c715-434b-f111-8ef3-002248237633" ModernDocumentTypeName="CascadeHealthClaim" ProjectId="2e5b7bf5-424b-f111-8ef3-6045bda78650" ProjectName="CascadeClaimsExtractor" ProjectVersionName="CascadeClaimsExtractor" ProjectVersionNumber="1" TimeoutInSeconds="3600">
+      <p:ExtractDocumentDataWithDocumentData.AutoValidationConfidenceThreshold>
+        <InArgument x:TypeArguments="s:Nullable(x:Int32)">
+          <Literal x:TypeArguments="s:Nullable(x:Int32)" Value="0" />
+        </InArgument>
+      </p:ExtractDocumentDataWithDocumentData.AutoValidationConfidenceThreshold>
+      <p:ExtractDocumentDataWithDocumentData.GptPromptWithVariables>
+        <scg:Dictionary x:TypeArguments="x:String, InArgument(x:String)" />
+      </p:ExtractDocumentDataWithDocumentData.GptPromptWithVariables>
+      <p:ExtractDocumentDataWithDocumentData.ProjectTag>
+        <InArgument x:TypeArguments="x:String">
+          <Literal x:TypeArguments="x:String" Value="" />
+        </InArgument>
+      </p:ExtractDocumentDataWithDocumentData.ProjectTag>
+    </p:ExtractDocumentDataWithDocumentData>
+    <Assign DisplayName="Assign Variable Value" sap2010:WorkflowViewState.IdRef="Assign_1">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:String">[ClaimID]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:String">[documentData.Data.ClaimID.Value]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <Assign DisplayName="Assign Variable Value 1" sap2010:WorkflowViewState.IdRef="Assign_2">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:String">[ServiceDate]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:String">[documentData.Data.ServiceDate.Value]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <Assign DisplayName="Assign Variable Value 2" sap2010:WorkflowViewState.IdRef="Assign_3">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:String">[MemberID]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:String">[documentData.Data.MemberID.Value]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <Assign DisplayName="Assign Variable Value 3" sap2010:WorkflowViewState.IdRef="Assign_4">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:String">[MemberDOB]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:String">[documentData.Data.MemberDOB.Value]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <Assign DisplayName="Assign Variable Value 4" sap2010:WorkflowViewState.IdRef="Assign_5">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:String">[MemberSex]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:String">[documentData.Data.MemberSex.Value]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <Assign DisplayName="Assign Variable Value 5" sap2010:WorkflowViewState.IdRef="Assign_6">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:String">[NetworkStatus]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:String">[documentData.Data.NetworkStatus.Value]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <Assign DisplayName="Assign Variable Value 6" sap2010:WorkflowViewState.IdRef="Assign_7">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:String">[ProviderName]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:String">[documentData.Data.ProviderName.Value]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <Assign DisplayName="Assign Variable Value 7" sap2010:WorkflowViewState.IdRef="Assign_8">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:String">[RenderingProviderNPI]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:String">[documentData.Data.RenderingProviderNPI.Value]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <Assign DisplayName="Assign Variable Value 8" sap2010:WorkflowViewState.IdRef="Assign_9">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:String">[ClaimType]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:String">[documentData.Data.ClaimType.Value]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <Assign DisplayName="Assign Variable Value 9" sap2010:WorkflowViewState.IdRef="Assign_10">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:String">[PlaceOfService]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:String">[documentData.Data.PlaceOfService.Value]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <Assign DisplayName="Assign Variable Value 10" sap2010:WorkflowViewState.IdRef="Assign_11">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:String">[CPTCode]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:String">[documentData.Data.CPTCode.Value]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <Assign DisplayName="Assign Variable Value 11" sap2010:WorkflowViewState.IdRef="Assign_12">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:String">[DiagnosisCode]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:String">[documentData.Data.DiagnosisCode.Value]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <Assign DisplayName="Assign Variable Value 12" sap2010:WorkflowViewState.IdRef="Assign_13">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:Double">[BilledAmount]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:Double">[CDbl(documentData.Data.BilledAmount.Value.ToString().Replace("$","").Replace(",",""))]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <Assign DisplayName="Assign Variable Value 13" sap2010:WorkflowViewState.IdRef="Assign_14">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:String">[PriorAuthNumber]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:String">[documentData.Data.PriorAuthNumber.Value]</InArgument>
+      </Assign.Value>
+    </Assign>
+  </Sequence>
+</Activity>

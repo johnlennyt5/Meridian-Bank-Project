@@ -1,0 +1,44 @@
+{
+  "docVersion": "1.0.0",
+  "resource": {
+    "name": "MeridianReviewApp",
+    "kind": "app",
+    "type": "workflow Action",
+    "apiVersion": "apps.uipath.com/v1",
+    "projectKey": "6d6e9f57-31ad-4523-9833-80df42b21e7a",
+    "isOverridable": true,
+    "dependencies": [
+      {
+        "name": "MeridianReviewApp",
+        "kind": "appVersion"
+      },
+      {
+        "name": "MeridianReviewApp",
+        "kind": "process"
+      }
+    ],
+    "runtimeDependencies": [],
+    "files": [],
+    "folders": [
+      {
+        "fullyQualifiedName": "solution_folder"
+      }
+    ],
+    "spec": {
+      "name": "MeridianReviewApp",
+      "description": null,
+      "type": "workflow Action",
+      "version": null,
+      "appSystemName": null,
+      "appVersionRef": {
+        "key": "17fd3c58-0e7c-4478-b90f-5ec5b1060252"
+      },
+      "codeBehindProcess": {
+        "key": "000bfde1-0db9-4256-9f40-f9529b0fd3f2"
+      },
+      "actionSchema": null
+    },
+    "locks": [],
+    "key": "06d3a3e3-3b5d-4421-ac79-2b6083e0cc94"
+  }
+}

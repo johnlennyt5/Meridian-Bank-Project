@@ -1,0 +1,10 @@
+{
+  "ProjectType": "WebApp",
+  "WebAppSettings": {
+    "AppId": "IDdf8044a6dca64538b53ef21a9f6e3687",
+    "IsCoreProject": true
+  },
+  "Name": "LoanApplicationApp",
+  "Description": null,
+  "MainFile": "Main.xaml"
+}

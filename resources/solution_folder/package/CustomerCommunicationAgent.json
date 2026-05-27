@@ -1,0 +1,26 @@
+{
+  "docVersion": "1.0.0",
+  "resource": {
+    "name": "CustomerCommunicationAgent",
+    "kind": "package",
+    "apiVersion": "orchestrator.uipath.com/v1",
+    "projectKey": "b8ffd7a4-e400-42f5-93e2-448b4635061c",
+    "isOverridable": true,
+    "dependencies": [],
+    "runtimeDependencies": [],
+    "files": [],
+    "folders": [
+      {
+        "fullyQualifiedName": "solution_folder"
+      }
+    ],
+    "spec": {
+      "fileName": null,
+      "fileReference": null,
+      "name": "CustomerCommunicationAgent",
+      "description": null
+    },
+    "locks": [],
+    "key": "1e329081-75c1-42da-9f92-22dfee61deb9"
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "docVersion": "1.0.0",
+  "resource": {
+    "name": "DeepWikiPolicyMCP",
+    "kind": "mcpServer",
+    "type": "remote",
+    "apiVersion": "agenthub.uipath.com/v1",
+    "isOverridable": true,
+    "dependencies": [],
+    "runtimeDependencies": [],
+    "files": [],
+    "folders": [
+      {
+        "fullyQualifiedName": "solution_folder"
+      }
+    ],
+    "spec": {
+      "url": "https://mcp.deepwiki.com/mcp",
+      "headers": "",
+      "referencedAssets": [],
+      "slug": "deepwikipolicymcp",
+      "version": "1.0.0",
+      "tools": [
+        {
+          "key": null,
+          "name": "read_wiki_structure",
+          "title": "read_wiki_structure",
+          "description": "Get a list of documentation topics for a GitHub repository.\n\nArgs:\n    repoName: GitHub repository in owner/repo format (e.g. \u0022facebook/react\u0022)",
+          "inputSchema": "{\u0022properties\u0022:{\u0022repoName\u0022:{\u0022type\u0022:\u0022string\u0022}},\u0022required\u0022:[\u0022repoName\u0022],\u0022type\u0022:\u0022object\u0022}",
+          "outputSchema": null
+        },
+        {
+          "key": null,
+          "name": "read_wiki_contents",
+          "title": "read_wiki_contents",
+          "description": "View documentation about a GitHub repository.\n\nArgs:\n    repoName: GitHub repository in owner/repo format (e.g. \u0022facebook/react\u0022)",
+          "inputSchema": "{\u0022properties\u0022:{\u0022repoName\u0022:{\u0022type\u0022:\u0022string\u0022}},\u0022required\u0022:[\u0022repoName\u0022],\u0022type\u0022:\u0022object\u0022}",
+          "outputSchema": null
+        },
+        {
+          "key": null,
+          "name": "ask_question",
+          "title": "ask_question",
+          "description": "Ask any question about a GitHub repository and get an AI-powered, context-grounded response.\n\nArgs:\n    repoName: GitHub repository or list of repositories (max 10) in owner/repo format\n    question: The question to ask about the repository",
+          "inputSchema": "{\u0022properties\u0022:{\u0022repoName\u0022:{\u0022anyOf\u0022:[{\u0022type\u0022:\u0022string\u0022},{\u0022items\u0022:{\u0022type\u0022:\u0022string\u0022},\u0022type\u0022:\u0022array\u0022}]},\u0022question\u0022:{\u0022type\u0022:\u0022string\u0022}},\u0022required\u0022:[\u0022repoName\u0022,\u0022question\u0022],\u0022type\u0022:\u0022object\u0022}",
+          "outputSchema": null
+        }
+      ],
+      "name": "DeepWikiPolicyMCP",
+      "description": "Outbound MCP integration for grounding claim adjudication in public medical coding documentation, healthcare interoperability standards (HL7/FHIR), and open-source CPT/ICD-10 reference repositories. Read-only access. No PHI crosses this boundary."
+    },
+    "locks": [],
+    "key": "44486c6b-965e-4abc-bb5e-4b2fa16c89f6"
+  }
+}

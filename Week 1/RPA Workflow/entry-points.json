@@ -1,0 +1,58 @@
+{
+  "$schema": "https://cloud.uipath.com/draft/2024-12/entry-point",
+  "$id": "entry-points.json",
+  "entryPoints": [
+    {
+      "filePath": "Main.xaml",
+      "uniqueId": "21f60d91-459d-464f-95e2-5ac1f0db8a5a",
+      "type": "Process",
+      "input": {
+        "type": "object",
+        "properties": {
+          "FileURL": {
+            "type": "string"
+          }
+        },
+        "required": []
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "applicationID": {
+            "type": "string"
+          },
+          "submittedDate": {
+            "type": "string"
+          },
+          "loanPurpose": {
+            "type": "string"
+          },
+          "employmentStatus": {
+            "type": "string"
+          },
+          "state": {
+            "type": "string"
+          },
+          "annualIncome": {
+            "type": "number",
+            "minimum": -1.7976931348623157E+308,
+            "maximum": 1.7976931348623157E+308
+          },
+          "loanAmount": {
+            "type": "number",
+            "minimum": -1.7976931348623157E+308,
+            "maximum": 1.7976931348623157E+308
+          },
+          "creditScore": {
+            "type": "integer",
+            "minimum": -2147483648,
+            "maximum": 2147483647
+          },
+          "applicantName": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  ]
+}

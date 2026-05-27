@@ -1,0 +1,6 @@
+{
+  "ProjectType": "Process",
+  "Name": "Claims_RPA_Workflow",
+  "Description": null,
+  "MainFile": "Main.xaml"
+}

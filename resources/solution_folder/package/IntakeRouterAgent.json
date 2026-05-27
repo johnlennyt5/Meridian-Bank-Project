@@ -1,0 +1,26 @@
+{
+  "docVersion": "1.0.0",
+  "resource": {
+    "name": "IntakeRouterAgent",
+    "kind": "package",
+    "apiVersion": "orchestrator.uipath.com/v1",
+    "projectKey": "0ab803e2-7746-4a4f-996f-906b8a6827f2",
+    "isOverridable": true,
+    "dependencies": [],
+    "runtimeDependencies": [],
+    "files": [],
+    "folders": [
+      {
+        "fullyQualifiedName": "solution_folder"
+      }
+    ],
+    "spec": {
+      "fileName": null,
+      "fileReference": null,
+      "name": "IntakeRouterAgent",
+      "description": null
+    },
+    "locks": [],
+    "key": "afdec981-eae9-452e-8c2e-510db6bae5a9"
+  }
+}

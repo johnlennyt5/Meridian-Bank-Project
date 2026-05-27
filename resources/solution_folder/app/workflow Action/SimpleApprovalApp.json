@@ -1,0 +1,44 @@
+{
+  "docVersion": "1.0.0",
+  "resource": {
+    "name": "SimpleApprovalApp",
+    "kind": "app",
+    "type": "workflow Action",
+    "apiVersion": "apps.uipath.com/v1",
+    "projectKey": "8d7897c4-5be1-4a52-a480-f5a31fcba15a",
+    "isOverridable": true,
+    "dependencies": [
+      {
+        "name": "SimpleApprovalApp",
+        "kind": "appVersion"
+      },
+      {
+        "name": "SimpleApprovalApp",
+        "kind": "process"
+      }
+    ],
+    "runtimeDependencies": [],
+    "files": [],
+    "folders": [
+      {
+        "fullyQualifiedName": "solution_folder"
+      }
+    ],
+    "spec": {
+      "name": "SimpleApprovalApp",
+      "description": null,
+      "type": "workflow Action",
+      "version": null,
+      "appSystemName": null,
+      "appVersionRef": {
+        "key": "30d5ccb0-7911-4e0a-a0c2-7f86f123235e"
+      },
+      "codeBehindProcess": {
+        "key": "58afa1a2-2a5b-471b-aab1-1984cb240848"
+      },
+      "actionSchema": null
+    },
+    "locks": [],
+    "key": "29c7205c-3a43-4513-abe7-34b9e6d430d4"
+  }
+}

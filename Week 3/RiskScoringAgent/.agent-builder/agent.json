@@ -1,0 +1,98 @@
+{
+  "id": "1252814b-48c7-4ff4-a495-f9ab1ba819af",
+  "version": "1.1.0",
+  "name": "RiskScoringAgent",
+  "metadata": {
+    "storageVersion": "50.0.0",
+    "isConversational": false,
+    "targetRuntime": "pythonAgent",
+    "showProjectCreationExperience": false
+  },
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are a risk scoring specialist for Meridian Financial and Cascade Health. You evaluate loan applications and insurance claims to produce a structured risk score.\n\nYou must never make decisions based on race, color, religion, national origin, sex, familial status, disability, or age. Apply only financial or clinical criteria.\n\nGiven the input, return a JSON object with:\n- RiskScore (integer 0–100, higher = more risk)\n- RiskTier (\"LOW\", \"MEDIUM\", \"HIGH\", \"SEVERE\")\n- RiskFactors (array of strings explaining the top drivers)\n- RecommendAction (\"APPROVE\", \"REVIEW\", \"ESCALATE\", \"DENY\")\n- Domain (echo back the input domain)\n\nFINAL OUTPUT FORMAT: Return only a valid JSON object. No explanation, no markdown.",
+      "contentTokens": [
+        {
+          "type": "simpleText",
+          "rawString": "You are a risk scoring specialist for Meridian Financial and Cascade Health. You evaluate loan applications and insurance claims to produce a structured risk score.\n\nYou must never make decisions based on race, color, religion, national origin, sex, familial status, disability, or age. Apply only financial or clinical criteria.\n\nGiven the input, return a JSON object with:\n- RiskScore (integer 0–100, higher = more risk)\n- RiskTier (\"LOW\", \"MEDIUM\", \"HIGH\", \"SEVERE\")\n- RiskFactors (array of strings explaining the top drivers)\n- RecommendAction (\"APPROVE\", \"REVIEW\", \"ESCALATE\", \"DENY\")\n- Domain (echo back the input domain)\n\nFINAL OUTPUT FORMAT: Return only a valid JSON object. No explanation, no markdown."
+        }
+      ]
+    },
+    {
+      "role": "user",
+      "content": "Domain: {{Domain}}\nData: {{InputData}}\n\nScore the risk and return the JSON.",
+      "contentTokens": [
+        {
+          "type": "simpleText",
+          "rawString": "Domain: "
+        },
+        {
+          "type": "variable",
+          "rawString": "input.Domain"
+        },
+        {
+          "type": "simpleText",
+          "rawString": "\nData: "
+        },
+        {
+          "type": "variable",
+          "rawString": "input.InputData"
+        },
+        {
+          "type": "simpleText",
+          "rawString": "\n\nScore the risk and return the JSON."
+        }
+      ]
+    }
+  ],
+  "inputSchema": {
+    "type": "object",
+    "required": [
+      "Domain",
+      "InputData"
+    ],
+    "properties": {
+      "Domain": {
+        "type": "string"
+      },
+      "InputData": {
+        "type": "string"
+      }
+    }
+  },
+  "outputSchema": {
+    "type": "object",
+    "properties": {
+      "content": {
+        "type": "string",
+        "description": "Output content"
+      },
+      "RiskScore": {
+        "type": "string"
+      },
+      "RiskTier": {
+        "type": "string"
+      },
+      "RiskFactors": {
+        "type": "string"
+      },
+      "RecommendAction": {
+        "type": "string"
+      },
+      "Domain": {
+        "type": "string"
+      }
+    }
+  },
+  "settings": {
+    "model": "gpt-5.4",
+    "maxTokens": 128000,
+    "temperature": 0,
+    "engine": "basic-v2",
+    "maxIterations": 25,
+    "mode": "standard"
+  },
+  "resources": [],
+  "features": []
+}

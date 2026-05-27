@@ -1,0 +1,88 @@
+{
+  "DocVersion": "1.0.0",
+  "StudioMinVersion": "2025.04.0",
+  "SolutionId": "30e4144e-b8c4-4e62-8f91-8bf24f87d1ab",
+  "Projects": [
+    {
+      "Type": "WebApp",
+      "ProjectRelativePath": "SimpleApprovalApp/project.uiproj",
+      "Id": "8d7897c4-5be1-4a52-a480-f5a31fcba15a"
+    },
+    {
+      "Type": "ProcessOrchestration",
+      "ProjectRelativePath": "Unified/project.uiproj",
+      "Id": "db6f1db6-ffe6-49f2-a411-d72d070a01c8"
+    },
+    {
+      "Type": "Process",
+      "ProjectRelativePath": "Claims_RPA_Workflow/project.uiproj",
+      "Id": "906dbf71-9a05-4a87-983c-e6337a019aff"
+    },
+    {
+      "Type": "WebApp",
+      "ProjectRelativePath": "ClaimsApprovalApp/project.uiproj",
+      "Id": "deec9ca5-0b13-46c1-923b-e14034c40de8"
+    },
+    {
+      "Type": "Agent",
+      "ProjectRelativePath": "LoanAgent/project.uiproj",
+      "Id": "cebd260c-5b39-4acf-808f-cc35aea020ac"
+    },
+    {
+      "Type": "WebApp",
+      "ProjectRelativePath": "MeridianReviewApp/project.uiproj",
+      "Id": "6d6e9f57-31ad-4523-9833-80df42b21e7a"
+    },
+    {
+      "Type": "ProcessOrchestration",
+      "ProjectRelativePath": "Meridian-LoanIntake/project.uiproj",
+      "Id": "083d2877-4971-4840-a269-2bb64fcce644"
+    },
+    {
+      "Type": "Agent",
+      "ProjectRelativePath": "ClaimsAgent/project.uiproj",
+      "Id": "b44d3642-30f6-4948-9306-560c9efde7d6"
+    },
+    {
+      "Type": "Agent",
+      "ProjectRelativePath": "IntakeRouterAgent/project.uiproj",
+      "Id": "0ab803e2-7746-4a4f-996f-906b8a6827f2"
+    },
+    {
+      "Type": "WebApp",
+      "ProjectRelativePath": "MeridianDecisionCenter/project.uiproj",
+      "Id": "91a13c90-2887-444c-9a63-25d004a36878"
+    },
+    {
+      "Type": "WebApp",
+      "ProjectRelativePath": "LoanApplicationApp/project.uiproj",
+      "Id": "2701b147-bf7b-495f-88b6-16386e3b3b11"
+    },
+    {
+      "Type": "ProcessOrchestration",
+      "ProjectRelativePath": "Meridian-ClaimsIntake/project.uiproj",
+      "Id": "a8bc44b6-538a-4a47-8d60-d4a4b80576b5"
+    },
+    {
+      "Type": "Agent",
+      "ProjectRelativePath": "CustomerCommunicationAgent/project.uiproj",
+      "Id": "b8ffd7a4-e400-42f5-93e2-448b4635061c"
+    },
+    {
+      "Type": "Agent",
+      "ProjectRelativePath": "ComplianceCheckAgent/project.uiproj",
+      "Id": "b0daaaa9-f11c-4896-9f14-459e63bb2c9e"
+    },
+    {
+      "Type": "Process",
+      "ProjectRelativePath": "RPA Workflow/project.uiproj",
+      "Id": "7712c573-7f2c-42df-a0c2-d2f351a24abe"
+    },
+    {
+      "Type": "Agent",
+      "ProjectRelativePath": "RiskScoringAgent/project.uiproj",
+      "Id": "78fd7654-3624-4a7d-8162-cbc3e84a0885"
+    }
+  ],
+  "AutomationHubIdeaUrl": null
+}

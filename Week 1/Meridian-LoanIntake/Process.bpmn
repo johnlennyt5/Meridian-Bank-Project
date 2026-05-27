@@ -1,0 +1,754 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:uipath="http://uipath.org/schema/bpmn" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="x-uipath-initial-diagram" targetNamespace="http://www.omg.org/spec/BPMN/20100524/MODEL" exporter="UiPath Studio Web (https://uipath.com)" exporterVersion="078f124e">
+  <bpmn:process id="Process_1" name="Process">
+    <bpmn:extensionElements>
+      <uipath:variables version="v1">
+        <uipath:inputOutput id="fileId" name="FileId" type="string" elementId="Process_1" default="=vars.response.ID" custom="true" />
+        <uipath:inputOutput id="fileUrl2" name="FileURL" type="string" elementId="Process_1" default="=vars.response.URL" custom="true" />
+        <uipath:inputOutput id="fileName" name="FileName" type="string" elementId="Process_1" default="=vars.response.FullName" custom="true" />
+        <uipath:inputOutput id="error6" name="Error" type="jsonSchema" elementId="Activity_ZzTPRA"><![CDATA[{"type":"object","properties":{"code":{"type":"string"},"message":{"type":"string"},"detail":{"type":"string"},"category":{"type":"string"},"status":{"type":"number"},"element":{"type":"string"}}}]]></uipath:inputOutput>
+        <uipath:inputOutput id="response3" name="response" type="jsonSchema" elementId="Activity_ZzTPRA"><![CDATA[{"$schema":"http://json-schema.org/draft-07/schema#","type":"object","properties":{"kind":{"type":"string"},"name":{"type":"string"},"id":{"type":"string"},"mimeType":{"type":"string"}},"definitions":{}}]]></uipath:inputOutput>
+        <uipath:inputOutput id="error2" name="Error" type="jsonSchema" elementId="Activity_MuYaAE"><![CDATA[{"type":"object","properties":{"code":{"type":"string"},"message":{"type":"string"},"detail":{"type":"string"},"category":{"type":"string"},"status":{"type":"number"},"element":{"type":"string"}}}]]></uipath:inputOutput>
+        <uipath:inputOutput id="applicationId" name="applicationID" type="string" elementId="Activity_MuYaAE" />
+        <uipath:inputOutput id="submittedDate" name="submittedDate" type="string" elementId="Activity_MuYaAE" />
+        <uipath:inputOutput id="loanAmount" name="loanAmount" type="number" elementId="Activity_MuYaAE" />
+        <uipath:inputOutput id="loanPurpose" name="loanPurpose" type="string" elementId="Activity_MuYaAE" />
+        <uipath:inputOutput id="creditScore" name="creditScore" type="number" elementId="Activity_MuYaAE" />
+        <uipath:inputOutput id="annualIncome" name="annualIncome" type="number" elementId="Activity_MuYaAE" />
+        <uipath:inputOutput id="employmentStatus" name="employmentStatus" type="string" elementId="Activity_MuYaAE" />
+        <uipath:inputOutput id="state" name="state" type="string" elementId="Activity_MuYaAE" />
+        <uipath:inputOutput id="applicantName" name="applicantName" type="string" elementId="Activity_MuYaAE" />
+        <uipath:inputOutput id="error3" name="Error" type="jsonSchema" elementId="Activity_DH0stW"><![CDATA[{"type":"object","properties":{"code":{"type":"string"},"message":{"type":"string"},"detail":{"type":"string"},"category":{"type":"string"},"status":{"type":"number"},"element":{"type":"string"}}}]]></uipath:inputOutput>
+        <uipath:inputOutput id="queue" name="Queue" type="string" elementId="Activity_DH0stW" />
+        <uipath:inputOutput id="reason" name="Reason" type="string" elementId="Activity_DH0stW" />
+        <uipath:inputOutput id="confidence" name="Confidence" type="number" elementId="Activity_DH0stW" />
+        <uipath:inputOutput id="error7" name="Error" type="jsonSchema" elementId="Activity_AutoReject"><![CDATA[{"type":"object","properties":{"code":{"type":"string"},"message":{"type":"string"},"detail":{"type":"string"},"category":{"type":"string"},"status":{"type":"number"},"element":{"type":"string"}}}]]></uipath:inputOutput>
+        <uipath:inputOutput id="response4" name="response" type="jsonSchema" elementId="Activity_AutoReject"><![CDATA[{"$schema":"http://json-schema.org/draft-07/schema#","type":"object","properties":{"kind":{"type":"string"},"name":{"type":"string"},"id":{"type":"string"},"mimeType":{"type":"string"}},"definitions":{}}]]></uipath:inputOutput>
+        <uipath:inputOutput id="error8" name="Error" type="jsonSchema" elementId="Activity_ManualApproved"><![CDATA[{"type":"object","properties":{"code":{"type":"string"},"message":{"type":"string"},"detail":{"type":"string"},"category":{"type":"string"},"status":{"type":"number"},"element":{"type":"string"}}}]]></uipath:inputOutput>
+        <uipath:inputOutput id="response5" name="response" type="jsonSchema" elementId="Activity_ManualApproved"><![CDATA[{"$schema":"http://json-schema.org/draft-07/schema#","type":"object","properties":{"kind":{"type":"string"},"name":{"type":"string"},"id":{"type":"string"},"mimeType":{"type":"string"}},"definitions":{}}]]></uipath:inputOutput>
+        <uipath:inputOutput id="error4" name="Error" type="jsonSchema" elementId="Activity_3z0Xq2"><![CDATA[{"type":"object","properties":{"code":{"type":"string"},"message":{"type":"string"},"detail":{"type":"string"},"category":{"type":"string"},"status":{"type":"number"},"element":{"type":"string"}}}]]></uipath:inputOutput>
+        <uipath:inputOutput id="response2" name="response" type="jsonSchema" elementId="Activity_3z0Xq2"><![CDATA[{"$schema":"http://json-schema.org/draft-07/schema#","type":"object","properties":{"kind":{"title":"Resource type identifier","type":"string","description":"Indicates the type of resource being referenced."},"name":{"title":"New name","type":"string","description":"The name given to the moved file or folder. If left blank, the moved file or folder will retain the original name"},"id":{"title":"Unique identifier","type":"string","description":"A unique identifier for the file or folder."},"mimeType":{"title":"Mime type","type":"string","description":"Specifies the MIME type of the file or folder."}},"definitions":{}}]]></uipath:inputOutput>
+        <uipath:inputOutput id="error10" name="Error" type="jsonSchema" elementId="Activity_DFAutoReject"><![CDATA[{"type":"object","properties":{"code":{"type":"string"},"message":{"type":"string"},"detail":{"type":"string"},"category":{"type":"string"},"status":{"type":"number"},"element":{"type":"string"}}}]]></uipath:inputOutput>
+        <uipath:inputOutput id="createdById2" name="CreatedBy.Id" type="string" elementId="Activity_DFAutoReject" />
+        <uipath:inputOutput id="updatedById2" name="UpdatedBy.Id" type="string" elementId="Activity_DFAutoReject" />
+        <uipath:inputOutput id="id3" name="Id" type="string" elementId="Activity_DFAutoReject" />
+        <uipath:inputOutput id="response7" name="response" type="jsonSchema" elementId="Activity_DFAutoReject"><![CDATA[{"$schema":"http://json-schema.org/draft-07/schema#","type":"object","properties":{"UpdatedBy":{"title":"Updated by","$ref":"#/definitions/UpdatedBy"},"CreatedBy":{"title":"Created by","$ref":"#/definitions/CreatedBy"},"SubmittedDate":{"title":"Submitted date","type":"string"},"LoanAmount":{"title":"Loan amount","type":"number"},"AgentReason":{"title":"Agent reason","type":"string"},"AgentConfidence":{"title":"Agent confidence","type":"number"},"ApplicationID":{"title":"Application ID","type":"string"},"CreditScore":{"title":"Credit score","type":"number"},"CurrentStatus":{"title":"Current status","type":"string"},"CreateTime":{"title":"Create time","type":"string"},"ApplicantName":{"title":"Applicant name","type":"string"},"EmploymentStatus":{"title":"Employment status","type":"string"},"LoanPurpose":{"title":"Loan purpose","type":"string"},"State":{"title":"State","type":"string"},"UpdateTime":{"title":"Update time","type":"string"},"Id":{"title":"Id","type":"string"},"AgentQueue":{"title":"Agent queue","type":"string"},"AnnualIncome":{"title":"Annual income","type":"number"}},"definitions":{"UpdatedBy":{"type":"object","properties":{"UpdateTime":{"title":"Updated by update time","type":"string"},"Name":{"title":"Updated by name","type":"string"},"Id":{"title":"Updated by ID","type":"string"},"CreateTime":{"title":"Updated by create time","type":"string"},"IsActive":{"title":"Updated by is active","type":"boolean"},"Type":{"title":"Updated by type","type":"integer"},"Email":{"title":"Updated by email","type":"string"}}},"CreatedBy":{"type":"object","properties":{"Type":{"title":"Created by type","type":"integer"},"UpdateTime":{"title":"Created by update time","type":"string"},"Id":{"title":"Created by ID","type":"string"},"Name":{"title":"Created by name","type":"string"},"Email":{"title":"Created by email","type":"string"},"CreateTime":{"title":"Created by create time","type":"string"},"IsActive":{"title":"Created by is active","type":"boolean"}}}}}]]></uipath:inputOutput>
+        <uipath:inputOutput id="error11" name="Error" type="jsonSchema" elementId="Activity_DFManualApproved"><![CDATA[{"type":"object","properties":{"code":{"type":"string"},"message":{"type":"string"},"detail":{"type":"string"},"category":{"type":"string"},"status":{"type":"number"},"element":{"type":"string"}}}]]></uipath:inputOutput>
+        <uipath:inputOutput id="createdById3" name="CreatedBy.Id" type="string" elementId="Activity_DFManualApproved" />
+        <uipath:inputOutput id="updatedById3" name="UpdatedBy.Id" type="string" elementId="Activity_DFManualApproved" />
+        <uipath:inputOutput id="id4" name="Id" type="string" elementId="Activity_DFManualApproved" />
+        <uipath:inputOutput id="response8" name="response" type="jsonSchema" elementId="Activity_DFManualApproved"><![CDATA[{"$schema":"http://json-schema.org/draft-07/schema#","type":"object","properties":{"UpdatedBy":{"title":"Updated by","$ref":"#/definitions/UpdatedBy"},"CreatedBy":{"title":"Created by","$ref":"#/definitions/CreatedBy"},"SubmittedDate":{"title":"Submitted date","type":"string"},"LoanAmount":{"title":"Loan amount","type":"number"},"AgentReason":{"title":"Agent reason","type":"string"},"AgentConfidence":{"title":"Agent confidence","type":"number"},"ApplicationID":{"title":"Application ID","type":"string"},"CreditScore":{"title":"Credit score","type":"number"},"CurrentStatus":{"title":"Current status","type":"string"},"CreateTime":{"title":"Create time","type":"string"},"ApplicantName":{"title":"Applicant name","type":"string"},"EmploymentStatus":{"title":"Employment status","type":"string"},"LoanPurpose":{"title":"Loan purpose","type":"string"},"State":{"title":"State","type":"string"},"UpdateTime":{"title":"Update time","type":"string"},"Id":{"title":"Id","type":"string"},"AgentQueue":{"title":"Agent queue","type":"string"},"AnnualIncome":{"title":"Annual income","type":"number"}},"definitions":{"UpdatedBy":{"type":"object","properties":{"UpdateTime":{"title":"Updated by update time","type":"string"},"Name":{"title":"Updated by name","type":"string"},"Id":{"title":"Updated by ID","type":"string"},"CreateTime":{"title":"Updated by create time","type":"string"},"IsActive":{"title":"Updated by is active","type":"boolean"},"Type":{"title":"Updated by type","type":"integer"},"Email":{"title":"Updated by email","type":"string"}}},"CreatedBy":{"type":"object","properties":{"Type":{"title":"Created by type","type":"integer"},"UpdateTime":{"title":"Created by update time","type":"string"},"Id":{"title":"Created by ID","type":"string"},"Name":{"title":"Created by name","type":"string"},"Email":{"title":"Created by email","type":"string"},"CreateTime":{"title":"Created by create time","type":"string"},"IsActive":{"title":"Created by is active","type":"boolean"}}}}}]]></uipath:inputOutput>
+        <uipath:inputOutput id="error12" name="Error" type="jsonSchema" elementId="Activity_DFRejected"><![CDATA[{"type":"object","properties":{"code":{"type":"string"},"message":{"type":"string"},"detail":{"type":"string"},"category":{"type":"string"},"status":{"type":"number"},"element":{"type":"string"}}}]]></uipath:inputOutput>
+        <uipath:inputOutput id="createdById4" name="CreatedBy.Id" type="string" elementId="Activity_DFRejected" />
+        <uipath:inputOutput id="updatedById4" name="UpdatedBy.Id" type="string" elementId="Activity_DFRejected" />
+        <uipath:inputOutput id="id5" name="Id" type="string" elementId="Activity_DFRejected" />
+        <uipath:inputOutput id="response9" name="response" type="jsonSchema" elementId="Activity_DFRejected"><![CDATA[{"$schema":"http://json-schema.org/draft-07/schema#","type":"object","properties":{"UpdatedBy":{"title":"Updated by","$ref":"#/definitions/UpdatedBy"},"CreatedBy":{"title":"Created by","$ref":"#/definitions/CreatedBy"},"SubmittedDate":{"title":"Submitted date","type":"string"},"LoanAmount":{"title":"Loan amount","type":"number"},"AgentReason":{"title":"Agent reason","type":"string"},"AgentConfidence":{"title":"Agent confidence","type":"number"},"ApplicationID":{"title":"Application ID","type":"string"},"CreditScore":{"title":"Credit score","type":"number"},"CurrentStatus":{"title":"Current status","type":"string"},"CreateTime":{"title":"Create time","type":"string"},"ApplicantName":{"title":"Applicant name","type":"string"},"EmploymentStatus":{"title":"Employment status","type":"string"},"LoanPurpose":{"title":"Loan purpose","type":"string"},"State":{"title":"State","type":"string"},"UpdateTime":{"title":"Update time","type":"string"},"Id":{"title":"Id","type":"string"},"AgentQueue":{"title":"Agent queue","type":"string"},"AnnualIncome":{"title":"Annual income","type":"number"}},"definitions":{"UpdatedBy":{"type":"object","properties":{"UpdateTime":{"title":"Updated by update time","type":"string"},"Name":{"title":"Updated by name","type":"string"},"Id":{"title":"Updated by ID","type":"string"},"CreateTime":{"title":"Updated by create time","type":"string"},"IsActive":{"title":"Updated by is active","type":"boolean"},"Type":{"title":"Updated by type","type":"integer"},"Email":{"title":"Updated by email","type":"string"}}},"CreatedBy":{"type":"object","properties":{"Type":{"title":"Created by type","type":"integer"},"UpdateTime":{"title":"Created by update time","type":"string"},"Id":{"title":"Created by ID","type":"string"},"Name":{"title":"Created by name","type":"string"},"Email":{"title":"Created by email","type":"string"},"CreateTime":{"title":"Created by create time","type":"string"},"IsActive":{"title":"Created by is active","type":"boolean"}}}}}]]></uipath:inputOutput>
+        <uipath:inputOutput id="response10" name="response" type="jsonSchema" elementId="Activity_Q_AutoApprove"><![CDATA[{"type":"object","properties":{"Id":{"type":"integer","title":"Queue Item ID","description":"The unique identifier of the queue item"},"QueueDefinitionId":{"type":"integer","title":"Queue Definition ID","description":"The ID of the queue definition"},"Status":{"type":"string","title":"Status","description":"The status of the queue item","enum":["New","InProgress","Failed","Successful","Abandoned","Retried","Deleted"]},"Reference":{"type":"string","title":"Reference","description":"The reference identifier for the queue item"},"Priority":{"type":"string","title":"Priority","description":"The priority level of the queue item","enum":["Low","Normal","High"]},"DeferDate":{"type":"string","format":"date-time","title":"Defer Date","description":"The date and time when the queue item should be processed"},"DueDate":{"type":"string","format":"date-time","title":"Due Date","description":"The deadline for processing the queue item"},"CreationTime":{"type":"string","format":"date-time","title":"Creation Time","description":"The date and time when the queue item was created"},"Progress":{"type":"string","title":"Progress","description":"The progress status of the queue item"},"SpecificContent":{"type":"object","title":"Item Information","description":"The specific content/data associated with the queue item"},"Output":{"type":"object","title":"Output","description":"The output data produced by processing the queue item"}},"required":["Id","QueueDefinitionId","Status"]}]]></uipath:inputOutput>
+        <uipath:inputOutput id="error13" name="Error" type="jsonSchema" elementId="Activity_Q_AutoApprove"><![CDATA[{"type":"object","properties":{"code":{"type":"string"},"message":{"type":"string"},"detail":{"type":"string"},"category":{"type":"string"},"status":{"type":"number"},"element":{"type":"string"},"response":{"type":"string"}}}]]></uipath:inputOutput>
+        <uipath:inputOutput id="response11" name="response" type="jsonSchema" elementId="Activity_Q_AutoRejectToReject"><![CDATA[{"type":"object","properties":{"Id":{"type":"integer","title":"Queue Item ID","description":"The unique identifier of the queue item"},"QueueDefinitionId":{"type":"integer","title":"Queue Definition ID","description":"The ID of the queue definition"},"Status":{"type":"string","title":"Status","description":"The status of the queue item","enum":["New","InProgress","Failed","Successful","Abandoned","Retried","Deleted"]},"Reference":{"type":"string","title":"Reference","description":"The reference identifier for the queue item"},"Priority":{"type":"string","title":"Priority","description":"The priority level of the queue item","enum":["Low","Normal","High"]},"DeferDate":{"type":"string","format":"date-time","title":"Defer Date","description":"The date and time when the queue item should be processed"},"DueDate":{"type":"string","format":"date-time","title":"Due Date","description":"The deadline for processing the queue item"},"CreationTime":{"type":"string","format":"date-time","title":"Creation Time","description":"The date and time when the queue item was created"},"Progress":{"type":"string","title":"Progress","description":"The progress status of the queue item"},"SpecificContent":{"type":"object","title":"Item Information","description":"The specific content/data associated with the queue item"},"Output":{"type":"object","title":"Output","description":"The output data produced by processing the queue item"}},"required":["Id","QueueDefinitionId","Status"]}]]></uipath:inputOutput>
+        <uipath:inputOutput id="error14" name="Error" type="jsonSchema" elementId="Activity_Q_AutoRejectToReject"><![CDATA[{"type":"object","properties":{"code":{"type":"string"},"message":{"type":"string"},"detail":{"type":"string"},"category":{"type":"string"},"status":{"type":"number"},"element":{"type":"string"},"response":{"type":"string"}}}]]></uipath:inputOutput>
+        <uipath:inputOutput id="response12" name="response" type="jsonSchema" elementId="Activity_Q_HighValueReview"><![CDATA[{"type":"object","properties":{"Id":{"type":"integer","title":"Queue Item ID","description":"The unique identifier of the queue item"},"QueueDefinitionId":{"type":"integer","title":"Queue Definition ID","description":"The ID of the queue definition"},"Status":{"type":"string","title":"Status","description":"The status of the queue item","enum":["New","InProgress","Failed","Successful","Abandoned","Retried","Deleted"]},"Reference":{"type":"string","title":"Reference","description":"The reference identifier for the queue item"},"Priority":{"type":"string","title":"Priority","description":"The priority level of the queue item","enum":["Low","Normal","High"]},"DeferDate":{"type":"string","format":"date-time","title":"Defer Date","description":"The date and time when the queue item should be processed"},"DueDate":{"type":"string","format":"date-time","title":"Due Date","description":"The deadline for processing the queue item"},"CreationTime":{"type":"string","format":"date-time","title":"Creation Time","description":"The date and time when the queue item was created"},"Progress":{"type":"string","title":"Progress","description":"The progress status of the queue item"},"SpecificContent":{"type":"object","title":"Item Information","description":"The specific content/data associated with the queue item"},"Output":{"type":"object","title":"Output","description":"The output data produced by processing the queue item"}},"required":["Id","QueueDefinitionId","Status"]}]]></uipath:inputOutput>
+        <uipath:inputOutput id="error15" name="Error" type="jsonSchema" elementId="Activity_Q_HighValueReview"><![CDATA[{"type":"object","properties":{"code":{"type":"string"},"message":{"type":"string"},"detail":{"type":"string"},"category":{"type":"string"},"status":{"type":"number"},"element":{"type":"string"},"response":{"type":"string"}}}]]></uipath:inputOutput>
+        <uipath:inputOutput id="response13" name="response" type="jsonSchema" elementId="Activity_Q_ManualReview"><![CDATA[{"type":"object","properties":{"Id":{"type":"integer","title":"Queue Item ID","description":"The unique identifier of the queue item"},"QueueDefinitionId":{"type":"integer","title":"Queue Definition ID","description":"The ID of the queue definition"},"Status":{"type":"string","title":"Status","description":"The status of the queue item","enum":["New","InProgress","Failed","Successful","Abandoned","Retried","Deleted"]},"Reference":{"type":"string","title":"Reference","description":"The reference identifier for the queue item"},"Priority":{"type":"string","title":"Priority","description":"The priority level of the queue item","enum":["Low","Normal","High"]},"DeferDate":{"type":"string","format":"date-time","title":"Defer Date","description":"The date and time when the queue item should be processed"},"DueDate":{"type":"string","format":"date-time","title":"Due Date","description":"The deadline for processing the queue item"},"CreationTime":{"type":"string","format":"date-time","title":"Creation Time","description":"The date and time when the queue item was created"},"Progress":{"type":"string","title":"Progress","description":"The progress status of the queue item"},"SpecificContent":{"type":"object","title":"Item Information","description":"The specific content/data associated with the queue item"},"Output":{"type":"object","title":"Output","description":"The output data produced by processing the queue item"}},"required":["Id","QueueDefinitionId","Status"]}]]></uipath:inputOutput>
+        <uipath:inputOutput id="error16" name="Error" type="jsonSchema" elementId="Activity_Q_ManualReview"><![CDATA[{"type":"object","properties":{"code":{"type":"string"},"message":{"type":"string"},"detail":{"type":"string"},"category":{"type":"string"},"status":{"type":"number"},"element":{"type":"string"},"response":{"type":"string"}}}]]></uipath:inputOutput>
+        <uipath:inputOutput id="response14" name="response" type="jsonSchema" elementId="Activity_Q_ManualRejectToReject"><![CDATA[{"type":"object","properties":{"Id":{"type":"integer","title":"Queue Item ID","description":"The unique identifier of the queue item"},"QueueDefinitionId":{"type":"integer","title":"Queue Definition ID","description":"The ID of the queue definition"},"Status":{"type":"string","title":"Status","description":"The status of the queue item","enum":["New","InProgress","Failed","Successful","Abandoned","Retried","Deleted"]},"Reference":{"type":"string","title":"Reference","description":"The reference identifier for the queue item"},"Priority":{"type":"string","title":"Priority","description":"The priority level of the queue item","enum":["Low","Normal","High"]},"DeferDate":{"type":"string","format":"date-time","title":"Defer Date","description":"The date and time when the queue item should be processed"},"DueDate":{"type":"string","format":"date-time","title":"Due Date","description":"The deadline for processing the queue item"},"CreationTime":{"type":"string","format":"date-time","title":"Creation Time","description":"The date and time when the queue item was created"},"Progress":{"type":"string","title":"Progress","description":"The progress status of the queue item"},"SpecificContent":{"type":"object","title":"Item Information","description":"The specific content/data associated with the queue item"},"Output":{"type":"object","title":"Output","description":"The output data produced by processing the queue item"}},"required":["Id","QueueDefinitionId","Status"]}]]></uipath:inputOutput>
+        <uipath:inputOutput id="error17" name="Error" type="jsonSchema" elementId="Activity_Q_ManualRejectToReject"><![CDATA[{"type":"object","properties":{"code":{"type":"string"},"message":{"type":"string"},"detail":{"type":"string"},"category":{"type":"string"},"status":{"type":"number"},"element":{"type":"string"},"response":{"type":"string"}}}]]></uipath:inputOutput>
+        <uipath:inputOutput id="error9" name="Error" type="jsonSchema" elementId="Activity_MYUxLp"><![CDATA[{"type":"object","properties":{"code":{"type":"string"},"message":{"type":"string"},"detail":{"type":"string"},"category":{"type":"string"},"status":{"type":"number"},"element":{"type":"string"}}}]]></uipath:inputOutput>
+        <uipath:inputOutput id="createdById" name="CreatedBy.Id" type="string" elementId="Activity_MYUxLp" />
+        <uipath:inputOutput id="updatedById" name="UpdatedBy.Id" type="string" elementId="Activity_MYUxLp" />
+        <uipath:inputOutput id="id2" name="Id" type="string" elementId="Activity_MYUxLp" />
+        <uipath:inputOutput id="response6" name="response" type="jsonSchema" elementId="Activity_MYUxLp"><![CDATA[{"$schema":"http://json-schema.org/draft-07/schema#","type":"object","properties":{"UpdatedBy":{"title":"Updated by","$ref":"#/definitions/UpdatedBy"},"SubmittedDate":{"title":"Submitted date","type":"string"},"CreatedBy":{"title":"Created by","$ref":"#/definitions/CreatedBy"},"LoanAmount":{"title":"Loan amount","type":"string"},"AgentReason":{"title":"Agent reason","type":"string"},"AgentConfidence":{"title":"Agent confidence","type":"number"},"ApplicationID":{"title":"Application ID","type":"string"},"CreditScore":{"title":"Credit score","type":"number"},"CurrentStatus":{"title":"Current status","type":"string"},"CreateTime":{"title":"Create time","type":"string"},"ApplicantName":{"title":"Applicant name","type":"string"},"EmploymentStatus":{"title":"Employment status","type":"string"},"LoanPurpose":{"title":"Loan purpose","type":"string"},"State":{"title":"State","type":"string"},"UpdateTime":{"title":"Update time","type":"string"},"Id":{"title":"Id","type":"string"},"AgentQueue":{"title":"Agent queue","type":"string"},"AnnualIncome":{"title":"Annual income","type":"number"}},"definitions":{"UpdatedBy":{"type":"object","properties":{"UpdateTime":{"title":"Updated by update time","type":"string"},"Name":{"title":"Updated by name","type":"string"},"Id":{"title":"Updated by ID","type":"string"},"CreateTime":{"title":"Updated by create time","type":"string"},"IsActive":{"title":"Updated by is active","type":"boolean"},"Type":{"title":"Updated by type","type":"integer"},"Email":{"title":"Updated by email","type":"string"}}},"CreatedBy":{"type":"object","properties":{"Type":{"title":"Created by type","type":"integer"},"UpdateTime":{"title":"Created by update time","type":"string"},"Id":{"title":"Created by ID","type":"string"},"Name":{"title":"Created by name","type":"string"},"Email":{"title":"Created by email","type":"string"},"CreateTime":{"title":"Created by create time","type":"string"},"IsActive":{"title":"Created by is active","type":"boolean"}}}}}]]></uipath:inputOutput>
+        <uipath:inputOutput id="error5" name="Error" type="jsonSchema" elementId="Activity_C8Ulmg"><![CDATA[{"type":"object","properties":{"code":{"type":"string"},"message":{"type":"string"},"detail":{"type":"string"},"category":{"type":"string"},"status":{"type":"number"},"element":{"type":"string"}}}]]></uipath:inputOutput>
+        <uipath:inputOutput id="comment" name="Comment" type="string" elementId="Activity_C8Ulmg" />
+        <uipath:inputOutput id="action" name="Action" type="string" elementId="Activity_C8Ulmg" />
+        <uipath:inputOutput id="error" name="Error" type="jsonSchema" elementId="Event_11BtrL"><![CDATA[{"type":"object","properties":{"code":{"type":"string"},"message":{"type":"string"},"detail":{"type":"string"},"category":{"type":"string"},"status":{"type":"number"},"element":{"type":"string"}}}]]></uipath:inputOutput>
+        <uipath:inputOutput id="id" name="ID" type="string" elementId="Event_11BtrL" />
+        <uipath:inputOutput id="response" name="response" type="jsonSchema" elementId="Event_11BtrL"><![CDATA[{"$schema":"http://json-schema.org/draft-07/schema#","type":"object","properties":{"ParentID":{"title":"In location","type":"string"},"Owner":{"title":"Owner","$ref":"#/definitions/Owner"},"ParentDriveID":{"title":"Drive","type":"string"},"Shared":{"title":"Shared","type":"boolean"},"URL":{"title":"Url","type":"string"},"Extension":{"title":"File extension","type":"string"},"Type":{"title":"Type","type":"string"},"isFolder":{"title":"Is folder","type":"boolean"},"MIMEType":{"title":"Mime type","type":"string"},"FullName":{"title":"Name","type":"string"},"ID":{"title":"Id","type":"string"}},"definitions":{"Owner":{"type":"object","properties":{"Name":{"title":"Owner name","type":"string"},"ID":{"title":"Owner ID","type":"string"},"Email":{"title":"Created by(email)","type":"string"}}}}}]]></uipath:inputOutput>
+      </uipath:variables>
+      <uipath:bindings version="v1">
+        <uipath:binding id="btdJZfXh8" name="uipath-google-drive connection" type="string" default="7bd5ef2d-5e53-49f4-8948-f871f6d7b5c7" resource="Connection" resourceKey="7bd5ef2d-5e53-49f4-8948-f871f6d7b5c7" propertyAttribute="ConnectionId" />
+        <uipath:binding id="bgMnWcsA6" name="FolderKey" type="string" default="e2307eb7-a851-4622-957a-fdf5c5bd05bb" resource="Connection" resourceKey="7bd5ef2d-5e53-49f4-8948-f871f6d7b5c7" propertyAttribute="folderKey" />
+        <uipath:binding id="boGvW0aSH" name="folderPath" type="string" resource="process" resourceKey="RPA Workflow" propertyAttribute="folderPath" />
+        <uipath:binding id="byFeMEZN9" name="name" type="string" default="RPA Workflow" resource="process" resourceKey="RPA Workflow" propertyAttribute="name" />
+        <uipath:binding id="bVfs6ALYz" name="folderPath" type="string" resource="process" resourceSubType="Agent" resourceKey="LoanIntakeRouterAgent" propertyAttribute="folderPath" />
+        <uipath:binding id="b6817fUBG" name="name" type="string" default="LoanAgent" resource="process" resourceSubType="Agent" resourceKey="LoanIntakeRouterAgent" propertyAttribute="name" />
+        <uipath:binding id="bM5qdeH2N" name="folderPath" type="string" resource="process" resourceSubType="Agent" resourceKey="LoanIntakeRouterAgent" propertyAttribute="folderPath" />
+        <uipath:binding id="bvmB04ESv" name="folderPath" type="string" resource="app" resourceKey="SimpleApprovalApp" propertyAttribute="folderPath" />
+        <uipath:binding id="bDGMVnCHE" name="name" type="string" default="SimpleApprovalApp" resource="app" resourceKey="SimpleApprovalApp" propertyAttribute="name" />
+        <uipath:binding id="bwjBFAibi" name="uipath-uipath-dataservice connection" type="string" default="93bbe624-4872-4e3d-8d12-20e8ebc15126" resource="Connection" resourceKey="93bbe624-4872-4e3d-8d12-20e8ebc15126" propertyAttribute="ConnectionId" />
+        <uipath:binding id="bJdl69Etw" name="FolderKey" type="string" default="e2307eb7-a851-4622-957a-fdf5c5bd05bb" resource="Connection" resourceKey="93bbe624-4872-4e3d-8d12-20e8ebc15126" propertyAttribute="folderKey" />
+        <uipath:binding id="b5ZRmjbI3" name="uipath-uipath-dataservice connection" type="string" default="258e1132-f27a-485d-b07c-038d01106c10" resource="Connection" resourceKey="258e1132-f27a-485d-b07c-038d01106c10" propertyAttribute="ConnectionId" />
+        <uipath:binding id="bZSbIxFi6" name="FolderKey" type="string" default="9175a31a-52e6-4ab9-bf6f-2fc4dc657394" resource="Connection" resourceKey="258e1132-f27a-485d-b07c-038d01106c10" propertyAttribute="folderKey" />
+        <uipath:binding id="bMVAqITCB" name="uipath-uipath-dataservice connection" type="string" default="97c48cba-eddc-486a-bd1e-642b2040a2eb" resource="Connection" resourceKey="97c48cba-eddc-486a-bd1e-642b2040a2eb" propertyAttribute="ConnectionId" />
+        <uipath:binding id="b5gnJnSMC" name="FolderKey" type="string" default="9175a31a-52e6-4ab9-bf6f-2fc4dc657394" resource="Connection" resourceKey="97c48cba-eddc-486a-bd1e-642b2040a2eb" propertyAttribute="folderKey" />
+        <uipath:binding id="bF89P1YgP" name="folderPath" type="string" resource="queue" resourceKey="LoanApplications_AutoApprove" propertyAttribute="folderPath" />
+        <uipath:binding id="bWnAyysQA" name="name" type="string" default="LoanApplications_AutoApprove" resource="queue" resourceKey="LoanApplications_AutoApprove" propertyAttribute="name" />
+        <uipath:binding id="bazdI7U0r" name="folderPath" type="string" resource="queue" resourceKey="LoanApplications_Reject" propertyAttribute="folderPath" />
+        <uipath:binding id="bjjYsDU3o" name="name" type="string" default="LoanApplications_Reject" resource="queue" resourceKey="LoanApplications_Reject" propertyAttribute="name" />
+        <uipath:binding id="bWpdjmKf7" name="folderPath" type="string" resource="queue" resourceKey="LoanApplications_HighValueReview" propertyAttribute="folderPath" />
+        <uipath:binding id="bJUVyfDBd" name="name" type="string" default="LoanApplications_HighValueReview" resource="queue" resourceKey="LoanApplications_HighValueReview" propertyAttribute="name" />
+        <uipath:binding id="bTR2yhNhH" name="folderPath" type="string" resource="queue" resourceKey="LoanApplications_ManualReview" propertyAttribute="folderPath" />
+        <uipath:binding id="bbaEgDEAO" name="name" type="string" default="LoanApplications_ManualReview" resource="queue" resourceKey="LoanApplications_ManualReview" propertyAttribute="name" />
+        <uipath:binding id="bps8gqkHa" name="folderPath" type="string" resource="queue" resourceKey="LoanApplications_Reject" propertyAttribute="folderPath" />
+      </uipath:bindings>
+      <uipath:migrationVersion version="15" />
+    </bpmn:extensionElements>
+    <bpmn:startEvent id="Event_11BtrL" name="New Loan Application Uploaded">
+      <bpmn:extensionElements>
+        <uipath:entryPointId value="58177dc9-f4e7-44b9-a31b-5c9af0eb33bf" />
+        <uipath:event version="v1">
+          <uipath:type value="Intsvc.EventTrigger" version="v1" />
+          <uipath:context>
+            <uipath:input name="connectorKey" type="string" value="uipath-google-drive" />
+            <uipath:input name="connection" type="string" value="=bindings.btdJZfXh8" />
+            <uipath:input name="folderKey" type="string" value="=bindings.bgMnWcsA6" />
+            <uipath:input name="resourceKey" type="string" value="7bd5ef2d-5e53-49f4-8948-f871f6d7b5c7" />
+            <uipath:input name="operation" type="string" value="FILE_CREATED" />
+            <uipath:input name="objectName" type="string" value="File" />
+            <uipath:input name="metadata" type="json"><![CDATA[{"designTimeMetadata":{"connectorLogoUrl":"https://cloud.uipath.com/elements_/scaleunit_/58cb4f17-4581-4130-a2ae-52448b37dc03/v3/element/elements/uipath-google-drive/image","activityDisplayName":"File Created","activityDescription":"Triggers when a new file is created in the drive.","activityHelpUrlTemplate":"https://docs.uipath.com/{0}/activities/other/latest/integration-service/uipath-google-drive-File-Created","activityConfig":{"isCurated":true,"operation":"FILE_CREATED"},"triggerActivity":{"eventFields":{"ParentID":"112JKk_7EZxk0HGyxmGn_2qgJs1jQMSk_"},"filterBuilder":{"expression":"(Extension == 'pdf')"}},"designTimeLookups":{"ParentID":[{"id":"112JKk_7EZxk0HGyxmGn_2qgJs1jQMSk_","title":"Loan-Inbox"}],"ParentDriveID":[{"id":"0APMtVLxjNdIyUk9PVA","title":"My Drive"}]}},"metadataState":{"jsonSchema":{"$schema":"http://json-schema.org/draft-07/schema#","type":"object","properties":{"ParentID":{"title":"In location","type":"string"},"Owner":{"title":"Owner","$ref":"#/definitions/Owner"},"ParentDriveID":{"title":"Drive","type":"string"},"Shared":{"title":"Shared","type":"boolean"},"URL":{"title":"Url","type":"string"},"Extension":{"title":"File extension","type":"string"},"Type":{"title":"Type","type":"string"},"isFolder":{"title":"Is folder","type":"boolean"},"MIMEType":{"title":"Mime type","type":"string"},"FullName":{"title":"Name","type":"string"},"ID":{"title":"Id","type":"string"}},"definitions":{"Owner":{"type":"object","properties":{"Name":{"title":"Owner name","type":"string"},"ID":{"title":"Owner ID","type":"string"},"Email":{"title":"Created by(email)","type":"string"}}}}}},"telemetryData":{"operation":"FILE_CREATED","objectName":"File","connectorKey":"uipath-google-drive","connectorName":"Google Drive","primaryKeyName":"ID"},"inputMetadata":{},"errorState":{"hasError":false},"bindings":[{"resource":"Property","key":"FILE_CREATED","value":{"ParentDriveID":{"defaultValue":"0APMtVLxjNdIyUk9PVA","isExpression":false}},"metadata":{"TriggerCreateParameters":"ParentDriveID","DebugQueryParameters":"ParentDriveID","BindingsVersion":"2.2","ObjectName":"File"}}]}]]></uipath:input>
+          </uipath:context>
+          <uipath:input name="body" type="json" target="body"><![CDATA[{"filters":{"expression":"(ParentID == '112JKk_7EZxk0HGyxmGn_2qgJs1jQMSk_') && ((Extension == 'pdf'))","variables":{}},"parameters":{"ParentDriveID":"0APMtVLxjNdIyUk9PVA"}}]]></uipath:input>
+          <uipath:output name="ID" type="string" source="=response.ID" var="id" />
+          <uipath:output name="response" type="jsonSchema" source="=response" var="response" />
+          <uipath:output name="Error" type="jsonSchema" source="=Error" var="error" />
+        </uipath:event>
+      </bpmn:extensionElements>
+      <bpmn:outgoing>edge_Event_11BtrL-Activity_MuYaAE</bpmn:outgoing>
+      <bpmn:messageEventDefinition />
+    </bpmn:startEvent>
+    <bpmn:serviceTask id="Activity_MuYaAE" name="Download and extract Loan Details">
+      <bpmn:extensionElements>
+        <uipath:activity version="v1">
+          <uipath:type value="Orchestrator.StartJob" version="v2" />
+          <uipath:context>
+            <uipath:input name="name" type="string" value="=bindings.byFeMEZN9" />
+            <uipath:input name="folderPath" type="string" value="=bindings.boGvW0aSH" />
+            <uipath:input name="_label" type="string" value="RPA Workflow" />
+            <uipath:inputSchema type="jsonSchema"><![CDATA[{"$schema":"http://json-schema.org/draft-07/schema#","type":"object","properties":{"FileURL":{"type":"string"}},"required":[]}]]></uipath:inputSchema>
+          </uipath:context>
+          <uipath:input name="JobArguments" type="json" target="bodyField"><![CDATA[{"FileURL":"=vars.response.URL"}]]></uipath:input>
+          <uipath:output name="Error" type="jsonSchema" source="=Error" var="error2" />
+          <uipath:output name="applicationID" type="string" source="=applicationID" var="applicationId" />
+          <uipath:output name="submittedDate" type="string" source="=submittedDate" var="submittedDate" />
+          <uipath:output name="loanPurpose" type="string" source="=loanPurpose" var="loanPurpose" />
+          <uipath:output name="employmentStatus" type="string" source="=employmentStatus" var="employmentStatus" />
+          <uipath:output name="state" type="string" source="=state" var="state" />
+          <uipath:output name="annualIncome" type="number" source="=annualIncome" var="annualIncome" />
+          <uipath:output name="loanAmount" type="number" source="=loanAmount" var="loanAmount" />
+          <uipath:output name="creditScore" type="number" source="=creditScore" var="creditScore" />
+          <uipath:output name="applicantName" type="string" source="=applicantName" var="applicantName" />
+        </uipath:activity>
+      </bpmn:extensionElements>
+      <bpmn:incoming>edge_Event_11BtrL-Activity_MuYaAE</bpmn:incoming>
+      <bpmn:outgoing>edge_Activity_MuYaAE-Activity_DH0stW</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:serviceTask id="Activity_DH0stW" name="Loan Decision agent">
+      <bpmn:extensionElements>
+        <uipath:activity version="v1">
+          <uipath:type value="Orchestrator.StartAgentJob" version="v2" />
+          <uipath:context>
+            <uipath:input name="name" type="string" value="=bindings.b6817fUBG" />
+            <uipath:input name="folderPath" type="string" value="=bindings.bM5qdeH2N" />
+            <uipath:input name="_label" type="string" value="Agent" />
+            <uipath:inputSchema type="jsonSchema"><![CDATA[{"$schema":"http://json-schema.org/draft-07/schema#","type":"object","properties":{"ApplicantName":{"type":"string"},"ApplicationID":{"type":"string"},"SubmittedDate":{"type":"string"},"LoanAmount":{"type":"number"},"LoanPurpose":{"type":"string"},"CreditScore":{"type":"number"},"AnnualIncome":{"type":"number"},"EmploymentStatus":{"type":"string"},"State":{"type":"string"}},"required":[]}]]></uipath:inputSchema>
+          </uipath:context>
+          <uipath:input name="JobArguments" type="json" target="bodyField"><![CDATA[{"ApplicantName":"=vars.applicantName","ApplicationID":"=vars.applicationId","SubmittedDate":"=vars.submittedDate","LoanAmount":"=vars.loanAmount","LoanPurpose":"=vars.loanPurpose","CreditScore":"=vars.creditScore","AnnualIncome":"=vars.annualIncome","EmploymentStatus":"=vars.employmentStatus","State":"=vars.state"}]]></uipath:input>
+          <uipath:output name="Error" type="jsonSchema" source="=Error" var="error3" />
+          <uipath:output name="Confidence" type="number" source="=Confidence" var="confidence" />
+          <uipath:output name="Reason" type="string" source="=Reason" var="reason" />
+          <uipath:output name="Queue" type="string" source="=Queue" var="queue" />
+        </uipath:activity>
+      </bpmn:extensionElements>
+      <bpmn:incoming>edge_Activity_MuYaAE-Activity_DH0stW</bpmn:incoming>
+      <bpmn:outgoing>edge_Activity_DH0stW-Gateway_Hq4wOk</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:exclusiveGateway id="Gateway_Hq4wOk" name="Route by Decision">
+      <bpmn:incoming>edge_Activity_DH0stW-Gateway_Hq4wOk</bpmn:incoming>
+      <bpmn:outgoing>edge_Gateway_Hq4wOk-Activity_3z0Xq2</bpmn:outgoing>
+      <bpmn:outgoing>edge_Gateway_Hq4wOk-Activity_AutoReject</bpmn:outgoing>
+      <bpmn:outgoing>edge_Gateway_Hq4wOk-Activity_C8Ulmg</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:sendTask id="Activity_3z0Xq2" name="Auto Approve">
+      <bpmn:extensionElements>
+        <uipath:activity version="v1">
+          <uipath:type value="Intsvc.ActivityExecution" version="v1" />
+          <uipath:context>
+            <uipath:input name="connectorKey" type="string" value="uipath-google-drive" />
+            <uipath:input name="connection" type="string" value="=bindings.btdJZfXh8" />
+            <uipath:input name="folderKey" type="string" value="=bindings.bgMnWcsA6" />
+            <uipath:input name="resourceKey" type="string" value="7bd5ef2d-5e53-49f4-8948-f871f6d7b5c7" />
+            <uipath:input name="operation" type="string" value="MoveFileorFolderV2" />
+            <uipath:input name="objectName" type="string" value="moveFileorFolderV2" />
+            <uipath:input name="method" type="string" value="PATCH" />
+            <uipath:input name="path" type="string" value="/moveFileorFolderV2" />
+            <uipath:input name="metadata" type="json"><![CDATA[{"designTimeMetadata":{"connectorLogoUrl":"https://cloud.uipath.com/elements_/scaleunit_/58cb4f17-4581-4130-a2ae-52448b37dc03/v3/element/elements/uipath-google-drive/image","activityDesignerVersion":"2","activityDisplayName":"Move File or Folder","activityDescription":"Move File or Folder to a specific location","activityHelpUrlTemplate":"https://docs.uipath.com/{0}/activities/other/latest/integration-service/uipath-google-drive-Move-File-Or-Folder","activityConfig":{"isCurated":true,"operation":null},"designTimeLookups":{"addParents":[{"id":"1lDmP4xP6a_4Y8S8d3VUNo4mDHqCAD7Ad","title":"Loan-AutoApproved"}]}},"metadataState":{"jsonSchema":{"$schema":"http://json-schema.org/draft-07/schema#","type":"object","properties":{"kind":{"title":"Resource type identifier","type":"string","description":"Indicates the type of resource being referenced."},"name":{"title":"New name","type":"string","description":"The name given to the moved file or folder. If left blank, the moved file or folder will retain the original name"},"id":{"title":"Unique identifier","type":"string","description":"A unique identifier for the file or folder."},"mimeType":{"title":"Mime type","type":"string","description":"Specifies the MIME type of the file or folder."}},"definitions":{}}},"telemetryData":{"operationType":"Update","objectName":"moveFileorFolderV2","objectDisplayName":"Move File or Folder","connectorKey":"uipath-google-drive","connectorName":"Google Drive","primaryKeyName":""},"inputMetadata":{},"errorState":{"hasError":false},"bindings":[]}]]></uipath:input>
+          </uipath:context>
+          <uipath:input name="alreadyExists" type="string" value="replace" target="query" />
+          <uipath:input name="addParents" type="string" value="1lDmP4xP6a_4Y8S8d3VUNo4mDHqCAD7Ad" target="query" />
+          <uipath:input name="fileId" type="string" value="=vars.response.ID" target="query" />
+          <uipath:output name="response" type="jsonSchema" source="=response" var="response2" />
+          <uipath:output name="Error" type="jsonSchema" source="=Error" var="error4" />
+        </uipath:activity>
+      </bpmn:extensionElements>
+      <bpmn:incoming>edge_Gateway_Hq4wOk-Activity_3z0Xq2</bpmn:incoming>
+      <bpmn:outgoing>edge_Activity_3z0Xq2-Activity_MYUxLp</bpmn:outgoing>
+    </bpmn:sendTask>
+    <bpmn:sendTask id="Activity_AutoReject" name="Auto Reject">
+      <bpmn:extensionElements>
+        <uipath:activity version="v1">
+          <uipath:type value="Intsvc.ActivityExecution" version="v1" />
+          <uipath:context>
+            <uipath:input name="connectorKey" type="string" value="uipath-google-drive" />
+            <uipath:input name="connection" type="string" value="=bindings.btdJZfXh8" />
+            <uipath:input name="folderKey" type="string" value="=bindings.bgMnWcsA6" />
+            <uipath:input name="resourceKey" type="string" value="7bd5ef2d-5e53-49f4-8948-f871f6d7b5c7" />
+            <uipath:input name="operation" type="string" value="MoveFileorFolderV2" />
+            <uipath:input name="objectName" type="string" value="moveFileorFolderV2" />
+            <uipath:input name="method" type="string" value="PATCH" />
+            <uipath:input name="path" type="string" value="/moveFileorFolderV2" />
+            <uipath:input name="metadata" type="json"><![CDATA[{"designTimeMetadata":{"connectorLogoUrl":"https://cloud.uipath.com/elements_/scaleunit_/58cb4f17-4581-4130-a2ae-52448b37dc03/v3/element/elements/uipath-google-drive/image","activityDesignerVersion":"2","activityDisplayName":"Move File or Folder","activityDescription":"Move File or Folder to a specific location","activityHelpUrlTemplate":"https://docs.uipath.com/{0}/activities/other/latest/integration-service/uipath-google-drive-Move-File-Or-Folder","activityConfig":{"isCurated":true,"operation":null},"designTimeLookups":{"addParents":[{"id":"1ZIs1NCzH7G2_pAaiYFSL1nMJEyrMpESx","title":"Loan-AutoRejected"}]}},"metadataState":{"jsonSchema":{"$schema":"http://json-schema.org/draft-07/schema#","type":"object","properties":{"kind":{"type":"string"},"name":{"type":"string"},"id":{"type":"string"},"mimeType":{"type":"string"}},"definitions":{}}},"telemetryData":{"operationType":"Update","objectName":"moveFileorFolderV2","objectDisplayName":"Move File or Folder","connectorKey":"uipath-google-drive","connectorName":"Google Drive","primaryKeyName":""},"inputMetadata":{},"errorState":{"hasError":false},"bindings":[]}]]></uipath:input>
+          </uipath:context>
+          <uipath:input name="alreadyExists" type="string" value="replace" target="query" />
+          <uipath:input name="addParents" type="string" value="1ZIs1NCzH7G2_pAaiYFSL1nMJEyrMpESx" target="query" />
+          <uipath:input name="fileId" type="string" value="=vars.response.ID" target="query" />
+          <uipath:output name="response" type="jsonSchema" source="=response" var="response4" />
+          <uipath:output name="Error" type="jsonSchema" source="=Error" var="error7" />
+        </uipath:activity>
+      </bpmn:extensionElements>
+      <bpmn:incoming>edge_Gateway_Hq4wOk-Activity_AutoReject</bpmn:incoming>
+      <bpmn:outgoing>edge_Activity_AutoReject-Activity_DFAutoReject</bpmn:outgoing>
+    </bpmn:sendTask>
+    <bpmn:userTask id="Activity_C8Ulmg" name="Review">
+      <bpmn:extensionElements>
+        <uipath:activity version="v1">
+          <uipath:type value="Actions.HITL" version="v2" />
+          <uipath:context>
+            <uipath:input name="name" type="string" value="=bindings.bDGMVnCHE" />
+            <uipath:input name="folderPath" type="string" value="=bindings.bvmB04ESv" />
+            <uipath:input name="_label" type="string" value="SimpleApprovalApp" />
+            <uipath:input name="taskTitle" type="string" value="Review" />
+            <uipath:input name="assignmentCriteria" type="string" value="user" />
+            <uipath:input name="recipient" type="json" />
+            <uipath:input name="priority" type="string" value="Medium" />
+            <uipath:input name="labels" type="string" />
+            <uipath:input name="actionCatalogName" type="string" />
+            <uipath:input name="enableActionableNotifications" type="boolean" value="false" />
+            <uipath:input name="StartCriteria" type="string" value="0" />
+            <uipath:input name="EndCriteria" type="string" value="2" />
+            <uipath:input name="Timer" type="number" value="1440" />
+            <uipath:input name="ActionDataOutcome" type="string" value="0" />
+            <uipath:inputSchema type="jsonSchema"><![CDATA[{"$schema":"http://json-schema.org/draft-07/schema#","type":"object","properties":{"Content":{"type":"string"},"Comment":{"type":"string"}},"required":[]}]]></uipath:inputSchema>
+          </uipath:context>
+          <uipath:input name="HitlTaskArguments" type="json" target="bodyField"><![CDATA[{"Content":"=\"=== LOAN APPLICATION ===\" + \"\\n\" + \"Application ID: \" + vars.applicationId + \"\\n\" + \"Applicant: \" + vars.applicantName + \"\\n\" + \"Submitted: \" + vars.submittedDate + \"\\n\\n\" + \"=== APPLICANT PROFILE ===\" + \"\\n\" + \"Annual Income: $\" + vars.annualIncome.ToString(\"N0\") + \"\\n\" + \"Credit Score: \" + vars.creditScore.ToString() + \"\\n\" + \"Employment: \" + vars.employmentStatus + \"\\n\" + \"State: \" + vars.state + \"\\n\\n\" + \"=== LOAN REQUEST ===\" + \"\\n\" + \"Amount: $\" + vars.loanAmount.ToString(\"N0\") + \"\\n\" + \"Purpose: \" + vars.loanPurpose + \"\\n\\n\" + \"=== AGENT RECOMMENDATION ===\" + \"\\n\" + \"Decision: \" + vars.queue + \"\\n\" + \"Reason: \" + vars.reason + \"\\n\" + \"Confidence: \" + (vars.confidence * 100).ToString(\"N0\") + \"%\"","Comment":null}]]></uipath:input>
+          <uipath:output name="Error" type="jsonSchema" source="=Error" var="error5" />
+          <uipath:output name="Comment" type="string" source="=Comment" var="comment" />
+          <uipath:output name="Action" type="string" source="=Action" var="action" options="[{&#34;value&#34;:&#34;approve&#34;,&#34;label&#34;:&#34;approve&#34;},{&#34;value&#34;:&#34;reject&#34;,&#34;label&#34;:&#34;reject&#34;}]" />
+        </uipath:activity>
+      </bpmn:extensionElements>
+      <bpmn:incoming>edge_Gateway_Hq4wOk-Activity_C8Ulmg</bpmn:incoming>
+      <bpmn:outgoing>edge_Activity_C8Ulmg-Gateway_domj7m</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:exclusiveGateway id="Gateway_domj7m" name="Human Decision">
+      <bpmn:incoming>edge_Activity_C8Ulmg-Gateway_domj7m</bpmn:incoming>
+      <bpmn:outgoing>edge_Gateway_domj7m-Activity_ManualApproved</bpmn:outgoing>
+      <bpmn:outgoing>edge_Gateway_domj7m-Activity_ZzTPRA</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:sendTask id="Activity_ManualApproved" name="Manual Approved">
+      <bpmn:extensionElements>
+        <uipath:activity version="v1">
+          <uipath:type value="Intsvc.ActivityExecution" version="v1" />
+          <uipath:context>
+            <uipath:input name="connectorKey" type="string" value="uipath-google-drive" />
+            <uipath:input name="connection" type="string" value="=bindings.btdJZfXh8" />
+            <uipath:input name="folderKey" type="string" value="=bindings.bgMnWcsA6" />
+            <uipath:input name="resourceKey" type="string" value="7bd5ef2d-5e53-49f4-8948-f871f6d7b5c7" />
+            <uipath:input name="operation" type="string" value="MoveFileorFolderV2" />
+            <uipath:input name="objectName" type="string" value="moveFileorFolderV2" />
+            <uipath:input name="method" type="string" value="PATCH" />
+            <uipath:input name="path" type="string" value="/moveFileorFolderV2" />
+            <uipath:input name="metadata" type="json"><![CDATA[{"designTimeMetadata":{"connectorLogoUrl":"https://cloud.uipath.com/elements_/scaleunit_/58cb4f17-4581-4130-a2ae-52448b37dc03/v3/element/elements/uipath-google-drive/image","activityDesignerVersion":"2","activityDisplayName":"Move File or Folder","activityDescription":"Move File or Folder to a specific location","activityHelpUrlTemplate":"https://docs.uipath.com/{0}/activities/other/latest/integration-service/uipath-google-drive-Move-File-Or-Folder","activityConfig":{"isCurated":true,"operation":null},"designTimeLookups":{"addParents":[{"id":"1Rr_Y-8Of0_yWXjuc46l84TzVhcpwALG6","title":"Loan-ManualReview"}]}},"metadataState":{"jsonSchema":{"$schema":"http://json-schema.org/draft-07/schema#","type":"object","properties":{"kind":{"type":"string"},"name":{"type":"string"},"id":{"type":"string"},"mimeType":{"type":"string"}},"definitions":{}}},"telemetryData":{"operationType":"Update","objectName":"moveFileorFolderV2","objectDisplayName":"Move File or Folder","connectorKey":"uipath-google-drive","connectorName":"Google Drive","primaryKeyName":""},"inputMetadata":{},"errorState":{"hasError":false},"bindings":[]}]]></uipath:input>
+          </uipath:context>
+          <uipath:input name="alreadyExists" type="string" value="replace" target="query" />
+          <uipath:input name="addParents" type="string" value="1Rr_Y-8Of0_yWXjuc46l84TzVhcpwALG6" target="query" />
+          <uipath:input name="fileId" type="string" value="=vars.response.ID" target="query" />
+          <uipath:output name="response" type="jsonSchema" source="=response" var="response5" />
+          <uipath:output name="Error" type="jsonSchema" source="=Error" var="error8" />
+        </uipath:activity>
+      </bpmn:extensionElements>
+      <bpmn:incoming>edge_Gateway_domj7m-Activity_ManualApproved</bpmn:incoming>
+      <bpmn:outgoing>edge_Activity_ManualApproved-Activity_DFManualApproved</bpmn:outgoing>
+    </bpmn:sendTask>
+    <bpmn:sendTask id="Activity_ZzTPRA" name="Rejected">
+      <bpmn:extensionElements>
+        <uipath:activity version="v1">
+          <uipath:type value="Intsvc.ActivityExecution" version="v1" />
+          <uipath:context>
+            <uipath:input name="connectorKey" type="string" value="uipath-google-drive" />
+            <uipath:input name="connection" type="string" value="=bindings.btdJZfXh8" />
+            <uipath:input name="folderKey" type="string" value="=bindings.bgMnWcsA6" />
+            <uipath:input name="resourceKey" type="string" value="7bd5ef2d-5e53-49f4-8948-f871f6d7b5c7" />
+            <uipath:input name="operation" type="string" value="MoveFileorFolderV2" />
+            <uipath:input name="objectName" type="string" value="moveFileorFolderV2" />
+            <uipath:input name="method" type="string" value="PATCH" />
+            <uipath:input name="path" type="string" value="/moveFileorFolderV2" />
+            <uipath:input name="metadata" type="json"><![CDATA[{"designTimeMetadata":{"connectorLogoUrl":"https://cloud.uipath.com/elements_/scaleunit_/58cb4f17-4581-4130-a2ae-52448b37dc03/v3/element/elements/uipath-google-drive/image","activityDesignerVersion":"2","activityDisplayName":"Move File or Folder","activityDescription":"Move File or Folder to a specific location","activityHelpUrlTemplate":"https://docs.uipath.com/{0}/activities/other/latest/integration-service/uipath-google-drive-Move-File-Or-Folder","activityConfig":{"isCurated":true,"operation":null},"designTimeLookups":{"addParents":[{"id":"1IKGd7rpbHOoXmixOfDzwTgPCSHV2cg4q","title":"Loan-Rejected"}]}},"metadataState":{"jsonSchema":{"$schema":"http://json-schema.org/draft-07/schema#","type":"object","properties":{"kind":{"type":"string"},"name":{"type":"string"},"id":{"type":"string"},"mimeType":{"type":"string"}},"definitions":{}}},"telemetryData":{"operationType":"Update","objectName":"moveFileorFolderV2","objectDisplayName":"Move File or Folder","connectorKey":"uipath-google-drive","connectorName":"Google Drive","primaryKeyName":""},"inputMetadata":{},"errorState":{"hasError":false},"bindings":[]}]]></uipath:input>
+          </uipath:context>
+          <uipath:input name="alreadyExists" type="string" value="replace" target="query" />
+          <uipath:input name="fileId" type="string" value="=vars.response.ID" target="query" />
+          <uipath:input name="addParents" type="string" value="1IKGd7rpbHOoXmixOfDzwTgPCSHV2cg4q" target="query" />
+          <uipath:output name="response" type="jsonSchema" source="=response" var="response3" />
+          <uipath:output name="Error" type="jsonSchema" source="=Error" var="error6" />
+        </uipath:activity>
+      </bpmn:extensionElements>
+      <bpmn:incoming>edge_Gateway_domj7m-Activity_ZzTPRA</bpmn:incoming>
+      <bpmn:outgoing>edge_Activity_ZzTPRA-Activity_DFRejected</bpmn:outgoing>
+    </bpmn:sendTask>
+    <bpmn:sendTask id="Activity_MYUxLp" name="Log Auto-Approve to Data Fabric">
+      <bpmn:documentation>Persists the loan application data and auto-approve decision to the LoanApplication entity in Data Fabric. Captures all 9 extracted fields plus the agent's queue, reason, and confidence. CurrentStatus is set to "auto-approved" to mark this as an automated decision.</bpmn:documentation>
+      <bpmn:extensionElements>
+        <uipath:activity version="v1">
+          <uipath:type value="Intsvc.ActivityExecution" version="v1" />
+          <uipath:context>
+            <uipath:input name="connectorKey" type="string" value="uipath-uipath-dataservice" />
+            <uipath:input name="connection" type="string" value="=bindings.bMVAqITCB" />
+            <uipath:input name="folderKey" type="string" value="=bindings.b5gnJnSMC" />
+            <uipath:input name="resourceKey" type="string" value="97c48cba-eddc-486a-bd1e-642b2040a2eb" />
+            <uipath:input name="operation" type="string" value="CreateEntityRecordCurated" />
+            <uipath:input name="objectName" type="string" value="CreateEntityRecordCurated" />
+            <uipath:input name="method" type="string" value="POST" />
+            <uipath:input name="path" type="string" value="/v2/{entityName}/CreateEntityRecord" />
+            <uipath:input name="metadata" type="json"><![CDATA[{"designTimeMetadata":{"connectorLogoUrl":"https://cloud.uipath.com/elements_/scaleunit_/58cb4f17-4581-4130-a2ae-52448b37dc03/v3/element/elements/uipath-uipath-dataservice/image","activityDesignerVersion":"2","activityDisplayName":"Create Entity Record","activityDescription":"Creates a new record for the selected Entity in Data Fabric","activityHelpUrlTemplate":"https://docs.uipath.com/{0}/activities/other/latest/integration-service/uipath-uipath-dataservice-Create-Entity-Record","activityConfig":{"isCurated":true,"operation":null},"designTimeLookups":{"entityName":[{"id":"LoanApplication","title":"LoanApplication"}]},"manageProperties":["SubmittedDate","LoanAmount","AgentReason","AgentConfidence","CreditScore","CurrentStatus","EmploymentStatus","LoanPurpose","State","AgentQueue","AnnualIncome"]},"metadataState":{"jsonSchema":{"$schema":"http://json-schema.org/draft-07/schema#","type":"object","properties":{"UpdatedBy":{"title":"Updated by","$ref":"#/definitions/UpdatedBy"},"SubmittedDate":{"title":"Submitted date","type":"string"},"CreatedBy":{"title":"Created by","$ref":"#/definitions/CreatedBy"},"LoanAmount":{"title":"Loan amount","type":"string"},"AgentReason":{"title":"Agent reason","type":"string"},"AgentConfidence":{"title":"Agent confidence","type":"number"},"ApplicationID":{"title":"Application ID","type":"string"},"CreditScore":{"title":"Credit score","type":"number"},"CurrentStatus":{"title":"Current status","type":"string"},"CreateTime":{"title":"Create time","type":"string"},"ApplicantName":{"title":"Applicant name","type":"string"},"EmploymentStatus":{"title":"Employment status","type":"string"},"LoanPurpose":{"title":"Loan purpose","type":"string"},"State":{"title":"State","type":"string"},"UpdateTime":{"title":"Update time","type":"string"},"Id":{"title":"Id","type":"string"},"AgentQueue":{"title":"Agent queue","type":"string"},"AnnualIncome":{"title":"Annual income","type":"number"}},"definitions":{"UpdatedBy":{"type":"object","properties":{"UpdateTime":{"title":"Updated by update time","type":"string"},"Name":{"title":"Updated by name","type":"string"},"Id":{"title":"Updated by ID","type":"string"},"CreateTime":{"title":"Updated by create time","type":"string"},"IsActive":{"title":"Updated by is active","type":"boolean"},"Type":{"title":"Updated by type","type":"integer"},"Email":{"title":"Updated by email","type":"string"}}},"CreatedBy":{"type":"object","properties":{"Type":{"title":"Created by type","type":"integer"},"UpdateTime":{"title":"Created by update time","type":"string"},"Id":{"title":"Created by ID","type":"string"},"Name":{"title":"Created by name","type":"string"},"Email":{"title":"Created by email","type":"string"},"CreateTime":{"title":"Created by create time","type":"string"},"IsActive":{"title":"Created by is active","type":"boolean"}}}}}},"telemetryData":{"operationType":"Create","objectName":"CreateEntityRecordCurated","objectDisplayName":"Record","connectorKey":"uipath-uipath-dataservice","connectorName":"Data Fabric","primaryKeyName":"UpdatedBy.Id,CreatedBy.Id,Id"},"inputMetadata":{},"errorState":{"hasError":false},"bindings":[]}]]></uipath:input>
+          </uipath:context>
+          <uipath:input name="entityName" type="string" value="LoanApplication" target="path" />
+          <uipath:input name="expansionLevel" type="string" value="3" target="query" />
+          <uipath:input name="body" type="json" target="body"><![CDATA[{"ApplicationID":"=vars.applicationId","ApplicantName":"=vars.applicantName","SubmittedDate":"=vars.submittedDate","LoanAmount":"=vars.loanAmount","LoanPurpose":"=vars.loanPurpose","CreditScore":"=vars.creditScore","AnnualIncome":"=vars.annualIncome","EmploymentStatus":"=vars.employmentStatus","State":"=vars.state","AgentQueue":"=vars.queue","AgentReason":"=vars.reason","AgentConfidence":"=vars.confidence","CurrentStatus":"auto-approved"}]]></uipath:input>
+          <uipath:output name="UpdatedBy.Id" type="string" source="=response.UpdatedBy.Id" var="updatedById" />
+          <uipath:output name="CreatedBy.Id" type="string" source="=response.CreatedBy.Id" var="createdById" />
+          <uipath:output name="Id" type="string" source="=response.Id" var="id2" />
+          <uipath:output name="response" type="jsonSchema" source="=response" var="response6" />
+          <uipath:output name="Error" type="jsonSchema" source="=Error" var="error9" />
+        </uipath:activity>
+      </bpmn:extensionElements>
+      <bpmn:incoming>edge_Activity_3z0Xq2-Activity_MYUxLp</bpmn:incoming>
+      <bpmn:outgoing>edge_Activity_MYUxLp-Activity_Q_AutoApprove</bpmn:outgoing>
+    </bpmn:sendTask>
+    <bpmn:sendTask id="Activity_DFAutoReject" name="Log Auto-Reject to Data Fabric">
+      <bpmn:documentation>Persists the loan application data and auto-reject decision to the LoanApplication entity. CurrentStatus is set to "auto-rejected" to distinguish from manual rejections (Fair Lending governance).</bpmn:documentation>
+      <bpmn:extensionElements>
+        <uipath:activity version="v1">
+          <uipath:type value="Intsvc.ActivityExecution" version="v1" />
+          <uipath:context>
+            <uipath:input name="connectorKey" type="string" value="uipath-uipath-dataservice" />
+            <uipath:input name="connection" type="string" value="=bindings.bMVAqITCB" />
+            <uipath:input name="folderKey" type="string" value="=bindings.b5gnJnSMC" />
+            <uipath:input name="resourceKey" type="string" value="97c48cba-eddc-486a-bd1e-642b2040a2eb" />
+            <uipath:input name="operation" type="string" value="CreateEntityRecordCurated" />
+            <uipath:input name="objectName" type="string" value="CreateEntityRecordCurated" />
+            <uipath:input name="method" type="string" value="POST" />
+            <uipath:input name="path" type="string" value="/v2/{entityName}/CreateEntityRecord" />
+            <uipath:input name="metadata" type="json"><![CDATA[{"designTimeMetadata":{"connectorLogoUrl":"https://cloud.uipath.com/elements_/scaleunit_/58cb4f17-4581-4130-a2ae-52448b37dc03/v3/element/elements/uipath-uipath-dataservice/image","activityDesignerVersion":"2","activityDisplayName":"Create Entity Record","activityDescription":"Creates a new record for the selected Entity in Data Fabric","activityHelpUrlTemplate":"https://docs.uipath.com/{0}/activities/other/latest/integration-service/uipath-uipath-dataservice-Create-Entity-Record","activityConfig":{"isCurated":true,"operation":null},"designTimeLookups":{"entityName":[{"id":"LoanApplication","title":"LoanApplication"}]},"manageProperties":["SubmittedDate","LoanAmount","AgentReason","AgentConfidence","CreditScore","CurrentStatus","EmploymentStatus","LoanPurpose","State","AgentQueue","AnnualIncome"]},"metadataState":{"jsonSchema":{"$schema":"http://json-schema.org/draft-07/schema#","type":"object","properties":{"UpdatedBy":{"title":"Updated by","$ref":"#/definitions/UpdatedBy"},"CreatedBy":{"title":"Created by","$ref":"#/definitions/CreatedBy"},"SubmittedDate":{"title":"Submitted date","type":"string"},"LoanAmount":{"title":"Loan amount","type":"number"},"AgentReason":{"title":"Agent reason","type":"string"},"AgentConfidence":{"title":"Agent confidence","type":"number"},"ApplicationID":{"title":"Application ID","type":"string"},"CreditScore":{"title":"Credit score","type":"number"},"CurrentStatus":{"title":"Current status","type":"string"},"CreateTime":{"title":"Create time","type":"string"},"ApplicantName":{"title":"Applicant name","type":"string"},"EmploymentStatus":{"title":"Employment status","type":"string"},"LoanPurpose":{"title":"Loan purpose","type":"string"},"State":{"title":"State","type":"string"},"UpdateTime":{"title":"Update time","type":"string"},"Id":{"title":"Id","type":"string"},"AgentQueue":{"title":"Agent queue","type":"string"},"AnnualIncome":{"title":"Annual income","type":"number"}},"definitions":{"UpdatedBy":{"type":"object","properties":{"UpdateTime":{"title":"Updated by update time","type":"string"},"Name":{"title":"Updated by name","type":"string"},"Id":{"title":"Updated by ID","type":"string"},"CreateTime":{"title":"Updated by create time","type":"string"},"IsActive":{"title":"Updated by is active","type":"boolean"},"Type":{"title":"Updated by type","type":"integer"},"Email":{"title":"Updated by email","type":"string"}}},"CreatedBy":{"type":"object","properties":{"Type":{"title":"Created by type","type":"integer"},"UpdateTime":{"title":"Created by update time","type":"string"},"Id":{"title":"Created by ID","type":"string"},"Name":{"title":"Created by name","type":"string"},"Email":{"title":"Created by email","type":"string"},"CreateTime":{"title":"Created by create time","type":"string"},"IsActive":{"title":"Created by is active","type":"boolean"}}}}}},"telemetryData":{"operationType":"Create","objectName":"CreateEntityRecordCurated","objectDisplayName":"Record","connectorKey":"uipath-uipath-dataservice","connectorName":"Data Fabric","primaryKeyName":"CreatedBy.Id,UpdatedBy.Id,Id"},"inputMetadata":{},"errorState":{"hasError":false},"bindings":[]}]]></uipath:input>
+          </uipath:context>
+          <uipath:input name="entityName" type="string" value="LoanApplication" target="path" />
+          <uipath:input name="expansionLevel" type="string" value="3" target="query" />
+          <uipath:input name="body" type="json" target="body"><![CDATA[{"ApplicationID":"=vars.applicationId","ApplicantName":"=vars.applicantName","SubmittedDate":"=vars.submittedDate","LoanAmount":"=vars.loanAmount","LoanPurpose":"=vars.loanPurpose","CreditScore":"=vars.creditScore","AnnualIncome":"=vars.annualIncome","EmploymentStatus":"=vars.employmentStatus","State":"=vars.state","AgentQueue":"=vars.queue","AgentReason":"=vars.reason","AgentConfidence":"=vars.confidence","CurrentStatus":"auto-rejected"}]]></uipath:input>
+          <uipath:output name="CreatedBy.Id" type="string" source="=response.CreatedBy.Id" var="createdById2" />
+          <uipath:output name="UpdatedBy.Id" type="string" source="=response.UpdatedBy.Id" var="updatedById2" />
+          <uipath:output name="Id" type="string" source="=response.Id" var="id3" />
+          <uipath:output name="response" type="jsonSchema" source="=response" var="response7" />
+          <uipath:output name="Error" type="jsonSchema" source="=Error" var="error10" />
+        </uipath:activity>
+      </bpmn:extensionElements>
+      <bpmn:incoming>edge_Activity_AutoReject-Activity_DFAutoReject</bpmn:incoming>
+      <bpmn:outgoing>edge_Activity_DFAutoReject-Activity_Q_AutoRejectToReject</bpmn:outgoing>
+    </bpmn:sendTask>
+    <bpmn:sendTask id="Activity_DFManualApproved" name="Log Manual Approval to Data Fabric">
+      <bpmn:documentation>Persists the loan application after a human reviewer approves it on the manual review path. CurrentStatus is set to "manually-approved". Comparing this against the agent's original recommendation enables agent-human agreement metrics.</bpmn:documentation>
+      <bpmn:extensionElements>
+        <uipath:activity version="v1">
+          <uipath:type value="Intsvc.ActivityExecution" version="v1" />
+          <uipath:context>
+            <uipath:input name="connectorKey" type="string" value="uipath-uipath-dataservice" />
+            <uipath:input name="connection" type="string" value="=bindings.bMVAqITCB" />
+            <uipath:input name="folderKey" type="string" value="=bindings.b5gnJnSMC" />
+            <uipath:input name="resourceKey" type="string" value="97c48cba-eddc-486a-bd1e-642b2040a2eb" />
+            <uipath:input name="operation" type="string" value="CreateEntityRecordCurated" />
+            <uipath:input name="objectName" type="string" value="CreateEntityRecordCurated" />
+            <uipath:input name="method" type="string" value="POST" />
+            <uipath:input name="path" type="string" value="/v2/{entityName}/CreateEntityRecord" />
+            <uipath:input name="metadata" type="json"><![CDATA[{"designTimeMetadata":{"connectorLogoUrl":"https://cloud.uipath.com/elements_/scaleunit_/58cb4f17-4581-4130-a2ae-52448b37dc03/v3/element/elements/uipath-uipath-dataservice/image","activityDesignerVersion":"2","activityDisplayName":"Create Entity Record","activityDescription":"Creates a new record for the selected Entity in Data Fabric","activityHelpUrlTemplate":"https://docs.uipath.com/{0}/activities/other/latest/integration-service/uipath-uipath-dataservice-Create-Entity-Record","activityConfig":{"isCurated":true,"operation":null},"designTimeLookups":{"entityName":[{"id":"LoanApplication","title":"LoanApplication"}]},"manageProperties":["SubmittedDate","LoanAmount","AgentReason","AgentConfidence","CreditScore","CurrentStatus","EmploymentStatus","LoanPurpose","State","AgentQueue","AnnualIncome"]},"metadataState":{"jsonSchema":{"$schema":"http://json-schema.org/draft-07/schema#","type":"object","properties":{"UpdatedBy":{"title":"Updated by","$ref":"#/definitions/UpdatedBy"},"CreatedBy":{"title":"Created by","$ref":"#/definitions/CreatedBy"},"SubmittedDate":{"title":"Submitted date","type":"string"},"LoanAmount":{"title":"Loan amount","type":"number"},"AgentReason":{"title":"Agent reason","type":"string"},"AgentConfidence":{"title":"Agent confidence","type":"number"},"ApplicationID":{"title":"Application ID","type":"string"},"CreditScore":{"title":"Credit score","type":"number"},"CurrentStatus":{"title":"Current status","type":"string"},"CreateTime":{"title":"Create time","type":"string"},"ApplicantName":{"title":"Applicant name","type":"string"},"EmploymentStatus":{"title":"Employment status","type":"string"},"LoanPurpose":{"title":"Loan purpose","type":"string"},"State":{"title":"State","type":"string"},"UpdateTime":{"title":"Update time","type":"string"},"Id":{"title":"Id","type":"string"},"AgentQueue":{"title":"Agent queue","type":"string"},"AnnualIncome":{"title":"Annual income","type":"number"}},"definitions":{"UpdatedBy":{"type":"object","properties":{"UpdateTime":{"title":"Updated by update time","type":"string"},"Name":{"title":"Updated by name","type":"string"},"Id":{"title":"Updated by ID","type":"string"},"CreateTime":{"title":"Updated by create time","type":"string"},"IsActive":{"title":"Updated by is active","type":"boolean"},"Type":{"title":"Updated by type","type":"integer"},"Email":{"title":"Updated by email","type":"string"}}},"CreatedBy":{"type":"object","properties":{"Type":{"title":"Created by type","type":"integer"},"UpdateTime":{"title":"Created by update time","type":"string"},"Id":{"title":"Created by ID","type":"string"},"Name":{"title":"Created by name","type":"string"},"Email":{"title":"Created by email","type":"string"},"CreateTime":{"title":"Created by create time","type":"string"},"IsActive":{"title":"Created by is active","type":"boolean"}}}}}},"telemetryData":{"operationType":"Create","objectName":"CreateEntityRecordCurated","objectDisplayName":"Record","connectorKey":"uipath-uipath-dataservice","connectorName":"Data Fabric","primaryKeyName":"CreatedBy.Id,UpdatedBy.Id,Id"},"inputMetadata":{},"errorState":{"hasError":false},"bindings":[]}]]></uipath:input>
+          </uipath:context>
+          <uipath:input name="entityName" type="string" value="LoanApplication" target="path" />
+          <uipath:input name="expansionLevel" type="string" value="3" target="query" />
+          <uipath:input name="body" type="json" target="body"><![CDATA[{"ApplicationID":"=vars.applicationId","ApplicantName":"=vars.applicantName","SubmittedDate":"=vars.submittedDate","LoanAmount":"=vars.loanAmount","LoanPurpose":"=vars.loanPurpose","CreditScore":"=vars.creditScore","AnnualIncome":"=vars.annualIncome","EmploymentStatus":"=vars.employmentStatus","State":"=vars.state","AgentQueue":"=vars.queue","AgentReason":"=vars.reason","AgentConfidence":"=vars.confidence","CurrentStatus":"manually-approved"}]]></uipath:input>
+          <uipath:output name="CreatedBy.Id" type="string" source="=response.CreatedBy.Id" var="createdById3" />
+          <uipath:output name="UpdatedBy.Id" type="string" source="=response.UpdatedBy.Id" var="updatedById3" />
+          <uipath:output name="Id" type="string" source="=response.Id" var="id4" />
+          <uipath:output name="response" type="jsonSchema" source="=response" var="response8" />
+          <uipath:output name="Error" type="jsonSchema" source="=Error" var="error11" />
+        </uipath:activity>
+      </bpmn:extensionElements>
+      <bpmn:incoming>edge_Activity_ManualApproved-Activity_DFManualApproved</bpmn:incoming>
+      <bpmn:outgoing>edge_Activity_DFManualApproved-Gateway_HighValueSplit</bpmn:outgoing>
+    </bpmn:sendTask>
+    <bpmn:sendTask id="Activity_DFRejected" name="Log Manual Rejection to Data Fabric">
+      <bpmn:documentation>Persists the loan application after a human reviewer rejects it on the manual review path. CurrentStatus is set to "manually-rejected".</bpmn:documentation>
+      <bpmn:extensionElements>
+        <uipath:activity version="v1">
+          <uipath:type value="Intsvc.ActivityExecution" version="v1" />
+          <uipath:context>
+            <uipath:input name="connectorKey" type="string" value="uipath-uipath-dataservice" />
+            <uipath:input name="connection" type="string" value="=bindings.bMVAqITCB" />
+            <uipath:input name="folderKey" type="string" value="=bindings.b5gnJnSMC" />
+            <uipath:input name="resourceKey" type="string" value="97c48cba-eddc-486a-bd1e-642b2040a2eb" />
+            <uipath:input name="operation" type="string" value="CreateEntityRecordCurated" />
+            <uipath:input name="objectName" type="string" value="CreateEntityRecordCurated" />
+            <uipath:input name="method" type="string" value="POST" />
+            <uipath:input name="path" type="string" value="/v2/{entityName}/CreateEntityRecord" />
+            <uipath:input name="metadata" type="json"><![CDATA[{"designTimeMetadata":{"connectorLogoUrl":"https://cloud.uipath.com/elements_/scaleunit_/58cb4f17-4581-4130-a2ae-52448b37dc03/v3/element/elements/uipath-uipath-dataservice/image","activityDesignerVersion":"2","activityDisplayName":"Create Entity Record","activityDescription":"Creates a new record for the selected Entity in Data Fabric","activityHelpUrlTemplate":"https://docs.uipath.com/{0}/activities/other/latest/integration-service/uipath-uipath-dataservice-Create-Entity-Record","activityConfig":{"isCurated":true,"operation":null},"designTimeLookups":{"entityName":[{"id":"LoanApplication","title":"LoanApplication"}]},"manageProperties":["SubmittedDate","LoanAmount","AgentReason","AgentConfidence","CreditScore","CurrentStatus","EmploymentStatus","LoanPurpose","State","AgentQueue","AnnualIncome"]},"metadataState":{"jsonSchema":{"$schema":"http://json-schema.org/draft-07/schema#","type":"object","properties":{"UpdatedBy":{"title":"Updated by","$ref":"#/definitions/UpdatedBy"},"CreatedBy":{"title":"Created by","$ref":"#/definitions/CreatedBy"},"SubmittedDate":{"title":"Submitted date","type":"string"},"LoanAmount":{"title":"Loan amount","type":"number"},"AgentReason":{"title":"Agent reason","type":"string"},"AgentConfidence":{"title":"Agent confidence","type":"number"},"ApplicationID":{"title":"Application ID","type":"string"},"CreditScore":{"title":"Credit score","type":"number"},"CurrentStatus":{"title":"Current status","type":"string"},"CreateTime":{"title":"Create time","type":"string"},"ApplicantName":{"title":"Applicant name","type":"string"},"EmploymentStatus":{"title":"Employment status","type":"string"},"LoanPurpose":{"title":"Loan purpose","type":"string"},"State":{"title":"State","type":"string"},"UpdateTime":{"title":"Update time","type":"string"},"Id":{"title":"Id","type":"string"},"AgentQueue":{"title":"Agent queue","type":"string"},"AnnualIncome":{"title":"Annual income","type":"number"}},"definitions":{"UpdatedBy":{"type":"object","properties":{"UpdateTime":{"title":"Updated by update time","type":"string"},"Name":{"title":"Updated by name","type":"string"},"Id":{"title":"Updated by ID","type":"string"},"CreateTime":{"title":"Updated by create time","type":"string"},"IsActive":{"title":"Updated by is active","type":"boolean"},"Type":{"title":"Updated by type","type":"integer"},"Email":{"title":"Updated by email","type":"string"}}},"CreatedBy":{"type":"object","properties":{"Type":{"title":"Created by type","type":"integer"},"UpdateTime":{"title":"Created by update time","type":"string"},"Id":{"title":"Created by ID","type":"string"},"Name":{"title":"Created by name","type":"string"},"Email":{"title":"Created by email","type":"string"},"CreateTime":{"title":"Created by create time","type":"string"},"IsActive":{"title":"Created by is active","type":"boolean"}}}}}},"telemetryData":{"operationType":"Create","objectName":"CreateEntityRecordCurated","objectDisplayName":"Record","connectorKey":"uipath-uipath-dataservice","connectorName":"Data Fabric","primaryKeyName":"CreatedBy.Id,UpdatedBy.Id,Id"},"inputMetadata":{},"errorState":{"hasError":false},"bindings":[]}]]></uipath:input>
+          </uipath:context>
+          <uipath:input name="entityName" type="string" value="LoanApplication" target="path" />
+          <uipath:input name="expansionLevel" type="string" value="3" target="query" />
+          <uipath:input name="body" type="json" target="body"><![CDATA[{"ApplicationID":"=vars.applicationId","ApplicantName":"=vars.applicantName","SubmittedDate":"=vars.submittedDate","LoanAmount":"=vars.loanAmount","LoanPurpose":"=vars.loanPurpose","CreditScore":"=vars.creditScore","AnnualIncome":"=vars.annualIncome","EmploymentStatus":"=vars.employmentStatus","State":"=vars.state","AgentQueue":"=vars.queue","AgentReason":"=vars.reason","AgentConfidence":"=vars.confidence","CurrentStatus":"manually-rejected"}]]></uipath:input>
+          <uipath:output name="CreatedBy.Id" type="string" source="=response.CreatedBy.Id" var="createdById4" />
+          <uipath:output name="UpdatedBy.Id" type="string" source="=response.UpdatedBy.Id" var="updatedById4" />
+          <uipath:output name="Id" type="string" source="=response.Id" var="id5" />
+          <uipath:output name="response" type="jsonSchema" source="=response" var="response9" />
+          <uipath:output name="Error" type="jsonSchema" source="=Error" var="error12" />
+        </uipath:activity>
+      </bpmn:extensionElements>
+      <bpmn:incoming>edge_Activity_ZzTPRA-Activity_DFRejected</bpmn:incoming>
+      <bpmn:outgoing>edge_Activity_DFRejected-Activity_Q_ManualRejectToReject</bpmn:outgoing>
+    </bpmn:sendTask>
+    <bpmn:sendTask id="Activity_Q_AutoApprove" name="Add to Queue: Auto-Approve">
+      <bpmn:extensionElements>
+        <uipath:activity version="v1">
+          <uipath:type value="Orchestrator.CreateQueueItem" version="v2" />
+          <uipath:context>
+            <uipath:input name="name" type="string" value="=bindings.bWnAyysQA" />
+            <uipath:input name="folderPath" type="string" value="=bindings.bF89P1YgP" />
+            <uipath:input name="_label" type="string" value="LoanApplications_AutoApprove" />
+            <uipath:inputSchema type="jsonSchema"><![CDATA[{"$schema":"http://json-schema.org/draft-07/schema#","type":"object","properties":{"SpecificContent":{"type":"object"},"DueDate":{"type":"datetime"},"DeferDate":{"type":"datetime"},"Priority":{"type":"dropdown"},"Reference":{"type":"string"}},"required":[]}]]></uipath:inputSchema>
+          </uipath:context>
+          <uipath:input name="ItemData" type="json" target="body"><![CDATA[{"SpecificContent":{"ApplicationID":"=vars.applicationId","ApplicantName":"=vars.applicantName","SubmittedDate":"=vars.submittedDate","LoanAmount":"=vars.loanAmount","LoanPurpose":"=vars.loanPurpose","CreditScore":"=vars.creditScore","AnnualIncome":"=vars.annualIncome","EmploymentStatus":"=vars.employmentStatus","State":"=vars.state","AgentQueue":"=vars.queue","AgentReason":"=vars.reason","AgentConfidence":"=vars.confidence","CurrentStatus":"auto-approved"},"DueDate":null,"DeferDate":null,"Priority":null,"Reference":"=vars.applicationId"}]]></uipath:input>
+          <uipath:output name="response" type="jsonSchema" source="=result" var="response10" />
+          <uipath:output name="Error" type="jsonSchema" source="=Error" var="error13" />
+        </uipath:activity>
+      </bpmn:extensionElements>
+      <bpmn:incoming>edge_Activity_MYUxLp-Activity_Q_AutoApprove</bpmn:incoming>
+    </bpmn:sendTask>
+    <bpmn:sendTask id="Activity_Q_AutoRejectToReject" name="Add to Queue: Reject (Auto)">
+      <bpmn:extensionElements>
+        <uipath:activity version="v1">
+          <uipath:type value="Orchestrator.CreateQueueItem" version="v2" />
+          <uipath:context>
+            <uipath:input name="name" type="string" value="=bindings.bjjYsDU3o" />
+            <uipath:input name="folderPath" type="string" value="=bindings.bazdI7U0r" />
+            <uipath:input name="_label" type="string" value="LoanApplications_Reject" />
+            <uipath:inputSchema type="jsonSchema"><![CDATA[{"$schema":"http://json-schema.org/draft-07/schema#","type":"object","properties":{"SpecificContent":{"type":"object"},"DueDate":{"type":"datetime"},"DeferDate":{"type":"datetime"},"Priority":{"type":"dropdown"},"Reference":{"type":"string"}},"required":[]}]]></uipath:inputSchema>
+          </uipath:context>
+          <uipath:input name="ItemData" type="json" target="body"><![CDATA[{"SpecificContent":{"ApplicationID":"=vars.applicationId","ApplicantName":"=vars.applicantName","SubmittedDate":"=vars.submittedDate","LoanAmount":"=vars.loanAmount","LoanPurpose":"=vars.loanPurpose","CreditScore":"=vars.creditScore","AnnualIncome":"=vars.annualIncome","EmploymentStatus":"=vars.employmentStatus","State":"=vars.state","AgentQueue":"=vars.queue","AgentReason":"=vars.reason","AgentConfidence":"=vars.confidence","CurrentStatus":"auto-rejected"},"DueDate":null,"DeferDate":null,"Priority":null,"Reference":"=vars.applicationId"}]]></uipath:input>
+          <uipath:output name="response" type="jsonSchema" source="=result" var="response11" />
+          <uipath:output name="Error" type="jsonSchema" source="=Error" var="error14" />
+        </uipath:activity>
+      </bpmn:extensionElements>
+      <bpmn:incoming>edge_Activity_DFAutoReject-Activity_Q_AutoRejectToReject</bpmn:incoming>
+    </bpmn:sendTask>
+    <bpmn:exclusiveGateway id="Gateway_HighValueSplit" name="High-Value Split">
+      <bpmn:incoming>edge_Activity_DFManualApproved-Gateway_HighValueSplit</bpmn:incoming>
+      <bpmn:outgoing>edge_Gateway_HighValueSplit-Activity_Q_HighValueReview</bpmn:outgoing>
+      <bpmn:outgoing>edge_Gateway_HighValueSplit-Activity_Q_ManualReview</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:sendTask id="Activity_Q_HighValueReview" name="Add to Queue: High-Value Review">
+      <bpmn:extensionElements>
+        <uipath:activity version="v1">
+          <uipath:type value="Orchestrator.CreateQueueItem" version="v2" />
+          <uipath:context>
+            <uipath:input name="name" type="string" value="=bindings.bJUVyfDBd" />
+            <uipath:input name="folderPath" type="string" value="=bindings.bWpdjmKf7" />
+            <uipath:input name="_label" type="string" value="LoanApplications_HighValueReview" />
+            <uipath:inputSchema type="jsonSchema"><![CDATA[{"$schema":"http://json-schema.org/draft-07/schema#","type":"object","properties":{"SpecificContent":{"type":"object"},"DueDate":{"type":"datetime"},"DeferDate":{"type":"datetime"},"Priority":{"type":"dropdown"},"Reference":{"type":"string"}},"required":[]}]]></uipath:inputSchema>
+          </uipath:context>
+          <uipath:input name="ItemData" type="json" target="body"><![CDATA[{"SpecificContent":{"ApplicationID":"=vars.applicationId","ApplicantName":"=vars.applicantName","SubmittedDate":"=vars.submittedDate","LoanAmount":"=vars.loanAmount","LoanPurpose":"=vars.loanPurpose","CreditScore":"=vars.creditScore","AnnualIncome":"=vars.annualIncome","EmploymentStatus":"=vars.employmentStatus","State":"=vars.state","AgentQueue":"=vars.queue","AgentReason":"=vars.reason","AgentConfidence":"=vars.confidence","CurrentStatus":"manually-approved"},"DueDate":null,"DeferDate":null,"Priority":null,"Reference":"=vars.applicationId"}]]></uipath:input>
+          <uipath:output name="response" type="jsonSchema" source="=result" var="response12" />
+          <uipath:output name="Error" type="jsonSchema" source="=Error" var="error15" />
+        </uipath:activity>
+      </bpmn:extensionElements>
+      <bpmn:incoming>edge_Gateway_HighValueSplit-Activity_Q_HighValueReview</bpmn:incoming>
+    </bpmn:sendTask>
+    <bpmn:sendTask id="Activity_Q_ManualReview" name="Add to Queue: Manual Review">
+      <bpmn:extensionElements>
+        <uipath:activity version="v1">
+          <uipath:type value="Orchestrator.CreateQueueItem" version="v2" />
+          <uipath:context>
+            <uipath:input name="name" type="string" value="=bindings.bbaEgDEAO" />
+            <uipath:input name="folderPath" type="string" value="=bindings.bTR2yhNhH" />
+            <uipath:input name="_label" type="string" value="LoanApplications_ManualReview" />
+            <uipath:inputSchema type="jsonSchema"><![CDATA[{"$schema":"http://json-schema.org/draft-07/schema#","type":"object","properties":{"SpecificContent":{"type":"object"},"DueDate":{"type":"datetime"},"DeferDate":{"type":"datetime"},"Priority":{"type":"dropdown"},"Reference":{"type":"string"}},"required":[]}]]></uipath:inputSchema>
+          </uipath:context>
+          <uipath:input name="ItemData" type="json" target="body"><![CDATA[{"SpecificContent":{"ApplicationID":"=vars.applicationId","ApplicantName":"=vars.applicantName","SubmittedDate":"=vars.submittedDate","LoanAmount":"=vars.loanAmount","LoanPurpose":"=vars.loanPurpose","CreditScore":"=vars.creditScore","AnnualIncome":"=vars.annualIncome","EmploymentStatus":"=vars.employmentStatus","State":"=vars.state","AgentQueue":"=vars.queue","AgentReason":"=vars.reason","AgentConfidence":"=vars.confidence","CurrentStatus":"manually-approved"},"DueDate":null,"DeferDate":null,"Priority":null,"Reference":"=vars.applicationId"}]]></uipath:input>
+          <uipath:output name="response" type="jsonSchema" source="=result" var="response13" />
+          <uipath:output name="Error" type="jsonSchema" source="=Error" var="error16" />
+        </uipath:activity>
+      </bpmn:extensionElements>
+      <bpmn:incoming>edge_Gateway_HighValueSplit-Activity_Q_ManualReview</bpmn:incoming>
+    </bpmn:sendTask>
+    <bpmn:sendTask id="Activity_Q_ManualRejectToReject" name="Add to Queue: Reject (Manual)">
+      <bpmn:extensionElements>
+        <uipath:activity version="v1">
+          <uipath:type value="Orchestrator.CreateQueueItem" version="v2" />
+          <uipath:context>
+            <uipath:input name="name" type="string" value="=bindings.bjjYsDU3o" />
+            <uipath:input name="folderPath" type="string" value="=bindings.bps8gqkHa" />
+            <uipath:input name="_label" type="string" value="LoanApplications_Reject" />
+            <uipath:inputSchema type="jsonSchema"><![CDATA[{"$schema":"http://json-schema.org/draft-07/schema#","type":"object","properties":{"SpecificContent":{"type":"object"},"DueDate":{"type":"datetime"},"DeferDate":{"type":"datetime"},"Priority":{"type":"dropdown"},"Reference":{"type":"string"}},"required":[]}]]></uipath:inputSchema>
+          </uipath:context>
+          <uipath:input name="ItemData" type="json" target="body"><![CDATA[{"SpecificContent":{"ApplicationID":"=vars.applicationId","ApplicantName":"=vars.applicantName","SubmittedDate":"=vars.submittedDate","LoanAmount":"=vars.loanAmount","LoanPurpose":"=vars.loanPurpose","CreditScore":"=vars.creditScore","AnnualIncome":"=vars.annualIncome","EmploymentStatus":"=vars.employmentStatus","State":"=vars.state","AgentQueue":"=vars.queue","AgentReason":"=vars.reason","AgentConfidence":"=vars.confidence","CurrentStatus":"manually-rejected"},"DueDate":null,"DeferDate":null,"Priority":null,"Reference":"=vars.applicationId"}]]></uipath:input>
+          <uipath:output name="response" type="jsonSchema" source="=result" var="response14" />
+          <uipath:output name="Error" type="jsonSchema" source="=Error" var="error17" />
+        </uipath:activity>
+      </bpmn:extensionElements>
+      <bpmn:incoming>edge_Activity_DFRejected-Activity_Q_ManualRejectToReject</bpmn:incoming>
+    </bpmn:sendTask>
+    <bpmn:sequenceFlow id="edge_Event_11BtrL-Activity_MuYaAE" sourceRef="Event_11BtrL" targetRef="Activity_MuYaAE" />
+    <bpmn:sequenceFlow id="edge_Activity_MuYaAE-Activity_DH0stW" sourceRef="Activity_MuYaAE" targetRef="Activity_DH0stW" />
+    <bpmn:sequenceFlow id="edge_Activity_DH0stW-Gateway_Hq4wOk" sourceRef="Activity_DH0stW" targetRef="Gateway_Hq4wOk" />
+    <bpmn:sequenceFlow id="edge_Gateway_Hq4wOk-Activity_3z0Xq2" name="Auto-Approve" sourceRef="Gateway_Hq4wOk" targetRef="Activity_3z0Xq2">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">=vars.queue == "auto-approve" &amp;&amp; vars.confidence &gt;= 0.7</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="edge_Gateway_Hq4wOk-Activity_AutoReject" name="Auto-Reject" sourceRef="Gateway_Hq4wOk" targetRef="Activity_AutoReject">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">=vars.queue == "reject" &amp;&amp; vars.confidence &gt;= 0.9</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="edge_Gateway_Hq4wOk-Activity_C8Ulmg" name="Manual Review" sourceRef="Gateway_Hq4wOk" targetRef="Activity_C8Ulmg">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">=(vars.queue == "manual-review" || vars.queue == "high-value-review") || ((vars.queue == "auto-approve" || vars.queue == "reject") &amp;&amp; vars.confidence &lt; 0.9)</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="edge_Activity_C8Ulmg-Gateway_domj7m" sourceRef="Activity_C8Ulmg" targetRef="Gateway_domj7m" />
+    <bpmn:sequenceFlow id="edge_Gateway_domj7m-Activity_ManualApproved" name="Approved" sourceRef="Gateway_domj7m" targetRef="Activity_ManualApproved">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">=vars.action == "approve"</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="edge_Gateway_domj7m-Activity_ZzTPRA" name="Rejected" sourceRef="Gateway_domj7m" targetRef="Activity_ZzTPRA">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">=vars.action == "reject"</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="edge_Activity_3z0Xq2-Activity_MYUxLp" sourceRef="Activity_3z0Xq2" targetRef="Activity_MYUxLp" />
+    <bpmn:sequenceFlow id="edge_Activity_AutoReject-Activity_DFAutoReject" sourceRef="Activity_AutoReject" targetRef="Activity_DFAutoReject" />
+    <bpmn:sequenceFlow id="edge_Activity_ManualApproved-Activity_DFManualApproved" sourceRef="Activity_ManualApproved" targetRef="Activity_DFManualApproved" />
+    <bpmn:sequenceFlow id="edge_Activity_ZzTPRA-Activity_DFRejected" sourceRef="Activity_ZzTPRA" targetRef="Activity_DFRejected" />
+    <bpmn:sequenceFlow id="edge_Activity_MYUxLp-Activity_Q_AutoApprove" sourceRef="Activity_MYUxLp" targetRef="Activity_Q_AutoApprove" />
+    <bpmn:sequenceFlow id="edge_Activity_DFAutoReject-Activity_Q_AutoRejectToReject" sourceRef="Activity_DFAutoReject" targetRef="Activity_Q_AutoRejectToReject" />
+    <bpmn:sequenceFlow id="edge_Activity_DFManualApproved-Gateway_HighValueSplit" sourceRef="Activity_DFManualApproved" targetRef="Gateway_HighValueSplit" />
+    <bpmn:sequenceFlow id="edge_Gateway_HighValueSplit-Activity_Q_HighValueReview" name="High-Value (&#62;=$500K or flagged)" sourceRef="Gateway_HighValueSplit" targetRef="Activity_Q_HighValueReview">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">=vars.queue == "high-value-review" || vars.loanAmount &gt;= 500000</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="edge_Gateway_HighValueSplit-Activity_Q_ManualReview" name="Standard" sourceRef="Gateway_HighValueSplit" targetRef="Activity_Q_ManualReview">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">=vars.queue != "high-value-review" &amp;&amp; vars.loanAmount &lt; 500000</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="edge_Activity_DFRejected-Activity_Q_ManualRejectToReject" sourceRef="Activity_DFRejected" targetRef="Activity_Q_ManualRejectToReject" />
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="BPMNDiagram_1">
+    <bpmndi:BPMNPlane id="BPMNPlane_1" bpmnElement="Process_1">
+      <bpmndi:BPMNShape id="S_Event_11BtrL" bpmnElement="Event_11BtrL">
+        <dc:Bounds x="-9862.643583138497" y="-497.56673682250107" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="-9862.643583138497" y="-456.56673682250107" width="36" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_Activity_MuYaAE" bpmnElement="Activity_MuYaAE">
+        <dc:Bounds x="-9778.643583138497" y="-519.5667368225011" width="100" height="80" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="-9778.643583138497" y="-434.56673682250107" width="100" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_Activity_DH0stW" bpmnElement="Activity_DH0stW">
+        <dc:Bounds x="-9630.643583138497" y="-519.5667368225011" width="100" height="80" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="-9630.643583138497" y="-434.56673682250107" width="100" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_Gateway_Hq4wOk" bpmnElement="Gateway_Hq4wOk">
+        <dc:Bounds x="-9482.643583138497" y="-504.56673682250107" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="-9482.643583138497" y="-449.56673682250107" width="50" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_Activity_3z0Xq2" bpmnElement="Activity_3z0Xq2">
+        <dc:Bounds x="-9384.643583138497" y="-519.5667368225011" width="100" height="80" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="-9384.643583138497" y="-434.56673682250107" width="100" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_Activity_AutoReject" bpmnElement="Activity_AutoReject">
+        <dc:Bounds x="-9384.643583138497" y="-639.5667368225011" width="100" height="80" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="-9384.643583138497" y="-554.5667368225011" width="100" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_Activity_C8Ulmg" bpmnElement="Activity_C8Ulmg">
+        <dc:Bounds x="-9384.643583138497" y="-391.56673682250107" width="100" height="80" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="-9384.643583138497" y="-306.56673682250107" width="100" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_Gateway_domj7m" bpmnElement="Gateway_domj7m">
+        <dc:Bounds x="-9236.643583138497" y="-376.56673682250107" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="-9236.643583138497" y="-321.56673682250107" width="50" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_Activity_ManualApproved" bpmnElement="Activity_ManualApproved">
+        <dc:Bounds x="-9138.643583138497" y="-519.5667368225011" width="100" height="80" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="-9138.643583138497" y="-434.56673682250107" width="100" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_Activity_ZzTPRA" bpmnElement="Activity_ZzTPRA">
+        <dc:Bounds x="-9138.643583138497" y="-391.56673682250107" width="100" height="80" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="-9138.643583138497" y="-306.56673682250107" width="100" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_Activity_MYUxLp" bpmnElement="Activity_MYUxLp">
+        <dc:Bounds x="-9236.643583138497" y="-279.56673682250107" width="100" height="80" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="-9236.643583138497" y="-194.56673682250107" width="100" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_Activity_DFAutoReject" bpmnElement="Activity_DFAutoReject">
+        <dc:Bounds x="-9236.643583138497" y="-759.5667368225011" width="100" height="80" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="-9236.643583138497" y="-674.5667368225011" width="100" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_Activity_DFManualApproved" bpmnElement="Activity_DFManualApproved">
+        <dc:Bounds x="-8990.643583138497" y="-519.5667368225011" width="100" height="80" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="-8990.643583138497" y="-434.56673682250107" width="100" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_Activity_DFRejected" bpmnElement="Activity_DFRejected">
+        <dc:Bounds x="-8990.643583138497" y="-391.56673682250107" width="100" height="80" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="-8990.643583138497" y="-306.56673682250107" width="100" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_Activity_Q_AutoApprove" bpmnElement="Activity_Q_AutoApprove">
+        <dc:Bounds x="-9098.643583138497" y="-279.56673682250107" width="100" height="80" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="-9098.643583138497" y="-194.56673682250107" width="100" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_Activity_Q_AutoRejectToReject" bpmnElement="Activity_Q_AutoRejectToReject">
+        <dc:Bounds x="-9098.643583138497" y="-759.5667368225011" width="100" height="80" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="-9098.643583138497" y="-674.5667368225011" width="100" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_Gateway_HighValueSplit" bpmnElement="Gateway_HighValueSplit">
+        <dc:Bounds x="-8842.643583138497" y="-504.56673682250107" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="-8842.643583138497" y="-449.56673682250107" width="50" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_Activity_Q_HighValueReview" bpmnElement="Activity_Q_HighValueReview">
+        <dc:Bounds x="-8742.643583138497" y="-639.5667368225011" width="100" height="80" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="-8742.643583138497" y="-554.5667368225011" width="100" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_Activity_Q_ManualReview" bpmnElement="Activity_Q_ManualReview">
+        <dc:Bounds x="-8742.643583138497" y="-519.5667368225011" width="100" height="80" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="-8742.643583138497" y="-434.56673682250107" width="100" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_Activity_Q_ManualRejectToReject" bpmnElement="Activity_Q_ManualRejectToReject">
+        <dc:Bounds x="-8742.643583138497" y="-391.56673682250107" width="100" height="80" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="-8742.643583138497" y="-306.56673682250107" width="100" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="BPMNEdge_edge_Event_11BtrL-Activity_MuYaAE" bpmnElement="edge_Event_11BtrL-Activity_MuYaAE">
+        <di:waypoint x="-9826.643583138497" y="-479.56673682250107" />
+        <di:waypoint x="-9778.643583138497" y="-479.56673682250107" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="BPMNEdge_edge_Activity_MuYaAE-Activity_DH0stW" bpmnElement="edge_Activity_MuYaAE-Activity_DH0stW">
+        <di:waypoint x="-9678.643583138497" y="-479.56673682250107" />
+        <di:waypoint x="-9630.643583138497" y="-479.56673682250107" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="BPMNEdge_edge_Activity_DH0stW-Gateway_Hq4wOk" bpmnElement="edge_Activity_DH0stW-Gateway_Hq4wOk">
+        <di:waypoint x="-9530.643583138497" y="-479.56673682250107" />
+        <di:waypoint x="-9482.643583138497" y="-479.56673682250107" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="BPMNEdge_edge_Gateway_Hq4wOk-Activity_3z0Xq2" bpmnElement="edge_Gateway_Hq4wOk-Activity_3z0Xq2">
+        <di:waypoint x="-9432.643583138497" y="-479.56673682250107" />
+        <di:waypoint x="-9384.643583138497" y="-479.56673682250107" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="BPMNEdge_edge_Gateway_Hq4wOk-Activity_AutoReject" bpmnElement="edge_Gateway_Hq4wOk-Activity_AutoReject">
+        <di:waypoint x="-9457.643583138497" y="-504.56673682250107" />
+        <di:waypoint x="-9457.643583138497" y="-599.5667368225011" />
+        <di:waypoint x="-9384.643583138497" y="-599.5667368225011" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="BPMNEdge_edge_Gateway_Hq4wOk-Activity_C8Ulmg" bpmnElement="edge_Gateway_Hq4wOk-Activity_C8Ulmg">
+        <di:waypoint x="-9457.643583138497" y="-454.56673682250107" />
+        <di:waypoint x="-9457.643583138497" y="-423.06673682250107" />
+        <di:waypoint x="-9334.643583138497" y="-423.06673682250107" />
+        <di:waypoint x="-9334.643583138497" y="-391.56673682250107" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="BPMNEdge_edge_Activity_C8Ulmg-Gateway_domj7m" bpmnElement="edge_Activity_C8Ulmg-Gateway_domj7m">
+        <di:waypoint x="-9284.643583138497" y="-351.56673682250107" />
+        <di:waypoint x="-9236.643583138497" y="-351.56673682250107" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="BPMNEdge_edge_Gateway_domj7m-Activity_ManualApproved" bpmnElement="edge_Gateway_domj7m-Activity_ManualApproved">
+        <di:waypoint x="-9211.643583138497" y="-376.56673682250107" />
+        <di:waypoint x="-9211.643583138497" y="-479.56673682250107" />
+        <di:waypoint x="-9138.643583138497" y="-479.56673682250107" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="BPMNEdge_edge_Gateway_domj7m-Activity_ZzTPRA" bpmnElement="edge_Gateway_domj7m-Activity_ZzTPRA">
+        <di:waypoint x="-9186.643583138497" y="-351.56673682250107" />
+        <di:waypoint x="-9138.643583138497" y="-351.56673682250107" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="BPMNEdge_edge_Activity_3z0Xq2-Activity_MYUxLp" bpmnElement="edge_Activity_3z0Xq2-Activity_MYUxLp">
+        <di:waypoint x="-9284.643583138497" y="-479.56673682250107" />
+        <di:waypoint x="-9260.643583138497" y="-479.56673682250107" />
+        <di:waypoint x="-9260.643583138497" y="-239.56673682250107" />
+        <di:waypoint x="-9236.643583138497" y="-239.56673682250107" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="BPMNEdge_edge_Activity_AutoReject-Activity_DFAutoReject" bpmnElement="edge_Activity_AutoReject-Activity_DFAutoReject">
+        <di:waypoint x="-9334.643583138497" y="-639.5667368225011" />
+        <di:waypoint x="-9334.643583138497" y="-719.5667368225011" />
+        <di:waypoint x="-9236.643583138497" y="-719.5667368225011" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="BPMNEdge_edge_Activity_ManualApproved-Activity_DFManualApproved" bpmnElement="edge_Activity_ManualApproved-Activity_DFManualApproved">
+        <di:waypoint x="-9038.643583138497" y="-479.56673682250107" />
+        <di:waypoint x="-8990.643583138497" y="-479.56673682250107" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="BPMNEdge_edge_Activity_ZzTPRA-Activity_DFRejected" bpmnElement="edge_Activity_ZzTPRA-Activity_DFRejected">
+        <di:waypoint x="-9038.643583138497" y="-351.56673682250107" />
+        <di:waypoint x="-8990.643583138497" y="-351.56673682250107" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="BPMNEdge_edge_Activity_MYUxLp-Activity_Q_AutoApprove" bpmnElement="edge_Activity_MYUxLp-Activity_Q_AutoApprove">
+        <di:waypoint x="-9136.643583138497" y="-239.56673682250107" />
+        <di:waypoint x="-9098.643583138497" y="-239.56673682250107" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="BPMNEdge_edge_Activity_DFAutoReject-Activity_Q_AutoRejectToReject" bpmnElement="edge_Activity_DFAutoReject-Activity_Q_AutoRejectToReject">
+        <di:waypoint x="-9136.643583138497" y="-719.5667368225011" />
+        <di:waypoint x="-9098.643583138497" y="-719.5667368225011" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="BPMNEdge_edge_Activity_DFManualApproved-Gateway_HighValueSplit" bpmnElement="edge_Activity_DFManualApproved-Gateway_HighValueSplit">
+        <di:waypoint x="-8890.643583138497" y="-479.56673682250107" />
+        <di:waypoint x="-8842.643583138497" y="-479.56673682250107" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="BPMNEdge_edge_Gateway_HighValueSplit-Activity_Q_HighValueReview" bpmnElement="edge_Gateway_HighValueSplit-Activity_Q_HighValueReview">
+        <di:waypoint x="-8817.643583138497" y="-504.56673682250107" />
+        <di:waypoint x="-8817.643583138497" y="-599.5667368225011" />
+        <di:waypoint x="-8742.643583138497" y="-599.5667368225011" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="BPMNEdge_edge_Gateway_HighValueSplit-Activity_Q_ManualReview" bpmnElement="edge_Gateway_HighValueSplit-Activity_Q_ManualReview">
+        <di:waypoint x="-8792.643583138497" y="-479.56673682250107" />
+        <di:waypoint x="-8742.643583138497" y="-479.56673682250107" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="BPMNEdge_edge_Activity_DFRejected-Activity_Q_ManualRejectToReject" bpmnElement="edge_Activity_DFRejected-Activity_Q_ManualRejectToReject">
+        <di:waypoint x="-8890.643583138497" y="-351.56673682250107" />
+        <di:waypoint x="-8742.643583138497" y="-351.56673682250107" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

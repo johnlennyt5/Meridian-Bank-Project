@@ -1,0 +1,26 @@
+{
+  "docVersion": "1.0.0",
+  "resource": {
+    "name": "MeridianDecisionCenter",
+    "kind": "package",
+    "apiVersion": "orchestrator.uipath.com/v1",
+    "projectKey": "91a13c90-2887-444c-9a63-25d004a36878",
+    "isOverridable": true,
+    "dependencies": [],
+    "runtimeDependencies": [],
+    "files": [],
+    "folders": [
+      {
+        "fullyQualifiedName": "solution_folder"
+      }
+    ],
+    "spec": {
+      "fileName": null,
+      "fileReference": null,
+      "name": "MeridianDecisionCenter",
+      "description": null
+    },
+    "locks": [],
+    "key": "80960a08-cb8c-4956-a61a-d71225de6a77"
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "docVersion": "1.0.0",
+  "resource": {
+    "name": "LoanApplicationApp",
+    "kind": "app",
+    "apiVersion": "apps.uipath.com/v1",
+    "projectKey": "2701b147-bf7b-495f-88b6-16386e3b3b11",
+    "isOverridable": true,
+    "dependencies": [
+      {
+        "name": "LoanApplicationApp",
+        "kind": "appVersion"
+      },
+      {
+        "name": "LoanApplicationApp",
+        "kind": "process"
+      }
+    ],
+    "runtimeDependencies": [],
+    "files": [],
+    "folders": [
+      {
+        "fullyQualifiedName": "solution_folder"
+      }
+    ],
+    "spec": {
+      "name": "LoanApplicationApp",
+      "description": null,
+      "type": "Regular",
+      "version": null,
+      "appSystemName": null,
+      "appVersionRef": {
+        "key": "8ae03d2e-38e7-4212-bb39-5c72402c9332"
+      },
+      "codeBehindProcess": {
+        "key": "64be397e-9ac0-4344-b68b-d1aeb60b9de4"
+      },
+      "actionSchema": null
+    },
+    "locks": [],
+    "key": "f76163e0-897d-4d14-b071-a12a9708cc9d"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "ProjectType": "WebApp",
+  "WebAppSettings": {
+    "AppId": "IDb5d792baaa0348469c0d3dbc12b0fc62",
+    "IsCoreProject": true
+  },
+  "Name": "MeridianDecisionCenter",
+  "Description": null,
+  "MainFile": "Main.xaml"
+}

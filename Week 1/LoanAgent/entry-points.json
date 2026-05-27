@@ -1,0 +1,72 @@
+{
+  "$schema": "https://cloud.uipath.com/draft/2024-12/entry-point",
+  "$id": "entry-points.json",
+  "entryPoints": [
+    {
+      "filePath": "/content/agent.json",
+      "type": "agent",
+      "uniqueId": "8f6b1d33-9961-4cd4-ae76-61c4bc731926",
+      "input": {
+        "type": "object",
+        "required": [],
+        "properties": {
+          "ApplicantName": {
+            "type": "string",
+            "description": "Full legal name of the loan applicant as it appears on the application form."
+          },
+          "ApplicationID": {
+            "type": "string",
+            "description": "Unique identifier for the loan application in the format LA-YYYY-NNNNN (e.g., LA-2026-00050). Used for downstream tracking and audit."
+          },
+          "SubmittedDate": {
+            "type": "string",
+            "description": "Date the application was submitted, in YYYY-MM-DD format. Used to calculate SLA timing for review queues."
+          },
+          "LoanAmount": {
+            "type": "number",
+            "description": "Requested loan amount in US dollars. Triggers the high-value review threshold when greater than 500000."
+          },
+          "LoanPurpose": {
+            "type": "string",
+            "description": "Stated purpose of the loan (e.g., Home Purchase, Refinance, Auto Loan, Personal Loan, Small Business, Education). Used for routing context but not for the routing decision itself."
+          },
+          "CreditScore": {
+            "type": "number",
+            "description": "FICO credit score on the 300-850 scale. Below 620 routes the application to reject; 720 or above is required for auto-approve fast-track."
+          },
+          "AnnualIncome": {
+            "type": "number",
+            "description": "Applicant's gross annual income in US dollars. Below $30,000 routes the application to reject. Used in the DTI calculation for fast-track eligibility"
+          },
+          "EmploymentStatus": {
+            "type": "string",
+            "description": "Current employment status of the applicant. Must be \"Employed\" or \"Self Employed\" to qualify for auto-approve fast-track; \"Retired\" or \"Contractor\" routes to manual review."
+          },
+          "State": {
+            "type": "string",
+            "description": "Two-letter US state abbreviation where the applicant resides. Captured for compliance and Fair Lending reporting. Not used in the routing decision."
+          }
+        }
+      },
+      "output": {
+        "type": "object",
+        "required": [],
+        "properties": {
+          "Confidence": {
+            "type": "number",
+            "description": "Numeric value between 0.0 and 1.0 indicating the agent's certainty in the routing decision. Used by downstream gateway logic — applications with confidence below 0.7 are escalated to manual review regardless of the suggested queue, providing a deterministic fallback for ambiguous cases."
+          },
+          "Reason": {
+            "type": "string",
+            "description": "Human-readable explanation of why this routing decision was made. Surfaced to reviewers in the Action Center task and logged for audit."
+          },
+          "Queue": {
+            "type": "string",
+            "description": "Routing decision for the application. Must be exactly one of: \"auto-approve\", \"manual-review\", \"high-value-review\", or \"reject\". Determines downstream gateway routing in the orchestration."
+          }
+        },
+        "title": "Outputs"
+      }
+    }
+  ]
+}

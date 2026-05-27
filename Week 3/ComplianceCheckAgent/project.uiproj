@@ -1,0 +1,6 @@
+{
+  "ProjectType": "Agent",
+  "Name": "ComplianceCheckAgent",
+  "Description": null,
+  "MainFile": null
+}

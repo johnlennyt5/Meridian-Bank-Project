@@ -1,0 +1,26 @@
+{
+  "docVersion": "1.0.0",
+  "resource": {
+    "name": "Meridian-ClaimsIntake",
+    "kind": "package",
+    "apiVersion": "orchestrator.uipath.com/v1",
+    "projectKey": "a8bc44b6-538a-4a47-8d60-d4a4b80576b5",
+    "isOverridable": true,
+    "dependencies": [],
+    "runtimeDependencies": [],
+    "files": [],
+    "folders": [
+      {
+        "fullyQualifiedName": "solution_folder"
+      }
+    ],
+    "spec": {
+      "fileName": null,
+      "fileReference": null,
+      "name": "Meridian-ClaimsIntake",
+      "description": null
+    },
+    "locks": [],
+    "key": "4a151f9f-9796-4341-900f-a8333b5f35fa"
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "docVersion": "1.0.0",
+  "resource": {
+    "name": "LoanApplications_Reject",
+    "kind": "queue",
+    "apiVersion": "orchestrator.uipath.com/v1",
+    "isOverridable": true,
+    "dependencies": [],
+    "runtimeDependencies": [],
+    "files": [],
+    "folders": [
+      {
+        "fullyQualifiedName": "solution_folder"
+      }
+    ],
+    "spec": {
+      "name": "LoanApplications_Reject",
+      "description": "Auto-rejected loans below underwriting threshold. Notification \u002B audit trail only.",
+      "enforceUniqueReference": true,
+      "encrypted": false,
+      "acceptAutomaticallyRetry": true,
+      "maxNumberOfRetries": 3,
+      "specificDataJsonSchema": null,
+      "outputDataJsonSchema": null,
+      "analyticsDataJsonSchema": null,
+      "slaProcessRef": null,
+      "slaInHours": 0,
+      "slaInMinutes": 0,
+      "riskSlaInHours": 0,
+      "riskSlaInMinutes": 0,
+      "retentionAction": "Delete",
+      "retentionPeriod": 30,
+      "retentionBucketRef": null,
+      "staleRetentionAction": "Delete",
+      "staleRetentionPeriod": 180,
+      "staleRetentionBucketRef": null,
+      "tags": [
+        {
+          "key": "auto",
+          "value": null
+        },
+        {
+          "key": "rejected",
+          "value": null
+        },
+        {
+          "key": "straught-through",
+          "value": null
+        }
+      ]
+    },
+    "locks": [],
+    "key": "2870898b-ef2a-464f-8537-b926e83fd46b"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "docVersion": "1.0.0",
+  "resource": {
+    "name": "Meridian-LoanIntake",
+    "kind": "package",
+    "apiVersion": "orchestrator.uipath.com/v1",
+    "projectKey": "083d2877-4971-4840-a269-2bb64fcce644",
+    "isOverridable": true,
+    "dependencies": [],
+    "runtimeDependencies": [],
+    "files": [],
+    "folders": [
+      {
+        "fullyQualifiedName": "solution_folder"
+      }
+    ],
+    "spec": {
+      "fileName": null,
+      "fileReference": null,
+      "name": "Meridian-LoanIntake",
+      "description": null
+    },
+    "locks": [],
+    "key": "1a54d39d-c06e-4b22-bd77-6913dd5b1d4b"
+  }
+}

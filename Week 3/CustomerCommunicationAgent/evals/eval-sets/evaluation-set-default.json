@@ -1,0 +1,18 @@
+{
+  "fileName": "evaluation-set-default.json",
+  "id": "2cc7ac9f-8c4a-4948-9321-758e0cb7ddcc",
+  "name": "Default Evaluation Set",
+  "batchSize": 10,
+  "timeoutMinutes": 20,
+  "evaluatorRefs": [
+    "2efa63ba-8b13-4ffe-b7a0-27214c2a0227"
+  ],
+  "evaluations": [],
+  "modelSettings": [],
+  "agentMemoryEnabled": false,
+  "agentMemorySettings": [],
+  "lineByLineEvaluation": false,
+  "createdAt": "2026-05-15T00:27:11.701Z",
+  "updatedAt": "2026-05-15T00:27:11.701Z",
+  "category": 1
+}

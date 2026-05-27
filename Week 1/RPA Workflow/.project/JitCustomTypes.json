@@ -1,0 +1,26 @@
+{
+  "version": "3.0.0.0",
+  "bundleHash": "qhOy3R15DmayiUuKM4g3l0zu6GBGuwkbDHMx6Vzi5Y",
+  "addedAssemblyNames": [],
+  "discardedAssemblyNames": [],
+  "discardedAssemblyReplacements": {},
+  "assembliesJitInfo": {
+    "ExtendedExtractionRe.sTOiW4RjuzR1cksAX2Cyz8b": {
+      "createdAt": "2026-04-29T04:06:22.2670349+00:00",
+      "providerName": "CustomEntities",
+      "rootNamespace": "UiPath.IntelligentOCR.StudioWeb.Activities.SWEntities.ExtendedExtractionResultsForDocumentData.Invoices.Bundle",
+      "typeNames": [
+        "Items",
+        "Invoices"
+      ]
+    },
+    "ExtendedExtractionRe.II26e3j8ulF1VR2dr1k0BRH3": {
+      "createdAt": "2026-05-03T18:33:08.0269288+00:00",
+      "providerName": "CustomEntities",
+      "rootNamespace": "UiPath.IntelligentOCR.StudioWeb.Activities.SWEntities.ExtendedExtractionResultsForDocumentData.V1LoanExtractorMeridianLoanApplicationV1.Bundle",
+      "typeNames": [
+        "V1LoanExtractorMeridianLoanApplicationV1"
+      ]
+    }
+  }
+}

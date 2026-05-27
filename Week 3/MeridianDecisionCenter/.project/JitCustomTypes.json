@@ -1,0 +1,41 @@
+{
+  "version": "3.0.0.0",
+  "bundleHash": "bRoMxSUIaFUe7wvMNWXnuPS6VbPHqGGUOtGk45d0hY",
+  "addedAssemblyNames": [],
+  "discardedAssemblyNames": [
+    "Apps.form.MeridianDecisionCenterPagePage.Expressions.izRGc1aqAGG1lrF3NKjLRJ",
+    "Apps.form.MeridianDecisionCenterPagePage.gD9pemZG73gg",
+    "Apps.form.MeridianDecisionCenterPagePage.Expressions.RX1IuR1TNG1UfmJ8140oj21",
+    "Apps.form.MeridianDecisionCenterPagePage.gzXbnmpG73gg",
+    "Apps.form.MeridianDecisionCenterPagePage.gaeZ7l5S73gg",
+    "Apps.form.MeridianDecisionCenterPagePage.Expressions.6HN4e4imXPM1llWTX4uRSsN"
+  ],
+  "discardedAssemblyReplacements": {
+    "Apps.form.MeridianDecisionCenterPagePage.gD9pemZG73gg": "Apps.form.MeridianDecisionCenterPagePage.gYJ1NL5273gg",
+    "Apps.form.MeridianDecisionCenterPagePage.gzXbnmpG73gg": "Apps.form.MeridianDecisionCenterPagePage.gYJ1NL5273gg",
+    "Apps.form.MeridianDecisionCenterPagePage.gaeZ7l5S73gg": "Apps.form.MeridianDecisionCenterPagePage.gYJ1NL5273gg",
+    "DataService.gV9TM3pK73gg": "DataService.DataService.Entities"
+  },
+  "assembliesJitInfo": {
+    "DataService.gV9TM3pK73gg": {
+      "createdAt": "2026-05-27T01:54:21.1654302+00:00",
+      "providerName": "DataService",
+      "rootNamespace": "DataService.Entities",
+      "typeNames": [
+        "DecisionEvent",
+        "SystemUser",
+        "UserType"
+      ]
+    },
+    "DataService.DataService.Entities": {
+      "createdAt": "2026-05-27T20:22:49.6377435+00:00",
+      "providerName": "DataService",
+      "rootNamespace": "DataService.Entities",
+      "typeNames": [
+        "DecisionEvent",
+        "SystemUser",
+        "UserType"
+      ]
+    }
+  }
+}

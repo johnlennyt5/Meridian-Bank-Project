@@ -1,0 +1,43 @@
+{
+  "version": "3.0.0.0",
+  "bundleHash": "OhaRYKq6xcu3Vq6BKRvNb54x2xbbLN1ZPP73wJ3E0",
+  "addedAssemblyNames": [],
+  "discardedAssemblyNames": [
+    "Apps.form.SimpleApproval.gfCqcvwy13gg",
+    "Apps.form.SimpleApproval.Expressions.6aXGkZY6NN1kNu9e2uQnWX2",
+    "Apps.form.SimpleApproval.Expressions.6PEBf43NghF1jySnL3eOKAU",
+    "Apps.form.SimpleApproval.gwj59Nn673gg",
+    "Apps.action.g0TqkqXq73gg",
+    "Apps.form.SimpleApproval.Expressions.EZy8f1ROpWR1LTpSV3Us6TN2",
+    "Apps.action.gJerN9X73gg",
+    "Apps.form.SimpleApproval.Expressions.PsRHQ4RRm0Q1AfxT9eVWbZ1",
+    "Apps.action.ga64hSIC73gg",
+    "Apps.form.SimpleApproval.Expressions.sxBQN2IPP3L1FN3Y31rLdok2",
+    "Apps.action.gkMecTYC73gg",
+    "Apps.form.SimpleApproval.Expressions.uefvi33Ns9J1xq3H6P4uSU4",
+    "Apps.form.SimpleApproval.Expressions.wCnTOA3cMC1rw37j23BSml",
+    "Apps.action.gZZmeUYC73gg",
+    "Apps.action.g3t0pVYC73gg",
+    "Apps.form.SimpleApproval.Expressions.rYCqo3o4KrG1GmOk63mcC01",
+    "Apps.form.ContentApprovalPagePage.gN7vgYC73gg",
+    "Apps.form.ContentApprovalPagePage.Expressions.naSRH2IBIKO1n9Jym2b3nYV4",
+    "Apps.form.ContentApprovalPagePage.Expressions.Ij0RK2Zx7nJ1uHQyp3jDcG94",
+    "Apps.form.ContentApprovalPagePage.gqPurgoC73gg",
+    "Apps.form.SimpleApproval.Expressions.6zJLu226y3P1MWx7b2vUu254",
+    "Apps.form.SimpleApproval.gOBb7JX73gg"
+  ],
+  "discardedAssemblyReplacements": {
+    "Apps.form.SimpleApproval.gfCqcvwy13gg": "Apps.form.SimpleApproval.gwj59Nn673gg",
+    "Apps.form.SimpleApproval.gwj59Nn673gg": "Apps.form.SimpleApproval.gOBb7JX73gg",
+    "Apps.action.g0TqkqXq73gg": "Apps.action.gJerN9X73gg",
+    "Apps.action.gJerN9X73gg": "Apps.action.ga64hSIC73gg",
+    "Apps.action.ga64hSIC73gg": "Apps.action.gkMecTYC73gg",
+    "Apps.action.gkMecTYC73gg": "Apps.action.gZZmeUYC73gg",
+    "Apps.action.gZZmeUYC73gg": "Apps.action.g3t0pVYC73gg",
+    "Apps.action.g3t0pVYC73gg": "Apps.action.gQHGhboC73gg",
+    "Apps.form.ContentApprovalPagePage.gN7vgYC73gg": "Apps.form.ContentApprovalPagePage.gqPurgoC73gg",
+    "Apps.form.ContentApprovalPagePage.gqPurgoC73gg": "Apps.form.ContentApprovalPagePage.guJV0iIC73gg",
+    "Apps.form.SimpleApproval.gOBb7JX73gg": null
+  },
+  "assembliesJitInfo": {}
+}

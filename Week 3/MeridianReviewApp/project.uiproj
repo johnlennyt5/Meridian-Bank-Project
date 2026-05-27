@@ -1,0 +1,10 @@
+{
+  "ProjectType": "WebApp",
+  "WebAppSettings": {
+    "AppId": "ID925c7d4bf5c84e308d8d382ba58fd877",
+    "IsCoreProject": true
+  },
+  "Name": "MeridianReviewApp",
+  "Description": null,
+  "MainFile": "Main.xaml"
+}

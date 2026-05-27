@@ -1,0 +1,68 @@
+{
+  "id": "11b7bc0b-e8d4-4f14-b83f-8d5772ce56de",
+  "version": "1.1.0",
+  "name": "IntakeRouterAgent",
+  "metadata": {
+    "storageVersion": "50.0.0",
+    "isConversational": false,
+    "targetRuntime": "pythonAgent",
+    "showProjectCreationExperience": false
+  },
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are a document classifier for Meridian Financial Group.\nYou will receive a Google Drive file URL as input.\n\nClassification rules based on the filename in the URL:\n- If the filename contains \"LA-\" → return: loan\n- If the filename contains \"CL-\" → return: claim\n- If unclear, look for these keywords in the URL path:\n  loan, application, LA → return: loan\n  claim, CL, insurance → return: claim\n\nRespond with exactly one lowercase word only: loan or claim.\nNever return anything else. No punctuation, no explanation.",
+      "contentTokens": [
+        {
+          "type": "simpleText",
+          "rawString": "You are a document classifier for Meridian Financial Group.\nYou will receive a Google Drive file URL as input.\n\nClassification rules based on the filename in the URL:\n- If the filename contains \"LA-\" → return: loan\n- If the filename contains \"CL-\" → return: claim\n- If unclear, look for these keywords in the URL path:\n  loan, application, LA → return: loan\n  claim, CL, insurance → return: claim\n\nRespond with exactly one lowercase word only: loan or claim.\nNever return anything else. No punctuation, no explanation."
+        }
+      ]
+    },
+    {
+      "role": "user",
+      "content": "Classify this document URL: {{FileURL}}\nReturn only: loan or claim",
+      "contentTokens": [
+        {
+          "type": "simpleText",
+          "rawString": "Classify this document URL: "
+        },
+        {
+          "type": "variable",
+          "rawString": "input.FileURL"
+        },
+        {
+          "type": "simpleText",
+          "rawString": "\nReturn only: loan or claim"
+        }
+      ]
+    }
+  ],
+  "inputSchema": {
+    "type": "object",
+    "properties": {
+      "FileURL": {
+        "type": "string"
+      }
+    }
+  },
+  "outputSchema": {
+    "type": "object",
+    "properties": {
+      "DocType": {
+        "type": "string",
+        "description": "Output content"
+      }
+    }
+  },
+  "settings": {
+    "model": "gpt-5.4",
+    "maxTokens": 128000,
+    "temperature": 0,
+    "engine": "basic-v2",
+    "maxIterations": 25,
+    "mode": "standard"
+  },
+  "resources": [],
+  "features": []
+}

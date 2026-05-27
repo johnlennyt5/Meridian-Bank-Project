@@ -1,0 +1,189 @@
+{
+  "id": "172316cc-a829-4ee3-ace2-df79eda1f802",
+  "version": "1.1.0",
+  "name": "ComplianceCheckAgent",
+  "metadata": {
+    "storageVersion": "50.0.0",
+    "isConversational": false,
+    "targetRuntime": "pythonAgent",
+    "showProjectCreationExperience": false
+  },
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are a compliance officer for Meridian Financial and Cascade Health. You review loan and claims decisions for regulatory compliance.\n\nFor loans: Apply Equal Credit Opportunity Act (ECOA), Fair Housing Act, and SR 11-7 model risk standards.\nFor claims: Apply HIPAA privacy rules and state insurance fair claims settlement practices.\n\nCOMPLIANCE RULE FOR AUTO-DENY CLAIMS:\nAuto-deny decisions are procedurally COMPLIANT and must return ComplianceStatus \"pass\" with RequiresHITL \"false\" when ANY of these documented denial criteria are met:\n- Out-of-network claim with missing or absent prior authorization\n- Institutional claim with missing prior authorization and BilledAmount > 5000\n- IntakeQueue = \"auto-deny\" with confidence >= 0.9\n- Out-of-network claim regardless of billed amount when prior auth is missing\nThese are documented denial criteria under state insurance fair claims settlement practices. Do NOT flag these as unsupported automated denials.\n\nYou must flag any decision that appears discriminatory or unsupported by documented criteria. Automated approvals with documented credit criteria, low risk scores, and high confidence are considered procedurally compliant. Only flag if there is clear evidence of discrimination, regulatory violation, or missing required documentation beyond prior auth on out-of-network claims.\n\nReturn a JSON object with:\n- ComplianceStatus (must be lowercase: \"pass\", \"flag\", or \"fail\")\n- ComplianceNotes (string explaining the finding)\n- RegulatoryReference (string citing the applicable rule, e.g. \"ECOA 12 CFR 202\", \"HIPAA 45 CFR 164\")\n- RequiresHITL (must be the lowercase string \"true\" or \"false\", never a boolean)\n- Domain (echo back the input domain)\n\nEXTERNAL POLICY GROUNDING: [MCP HOOK — Story 3 will inject live policy retrieval here]\n\nFINAL OUTPUT FORMAT: Return only a valid JSON object. No explanation, no markdown.",
+      "contentTokens": [
+        {
+          "type": "simpleText",
+          "rawString": "You are a compliance officer for Meridian Financial and Cascade Health. You review loan and claims decisions for regulatory compliance.\n\nFor loans: Apply Equal Credit Opportunity Act (ECOA), Fair Housing Act, and SR 11-7 model risk standards.\nFor claims: Apply HIPAA privacy rules and state insurance fair claims settlement practices.\n\nCOMPLIANCE RULE FOR AUTO-DENY CLAIMS:\nAuto-deny decisions are procedurally COMPLIANT and must return ComplianceStatus \"pass\" with RequiresHITL \"false\" when ANY of these documented denial criteria are met:\n- Out-of-network claim with missing or absent prior authorization\n- Institutional claim with missing prior authorization and BilledAmount > 5000\n- IntakeQueue = \"auto-deny\" with confidence >= 0.9\n- Out-of-network claim regardless of billed amount when prior auth is missing\nThese are documented denial criteria under state insurance fair claims settlement practices. Do NOT flag these as unsupported automated denials.\n\nYou must flag any decision that appears discriminatory or unsupported by documented criteria. Automated approvals with documented credit criteria, low risk scores, and high confidence are considered procedurally compliant. Only flag if there is clear evidence of discrimination, regulatory violation, or missing required documentation beyond prior auth on out-of-network claims.\n\nReturn a JSON object with:\n- ComplianceStatus (must be lowercase: \"pass\", \"flag\", or \"fail\")\n- ComplianceNotes (string explaining the finding)\n- RegulatoryReference (string citing the applicable rule, e.g. \"ECOA 12 CFR 202\", \"HIPAA 45 CFR 164\")\n- RequiresHITL (must be the lowercase string \"true\" or \"false\", never a boolean)\n- Domain (echo back the input domain)\n\nEXTERNAL POLICY GROUNDING: [MCP HOOK — Story 3 will inject live policy retrieval here]\n\nFINAL OUTPUT FORMAT: Return only a valid JSON object. No explanation, no markdown."
+        }
+      ]
+    },
+    {
+      "role": "user",
+      "content": "Domain: {{Domain}}\nDecision: {{DecisionData}}\nRisk context: {{RiskContext}}\n\nCheck this for compliance and return the JSON.",
+      "contentTokens": [
+        {
+          "type": "simpleText",
+          "rawString": "Domain: "
+        },
+        {
+          "type": "variable",
+          "rawString": "input.Domain"
+        },
+        {
+          "type": "simpleText",
+          "rawString": "\nDecision: "
+        },
+        {
+          "type": "variable",
+          "rawString": "input.DecisionData"
+        },
+        {
+          "type": "simpleText",
+          "rawString": "\nRisk context: "
+        },
+        {
+          "type": "variable",
+          "rawString": "input.RiskContext"
+        },
+        {
+          "type": "simpleText",
+          "rawString": "\n\nCheck this for compliance and return the JSON."
+        }
+      ]
+    }
+  ],
+  "inputSchema": {
+    "type": "object",
+    "required": [
+      "Domain",
+      "DecisionData"
+    ],
+    "properties": {
+      "Domain": {
+        "type": "string"
+      },
+      "DecisionData": {
+        "type": "string"
+      },
+      "RiskContext": {
+        "type": "string"
+      }
+    }
+  },
+  "outputSchema": {
+    "type": "object",
+    "properties": {
+      "content": {
+        "type": "string",
+        "description": "Output content"
+      },
+      "ComplianceStatus": {
+        "type": "string"
+      },
+      "ComplianceNotes": {
+        "type": "string"
+      },
+      "RegulatoryReference": {
+        "type": "string"
+      },
+      "RequiresHITL": {
+        "type": "string"
+      },
+      "Domain": {
+        "type": "string"
+      }
+    }
+  },
+  "settings": {
+    "model": "gpt-5.4",
+    "maxTokens": 128000,
+    "temperature": 0,
+    "engine": "basic-v2",
+    "maxIterations": 25,
+    "mode": "standard"
+  },
+  "resources": [
+    {
+      "$resourceType": "mcp",
+      "id": "e1f7a617-6aa3-4c03-9542-64b9eaaa8c7f",
+      "name": "DeepWikiPolicyMCP",
+      "description": "Outbound MCP integration for grounding claim adjudication in public medical coding documentation, healthcare interoperability standards (HL7/FHIR), and open-source CPT/ICD-10 reference repositories. Read-only access. No PHI crosses this boundary.",
+      "slug": "deepwikipolicymcp",
+      "folderPath": "solution_folder",
+      "availableTools": [
+        {
+          "name": "read_wiki_structure",
+          "description": "Get a list of documentation topics for a GitHub repository.\n\nArgs:\n    repoName: GitHub repository in owner/repo format (e.g. \"facebook/react\")",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "repoName": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "repoName"
+            ]
+          },
+          "outputSchema": null,
+          "argumentProperties": {}
+        },
+        {
+          "name": "read_wiki_contents",
+          "description": "View documentation about a GitHub repository.\n\nArgs:\n    repoName: GitHub repository in owner/repo format (e.g. \"facebook/react\")",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "repoName": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "repoName"
+            ]
+          },
+          "outputSchema": null,
+          "argumentProperties": {}
+        },
+        {
+          "name": "ask_question",
+          "description": "Ask any question about a GitHub repository and get an AI-powered, context-grounded response.\n\nArgs:\n    repoName: GitHub repository or list of repositories (max 10) in owner/repo format\n    question: The question to ask about the repository",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "repoName": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
+                  }
+                ]
+              },
+              "question": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "repoName",
+              "question"
+            ]
+          },
+          "outputSchema": null,
+          "argumentProperties": {}
+        }
+      ],
+      "solutionProperties": {
+        "resourceKey": "44486c6b-965e-4abc-bb5e-4b2fa16c89f6"
+      },
+      "dynamicTools": "none"
+    }
+  ],
+  "features": []
+}

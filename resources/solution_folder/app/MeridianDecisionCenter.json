@@ -1,0 +1,43 @@
+{
+  "docVersion": "1.0.0",
+  "resource": {
+    "name": "MeridianDecisionCenter",
+    "kind": "app",
+    "apiVersion": "apps.uipath.com/v1",
+    "projectKey": "91a13c90-2887-444c-9a63-25d004a36878",
+    "isOverridable": true,
+    "dependencies": [
+      {
+        "name": "MeridianDecisionCenter",
+        "kind": "appVersion"
+      },
+      {
+        "name": "MeridianDecisionCenter",
+        "kind": "process"
+      }
+    ],
+    "runtimeDependencies": [],
+    "files": [],
+    "folders": [
+      {
+        "fullyQualifiedName": "solution_folder"
+      }
+    ],
+    "spec": {
+      "name": "MeridianDecisionCenter",
+      "description": null,
+      "type": "Regular",
+      "version": null,
+      "appSystemName": null,
+      "appVersionRef": {
+        "key": "3e87ea7a-e8ad-4bd0-8981-81603b348dbe"
+      },
+      "codeBehindProcess": {
+        "key": "a4620b24-3899-4d02-a4c6-3081c930a4b0"
+      },
+      "actionSchema": null
+    },
+    "locks": [],
+    "key": "489c8bb3-b96a-47d5-9ad0-87bd0e376bed"
+  }
+}

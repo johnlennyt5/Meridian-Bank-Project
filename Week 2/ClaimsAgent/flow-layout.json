@@ -1,0 +1,23 @@
+{
+  "zoom": 0.76,
+  "agentPosition": {
+    "x": 0,
+    "y": 0
+  },
+  "resourceNodes": [
+    {
+      "id": "agent=>New tool:placeholder-tool-1778444307929",
+      "position": {
+        "x": 256,
+        "y": 384
+      }
+    },
+    {
+      "id": "agent=>DeepWikiPolicyMCP:04755553-3731-41f0-ad82-4cfc3674980e",
+      "position": {
+        "x": 256,
+        "y": 384
+      }
+    }
+  ]
+}

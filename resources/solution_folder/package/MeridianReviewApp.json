@@ -1,0 +1,26 @@
+{
+  "docVersion": "1.0.0",
+  "resource": {
+    "name": "MeridianReviewApp",
+    "kind": "package",
+    "apiVersion": "orchestrator.uipath.com/v1",
+    "projectKey": "6d6e9f57-31ad-4523-9833-80df42b21e7a",
+    "isOverridable": true,
+    "dependencies": [],
+    "runtimeDependencies": [],
+    "files": [],
+    "folders": [
+      {
+        "fullyQualifiedName": "solution_folder"
+      }
+    ],
+    "spec": {
+      "fileName": null,
+      "fileReference": null,
+      "name": "MeridianReviewApp",
+      "description": null
+    },
+    "locks": [],
+    "key": "04a3bea6-7d5c-4dcb-b538-21aa4c3c3fa5"
+  }
+}

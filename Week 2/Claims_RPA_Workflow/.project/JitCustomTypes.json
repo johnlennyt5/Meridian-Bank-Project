@@ -1,0 +1,17 @@
+{
+  "version": "3.0.0.0",
+  "bundleHash": "odPQtoKfPxktgTx05arIsjtRVCNRV6cdwyYxchIX0",
+  "addedAssemblyNames": [],
+  "discardedAssemblyNames": [],
+  "discardedAssemblyReplacements": {},
+  "assembliesJitInfo": {
+    "ExtendedExtractionRe.CqDyy3FDCgN1RpCUUrBEhF3": {
+      "createdAt": "2026-05-09T17:18:16.136939+00:00",
+      "providerName": "CustomEntities",
+      "rootNamespace": "UiPath.IntelligentOCR.StudioWeb.Activities.SWEntities.ExtendedExtractionResultsForDocumentData.CascadeClaimsExtractorCascadeHealthClaimV1.Bundle",
+      "typeNames": [
+        "CascadeClaimsExtractorCascadeHealthClaimV1"
+      ]
+    }
+  }
+}

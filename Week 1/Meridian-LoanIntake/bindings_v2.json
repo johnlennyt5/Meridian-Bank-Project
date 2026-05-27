@@ -1,0 +1,241 @@
+{
+  "version": "2.0",
+  "resources": [
+    {
+      "resource": "EventTrigger",
+      "key": "7bd5ef2d-5e53-49f4-8948-f871f6d7b5c7",
+      "id": "EventTrigger7bd5ef2d-5e53-49f4-8948-f871f6d7b5c7",
+      "value": {
+        "ConnectionId": {
+          "defaultValue": "7bd5ef2d-5e53-49f4-8948-f871f6d7b5c7",
+          "isExpression": false
+        },
+        "EntryPointUniqueId": {
+          "defaultValue": "58177dc9-f4e7-44b9-a31b-5c9af0eb33bf",
+          "isExpression": false
+        }
+      },
+      "metadata": {
+        "UseConnectionService": "true",
+        "Connector": "uipath-google-drive",
+        "ActivityName": "New Loan Application Uploaded",
+        "BindingsVersion": "2.2",
+        "ObjectName": "File",
+        "Operation": "FILE_CREATED",
+        "FilterExpression": "(ParentID == '112JKk_7EZxk0HGyxmGn_2qgJs1jQMSk_') && ((Extension == 'pdf'))"
+      }
+    },
+    {
+      "resource": "Property",
+      "key": "FILE_CREATED",
+      "value": {
+        "ParentDriveID": {
+          "defaultValue": "0APMtVLxjNdIyUk9PVA",
+          "isExpression": false
+        }
+      },
+      "metadata": {
+        "TriggerCreateParameters": "ParentDriveID",
+        "DebugQueryParameters": "ParentDriveID",
+        "BindingsVersion": "2.2",
+        "ObjectName": "File",
+        "ActivityName": "New Loan Application Uploaded",
+        "ParentResourceKey": "EventTrigger.7bd5ef2d-5e53-49f4-8948-f871f6d7b5c7"
+      },
+      "id": "Property_Event_11BtrL"
+    },
+    {
+      "resource": "Connection",
+      "key": "7bd5ef2d-5e53-49f4-8948-f871f6d7b5c7",
+      "id": "Connection7bd5ef2d-5e53-49f4-8948-f871f6d7b5c7",
+      "value": {
+        "ConnectionId": {
+          "defaultValue": "7bd5ef2d-5e53-49f4-8948-f871f6d7b5c7",
+          "isExpression": false,
+          "displayName": "uipath-google-drive connection"
+        }
+      },
+      "metadata": {
+        "ActivityName": "New Loan Application Uploaded",
+        "BindingsVersion": "2.2",
+        "DisplayLabel": "uipath-google-drive connection",
+        "UseConnectionService": "true",
+        "Connector": "uipath-google-drive"
+      }
+    },
+    {
+      "resource": "process",
+      "key": "RPA Workflow",
+      "id": "processRPA Workflow",
+      "value": {
+        "folderPath": {
+          "isExpression": false,
+          "displayName": "Folder path"
+        },
+        "name": {
+          "defaultValue": "RPA Workflow",
+          "isExpression": false,
+          "displayName": "Process name"
+        }
+      },
+      "metadata": {
+        "ActivityName": "Download and extract Loan Details",
+        "BindingsVersion": "2.2",
+        "DisplayLabel": "name",
+        "SolutionsSupport": "true"
+      }
+    },
+    {
+      "resource": "process",
+      "key": "LoanIntakeRouterAgent",
+      "id": "processLoanIntakeRouterAgent",
+      "value": {
+        "folderPath": {
+          "isExpression": false,
+          "displayName": "Folder path"
+        },
+        "name": {
+          "defaultValue": "LoanAgent",
+          "isExpression": false,
+          "displayName": "Process name"
+        }
+      },
+      "metadata": {
+        "ActivityName": "Loan Decision agent",
+        "BindingsVersion": "2.2",
+        "DisplayLabel": "name",
+        "SolutionsSupport": "true",
+        "subType": "Agent"
+      }
+    },
+    {
+      "resource": "app",
+      "key": "SimpleApprovalApp",
+      "id": "appSimpleApprovalApp",
+      "value": {
+        "folderPath": {
+          "isExpression": false,
+          "displayName": "Folder path"
+        },
+        "name": {
+          "defaultValue": "SimpleApprovalApp",
+          "isExpression": false,
+          "displayName": "App name"
+        }
+      },
+      "metadata": {
+        "ActivityName": "Review",
+        "BindingsVersion": "2.2",
+        "DisplayLabel": "name",
+        "SolutionsSupport": "true"
+      }
+    },
+    {
+      "resource": "Connection",
+      "key": "97c48cba-eddc-486a-bd1e-642b2040a2eb",
+      "id": "Connection97c48cba-eddc-486a-bd1e-642b2040a2eb",
+      "value": {
+        "ConnectionId": {
+          "defaultValue": "97c48cba-eddc-486a-bd1e-642b2040a2eb",
+          "isExpression": false,
+          "displayName": "uipath-uipath-dataservice connection"
+        }
+      },
+      "metadata": {
+        "ActivityName": "Log Auto-Approve to Data Fabric",
+        "BindingsVersion": "2.2",
+        "DisplayLabel": "uipath-uipath-dataservice connection",
+        "UseConnectionService": "true",
+        "Connector": "uipath-uipath-dataservice"
+      }
+    },
+    {
+      "resource": "queue",
+      "key": "LoanApplications_AutoApprove",
+      "id": "queueLoanApplications_AutoApprove",
+      "value": {
+        "folderPath": {
+          "isExpression": false,
+          "displayName": "Folder path"
+        },
+        "name": {
+          "defaultValue": "LoanApplications_AutoApprove",
+          "isExpression": false,
+          "displayName": "Queue"
+        }
+      },
+      "metadata": {
+        "ActivityName": "Add to Queue: Auto-Approve",
+        "BindingsVersion": "2.2",
+        "DisplayLabel": "name",
+        "SolutionsSupport": "true"
+      }
+    },
+    {
+      "resource": "queue",
+      "key": "LoanApplications_Reject",
+      "id": "queueLoanApplications_Reject",
+      "value": {
+        "folderPath": {
+          "isExpression": false,
+          "displayName": "Folder path"
+        },
+        "name": {
+          "defaultValue": "LoanApplications_Reject",
+          "isExpression": false,
+          "displayName": "Queue"
+        }
+      },
+      "metadata": {
+        "ActivityName": "Add to Queue: Reject (Auto)",
+        "BindingsVersion": "2.2",
+        "DisplayLabel": "name",
+        "SolutionsSupport": "true"
+      }
+    },
+    {
+      "resource": "queue",
+      "key": "LoanApplications_HighValueReview",
+      "id": "queueLoanApplications_HighValueReview",
+      "value": {
+        "folderPath": {
+          "isExpression": false,
+          "displayName": "Folder path"
+        },
+        "name": {
+          "defaultValue": "LoanApplications_HighValueReview",
+          "isExpression": false,
+          "displayName": "Queue"
+        }
+      },
+      "metadata": {
+        "ActivityName": "Add to Queue: High-Value Review",
+        "BindingsVersion": "2.2",
+        "DisplayLabel": "name",
+        "SolutionsSupport": "true"
+      }
+    },
+    {
+      "resource": "queue",
+      "key": "LoanApplications_ManualReview",
+      "id": "queueLoanApplications_ManualReview",
+      "value": {
+        "folderPath": {
+          "isExpression": false,
+          "displayName": "Folder path"
+        },
+        "name": {
+          "defaultValue": "LoanApplications_ManualReview",
+          "isExpression": false,
+          "displayName": "Queue"
+        }
+      },
+      "metadata": {
+        "ActivityName": "Add to Queue: Manual Review",
+        "BindingsVersion": "2.2",
+        "DisplayLabel": "name",
+        "SolutionsSupport": "true"
+      }
+    }
+  ]
+}

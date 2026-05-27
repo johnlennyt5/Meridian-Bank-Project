@@ -1,0 +1,44 @@
+{
+  "docVersion": "1.0.0",
+  "resource": {
+    "name": "ClaimsApprovalApp",
+    "kind": "app",
+    "type": "workflow Action",
+    "apiVersion": "apps.uipath.com/v1",
+    "projectKey": "deec9ca5-0b13-46c1-923b-e14034c40de8",
+    "isOverridable": true,
+    "dependencies": [
+      {
+        "name": "ClaimsApprovalApp",
+        "kind": "appVersion"
+      },
+      {
+        "name": "ClaimsApprovalApp",
+        "kind": "process"
+      }
+    ],
+    "runtimeDependencies": [],
+    "files": [],
+    "folders": [
+      {
+        "fullyQualifiedName": "solution_folder"
+      }
+    ],
+    "spec": {
+      "name": "ClaimsApprovalApp",
+      "description": null,
+      "type": "workflow Action",
+      "version": null,
+      "appSystemName": null,
+      "appVersionRef": {
+        "key": "7179aa6d-7e21-4ffe-bf8e-09b9938dc761"
+      },
+      "codeBehindProcess": {
+        "key": "c7c2a12b-18d3-4836-889f-d24963b9b476"
+      },
+      "actionSchema": null
+    },
+    "locks": [],
+    "key": "2bdb3ead-1654-4939-ae96-7a9abf52b25d"
+  }
+}

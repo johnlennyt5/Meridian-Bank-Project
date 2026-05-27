@@ -1,0 +1,831 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:uipath="http://uipath.org/schema/bpmn" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="x-uipath-initial-diagram" targetNamespace="http://www.omg.org/spec/BPMN/20100524/MODEL" exporter="UiPath Studio Web (https://uipath.com)" exporterVersion="078f124e">
+  <bpmn:process id="Process_Claims" name="Process">
+    <bpmn:extensionElements>
+      <uipath:variables version="v1">
+        <uipath:inputOutput id="cl_fileId" name="FileId" type="string" elementId="Process_Claims" default="=vars.response.ID" custom="true" />
+        <uipath:inputOutput id="cl_fileUrl" name="FileURL" type="string" elementId="Process_Claims" default="=vars.response.URL" custom="true" />
+        <uipath:inputOutput id="cl_fileName" name="FileName" type="string" elementId="Process_Claims" default="=vars.response.FullName" custom="true" />
+        <uipath:inputOutput id="cl_rpa_error" name="Error" type="jsonSchema" elementId="Activity_ExtractClaim"><![CDATA[{"type":"object","properties":{"code":{"type":"string"},"message":{"type":"string"},"detail":{"type":"string"},"category":{"type":"string"},"status":{"type":"number"},"element":{"type":"string"}}}]]></uipath:inputOutput>
+        <uipath:inputOutput id="cl_claimId" name="ClaimID" type="string" elementId="Activity_ExtractClaim" />
+        <uipath:inputOutput id="cl_serviceDate" name="ServiceDate" type="string" elementId="Activity_ExtractClaim" />
+        <uipath:inputOutput id="cl_memberId" name="MemberID" type="string" elementId="Activity_ExtractClaim" />
+        <uipath:inputOutput id="cl_memberDob" name="MemberDOB" type="string" elementId="Activity_ExtractClaim" />
+        <uipath:inputOutput id="cl_memberSex" name="MemberSex" type="string" elementId="Activity_ExtractClaim" />
+        <uipath:inputOutput id="cl_networkStatus" name="NetworkStatus" type="string" elementId="Activity_ExtractClaim" />
+        <uipath:inputOutput id="cl_providerName" name="ProviderName" type="string" elementId="Activity_ExtractClaim" />
+        <uipath:inputOutput id="cl_npi" name="RenderingProviderNPI" type="string" elementId="Activity_ExtractClaim" />
+        <uipath:inputOutput id="cl_claimType" name="ClaimType" type="string" elementId="Activity_ExtractClaim" />
+        <uipath:inputOutput id="cl_pos" name="PlaceOfService" type="string" elementId="Activity_ExtractClaim" />
+        <uipath:inputOutput id="cl_cpt" name="CPTCode" type="string" elementId="Activity_ExtractClaim" />
+        <uipath:inputOutput id="cl_dx" name="DiagnosisCode" type="string" elementId="Activity_ExtractClaim" />
+        <uipath:inputOutput id="cl_billed" name="BilledAmount" type="number" elementId="Activity_ExtractClaim" />
+        <uipath:inputOutput id="cl_priorAuth" name="PriorAuthNumber" type="string" elementId="Activity_ExtractClaim" />
+        <uipath:inputOutput id="cl_move_autodeny_err" name="Error" type="jsonSchema" elementId="Activity_AutoDeny"><![CDATA[{"type":"object","properties":{"code":{"type":"string"},"message":{"type":"string"},"detail":{"type":"string"},"category":{"type":"string"},"status":{"type":"number"},"element":{"type":"string"}}}]]></uipath:inputOutput>
+        <uipath:inputOutput id="cl_move_autodeny_resp" name="response" type="jsonSchema" elementId="Activity_AutoDeny"><![CDATA[{"$schema":"http://json-schema.org/draft-07/schema#","type":"object","properties":{"kind":{"type":"string"},"name":{"type":"string"},"id":{"type":"string"},"mimeType":{"type":"string"}},"definitions":{}}]]></uipath:inputOutput>
+        <uipath:inputOutput id="cl_move_siu_err" name="Error" type="jsonSchema" elementId="Activity_SIUReferral"><![CDATA[{"type":"object","properties":{"code":{"type":"string"},"message":{"type":"string"},"detail":{"type":"string"},"category":{"type":"string"},"status":{"type":"number"},"element":{"type":"string"}}}]]></uipath:inputOutput>
+        <uipath:inputOutput id="cl_move_siu_resp" name="response" type="jsonSchema" elementId="Activity_SIUReferral"><![CDATA[{"$schema":"http://json-schema.org/draft-07/schema#","type":"object","properties":{"kind":{"type":"string"},"name":{"type":"string"},"id":{"type":"string"},"mimeType":{"type":"string"}},"definitions":{}}]]></uipath:inputOutput>
+        <uipath:inputOutput id="cl_move_manualpaid_err" name="Error" type="jsonSchema" elementId="Activity_ManualPaid"><![CDATA[{"type":"object","properties":{"code":{"type":"string"},"message":{"type":"string"},"detail":{"type":"string"},"category":{"type":"string"},"status":{"type":"number"},"element":{"type":"string"}}}]]></uipath:inputOutput>
+        <uipath:inputOutput id="cl_move_manualpaid_resp" name="response" type="jsonSchema" elementId="Activity_ManualPaid"><![CDATA[{"$schema":"http://json-schema.org/draft-07/schema#","type":"object","properties":{"kind":{"type":"string"},"name":{"type":"string"},"id":{"type":"string"},"mimeType":{"type":"string"}},"definitions":{}}]]></uipath:inputOutput>
+        <uipath:inputOutput id="cl_move_manualdeny_err" name="Error" type="jsonSchema" elementId="Activity_ManualDeny"><![CDATA[{"type":"object","properties":{"code":{"type":"string"},"message":{"type":"string"},"detail":{"type":"string"},"category":{"type":"string"},"status":{"type":"number"},"element":{"type":"string"}}}]]></uipath:inputOutput>
+        <uipath:inputOutput id="cl_move_manualdeny_resp" name="response" type="jsonSchema" elementId="Activity_ManualDeny"><![CDATA[{"$schema":"http://json-schema.org/draft-07/schema#","type":"object","properties":{"kind":{"type":"string"},"name":{"type":"string"},"id":{"type":"string"},"mimeType":{"type":"string"}},"definitions":{}}]]></uipath:inputOutput>
+        <uipath:inputOutput id="cl_q_autopay_err" name="Error" type="jsonSchema" elementId="Activity_Q_AutoPay"><![CDATA[{"type":"object","properties":{"code":{"type":"string"},"message":{"type":"string"},"detail":{"type":"string"},"category":{"type":"string"},"status":{"type":"number"},"element":{"type":"string"},"response":{"type":"string"}}}]]></uipath:inputOutput>
+        <uipath:inputOutput id="response2" name="response" type="jsonSchema" elementId="Activity_Q_AutoPay"><![CDATA[{"type":"object","properties":{"Id":{"type":"integer"},"QueueDefinitionId":{"type":"integer"},"Status":{"type":"string"},"Reference":{"type":"string"},"Priority":{"type":"string"},"DeferDate":{"type":"string"},"DueDate":{"type":"string"},"CreationTime":{"type":"string"},"Progress":{"type":"string"},"SpecificContent":{"type":"object"},"Output":{"type":"object"}}}]]></uipath:inputOutput>
+        <uipath:inputOutput id="cl_q_autodeny_err" name="Error" type="jsonSchema" elementId="Activity_Q_AutoDeny"><![CDATA[{"type":"object","properties":{"code":{"type":"string"},"message":{"type":"string"},"detail":{"type":"string"},"category":{"type":"string"},"status":{"type":"number"},"element":{"type":"string"},"response":{"type":"string"}}}]]></uipath:inputOutput>
+        <uipath:inputOutput id="response3" name="response" type="jsonSchema" elementId="Activity_Q_AutoDeny"><![CDATA[{"type":"object","properties":{"Id":{"type":"integer"},"QueueDefinitionId":{"type":"integer"},"Status":{"type":"string"},"Reference":{"type":"string"},"Priority":{"type":"string"},"DeferDate":{"type":"string"},"DueDate":{"type":"string"},"CreationTime":{"type":"string"},"Progress":{"type":"string"},"SpecificContent":{"type":"object"},"Output":{"type":"object"}}}]]></uipath:inputOutput>
+        <uipath:inputOutput id="cl_q_siu_err" name="Error" type="jsonSchema" elementId="Activity_Q_SIUReferral"><![CDATA[{"type":"object","properties":{"code":{"type":"string"},"message":{"type":"string"},"detail":{"type":"string"},"category":{"type":"string"},"status":{"type":"number"},"element":{"type":"string"},"response":{"type":"string"}}}]]></uipath:inputOutput>
+        <uipath:inputOutput id="response4" name="response" type="jsonSchema" elementId="Activity_Q_SIUReferral"><![CDATA[{"type":"object","properties":{"Id":{"type":"integer"},"QueueDefinitionId":{"type":"integer"},"Status":{"type":"string"},"Reference":{"type":"string"},"Priority":{"type":"string"},"DeferDate":{"type":"string"},"DueDate":{"type":"string"},"CreationTime":{"type":"string"},"Progress":{"type":"string"},"SpecificContent":{"type":"object"},"Output":{"type":"object"}}}]]></uipath:inputOutput>
+        <uipath:inputOutput id="cl_q_manualpaid_err" name="Error" type="jsonSchema" elementId="Activity_Q_ManualPaid"><![CDATA[{"type":"object","properties":{"code":{"type":"string"},"message":{"type":"string"},"detail":{"type":"string"},"category":{"type":"string"},"status":{"type":"number"},"element":{"type":"string"},"response":{"type":"string"}}}]]></uipath:inputOutput>
+        <uipath:inputOutput id="response5" name="response" type="jsonSchema" elementId="Activity_Q_ManualPaid"><![CDATA[{"type":"object","properties":{"Id":{"type":"integer"},"QueueDefinitionId":{"type":"integer"},"Status":{"type":"string"},"Reference":{"type":"string"},"Priority":{"type":"string"},"DeferDate":{"type":"string"},"DueDate":{"type":"string"},"CreationTime":{"type":"string"},"Progress":{"type":"string"},"SpecificContent":{"type":"object"},"Output":{"type":"object"}}}]]></uipath:inputOutput>
+        <uipath:inputOutput id="cl_q_manualdeny_err" name="Error" type="jsonSchema" elementId="Activity_Q_ManualDeny"><![CDATA[{"type":"object","properties":{"code":{"type":"string"},"message":{"type":"string"},"detail":{"type":"string"},"category":{"type":"string"},"status":{"type":"number"},"element":{"type":"string"},"response":{"type":"string"}}}]]></uipath:inputOutput>
+        <uipath:inputOutput id="cl_df_autodeny_err" name="Error" type="jsonSchema" elementId="Activity_DF_AutoDeny"><![CDATA[{"type":"object","properties":{"code":{"type":"string"},"message":{"type":"string"},"detail":{"type":"string"},"category":{"type":"string"},"status":{"type":"number"},"element":{"type":"string"}}}]]></uipath:inputOutput>
+        <uipath:inputOutput id="cl_df_autodeny_id" name="Id" type="string" elementId="Activity_DF_AutoDeny" />
+        <uipath:inputOutput id="createdById" name="CreatedBy.Id" type="string" elementId="Activity_DF_AutoDeny" />
+        <uipath:inputOutput id="updatedById" name="UpdatedBy.Id" type="string" elementId="Activity_DF_AutoDeny" />
+        <uipath:inputOutput id="response6" name="response" type="jsonSchema" elementId="Activity_DF_AutoDeny"><![CDATA[{"$schema":"http://json-schema.org/draft-07/schema#","type":"object","properties":{"UpdatedBy":{"title":"Updated by","$ref":"#/definitions/UpdatedBy"},"NetworkStatus":{"title":"Network status","type":"string"},"CreatedBy":{"title":"Created by","$ref":"#/definitions/CreatedBy"},"ClaimType":{"title":"Claim type","type":"string"},"CPTCode":{"title":"Cptcode","type":"string"},"ServiceDate":{"title":"Service date","type":"string"},"AgentReason":{"title":"Agent reason","type":"string"},"PlaceOfService":{"title":"Place of service","type":"string"},"AgentConfidence":{"title":"Agent confidence","type":"number"},"ClaimID":{"title":"Claim ID","type":"string"},"CurrentStatus":{"title":"Current status","type":"string"},"BilledAmount":{"title":"Billed amount","type":"number"},"CreateTime":{"title":"Create time","type":"string"},"DiagnosisCode":{"title":"Diagnosis code","type":"string"},"MemberDOB":{"title":"Member dob","type":"string"},"PriorAuthNumber":{"title":"Prior auth number","type":"string"},"MemberID":{"title":"Member ID","type":"string"},"ProviderName":{"title":"Provider name","type":"string"},"UpdateTime":{"title":"Update time","type":"string"},"RenderingProviderNPI":{"title":"Rendering provider npi","type":"string"},"Id":{"title":"Id","type":"string"},"AgentQueue":{"title":"Agent queue","type":"string"},"MemberSex":{"title":"Member sex","type":"string"}},"definitions":{"UpdatedBy":{"type":"object","properties":{"UpdateTime":{"title":"Updated by update time","type":"string"},"Name":{"title":"Updated by name","type":"string"},"Id":{"title":"Updated by ID","type":"string"},"CreateTime":{"title":"Updated by create time","type":"string"},"IsActive":{"title":"Updated by is active","type":"boolean"},"Type":{"title":"Updated by type","type":"integer"},"Email":{"title":"Updated by email","type":"string"}}},"CreatedBy":{"type":"object","properties":{"Type":{"title":"Created by type","type":"integer"},"UpdateTime":{"title":"Created by update time","type":"string"},"Id":{"title":"Created by ID","type":"string"},"Name":{"title":"Created by name","type":"string"},"Email":{"title":"Created by email","type":"string"},"CreateTime":{"title":"Created by create time","type":"string"},"IsActive":{"title":"Created by is active","type":"boolean"}}}}}]]></uipath:inputOutput>
+        <uipath:inputOutput id="cl_df_siu_err" name="Error" type="jsonSchema" elementId="Activity_DF_SIUReferral"><![CDATA[{"type":"object","properties":{"code":{"type":"string"},"message":{"type":"string"},"detail":{"type":"string"},"category":{"type":"string"},"status":{"type":"number"},"element":{"type":"string"}}}]]></uipath:inputOutput>
+        <uipath:inputOutput id="cl_df_siu_id" name="Id" type="string" elementId="Activity_DF_SIUReferral" />
+        <uipath:inputOutput id="createdById3" name="CreatedBy.Id" type="string" elementId="Activity_DF_SIUReferral" />
+        <uipath:inputOutput id="updatedById3" name="UpdatedBy.Id" type="string" elementId="Activity_DF_SIUReferral" />
+        <uipath:inputOutput id="response8" name="response" type="jsonSchema" elementId="Activity_DF_SIUReferral"><![CDATA[{"$schema":"http://json-schema.org/draft-07/schema#","type":"object","properties":{"UpdatedBy":{"title":"Updated by","$ref":"#/definitions/UpdatedBy"},"NetworkStatus":{"title":"Network status","type":"string"},"CreatedBy":{"title":"Created by","$ref":"#/definitions/CreatedBy"},"ClaimType":{"title":"Claim type","type":"string"},"CPTCode":{"title":"Cptcode","type":"string"},"ServiceDate":{"title":"Service date","type":"string"},"AgentReason":{"title":"Agent reason","type":"string"},"PlaceOfService":{"title":"Place of service","type":"string"},"AgentConfidence":{"title":"Agent confidence","type":"number"},"ClaimID":{"title":"Claim ID","type":"string"},"CurrentStatus":{"title":"Current status","type":"string"},"BilledAmount":{"title":"Billed amount","type":"number"},"CreateTime":{"title":"Create time","type":"string"},"DiagnosisCode":{"title":"Diagnosis code","type":"string"},"MemberDOB":{"title":"Member dob","type":"string"},"PriorAuthNumber":{"title":"Prior auth number","type":"string"},"MemberID":{"title":"Member ID","type":"string"},"ProviderName":{"title":"Provider name","type":"string"},"UpdateTime":{"title":"Update time","type":"string"},"RenderingProviderNPI":{"title":"Rendering provider npi","type":"string"},"Id":{"title":"Id","type":"string"},"AgentQueue":{"title":"Agent queue","type":"string"},"MemberSex":{"title":"Member sex","type":"string"}},"definitions":{"UpdatedBy":{"type":"object","properties":{"UpdateTime":{"title":"Updated by update time","type":"string"},"Name":{"title":"Updated by name","type":"string"},"Id":{"title":"Updated by ID","type":"string"},"CreateTime":{"title":"Updated by create time","type":"string"},"IsActive":{"title":"Updated by is active","type":"boolean"},"Type":{"title":"Updated by type","type":"integer"},"Email":{"title":"Updated by email","type":"string"}}},"CreatedBy":{"type":"object","properties":{"Type":{"title":"Created by type","type":"integer"},"UpdateTime":{"title":"Created by update time","type":"string"},"Id":{"title":"Created by ID","type":"string"},"Name":{"title":"Created by name","type":"string"},"Email":{"title":"Created by email","type":"string"},"CreateTime":{"title":"Created by create time","type":"string"},"IsActive":{"title":"Created by is active","type":"boolean"}}}}}]]></uipath:inputOutput>
+        <uipath:inputOutput id="cl_df_autopay_err" name="Error" type="jsonSchema" elementId="Activity_DF_AutoPay"><![CDATA[{"type":"object","properties":{"code":{"type":"string"},"message":{"type":"string"},"detail":{"type":"string"},"category":{"type":"string"},"status":{"type":"number"},"element":{"type":"string"}}}]]></uipath:inputOutput>
+        <uipath:inputOutput id="cl_df_autopay_id" name="Id" type="string" elementId="Activity_DF_AutoPay" />
+        <uipath:inputOutput id="createdById2" name="CreatedBy.Id" type="string" elementId="Activity_DF_AutoPay" />
+        <uipath:inputOutput id="updatedById2" name="UpdatedBy.Id" type="string" elementId="Activity_DF_AutoPay" />
+        <uipath:inputOutput id="response7" name="response" type="jsonSchema" elementId="Activity_DF_AutoPay"><![CDATA[{"$schema":"http://json-schema.org/draft-07/schema#","type":"object","properties":{"UpdatedBy":{"title":"Updated by","$ref":"#/definitions/UpdatedBy"},"NetworkStatus":{"title":"Network status","type":"string"},"CreatedBy":{"title":"Created by","$ref":"#/definitions/CreatedBy"},"ClaimType":{"title":"Claim type","type":"string"},"CPTCode":{"title":"Cptcode","type":"string"},"ServiceDate":{"title":"Service date","type":"string"},"AgentReason":{"title":"Agent reason","type":"string"},"PlaceOfService":{"title":"Place of service","type":"string"},"AgentConfidence":{"title":"Agent confidence","type":"number"},"ClaimID":{"title":"Claim ID","type":"string"},"CurrentStatus":{"title":"Current status","type":"string"},"BilledAmount":{"title":"Billed amount","type":"number"},"CreateTime":{"title":"Create time","type":"string"},"DiagnosisCode":{"title":"Diagnosis code","type":"string"},"MemberDOB":{"title":"Member dob","type":"string"},"PriorAuthNumber":{"title":"Prior auth number","type":"string"},"MemberID":{"title":"Member ID","type":"string"},"ProviderName":{"title":"Provider name","type":"string"},"UpdateTime":{"title":"Update time","type":"string"},"RenderingProviderNPI":{"title":"Rendering provider npi","type":"string"},"Id":{"title":"Id","type":"string"},"AgentQueue":{"title":"Agent queue","type":"string"},"MemberSex":{"title":"Member sex","type":"string"}},"definitions":{"UpdatedBy":{"type":"object","properties":{"UpdateTime":{"title":"Updated by update time","type":"string"},"Name":{"title":"Updated by name","type":"string"},"Id":{"title":"Updated by ID","type":"string"},"CreateTime":{"title":"Updated by create time","type":"string"},"IsActive":{"title":"Updated by is active","type":"boolean"},"Type":{"title":"Updated by type","type":"integer"},"Email":{"title":"Updated by email","type":"string"}}},"CreatedBy":{"type":"object","properties":{"Type":{"title":"Created by type","type":"integer"},"UpdateTime":{"title":"Created by update time","type":"string"},"Id":{"title":"Created by ID","type":"string"},"Name":{"title":"Created by name","type":"string"},"Email":{"title":"Created by email","type":"string"},"CreateTime":{"title":"Created by create time","type":"string"},"IsActive":{"title":"Created by is active","type":"boolean"}}}}}]]></uipath:inputOutput>
+        <uipath:inputOutput id="cl_df_manualpaid_err" name="Error" type="jsonSchema" elementId="Activity_DF_ManualPaid"><![CDATA[{"type":"object","properties":{"code":{"type":"string"},"message":{"type":"string"},"detail":{"type":"string"},"category":{"type":"string"},"status":{"type":"number"},"element":{"type":"string"}}}]]></uipath:inputOutput>
+        <uipath:inputOutput id="cl_df_manualpaid_id" name="Id" type="string" elementId="Activity_DF_ManualPaid" />
+        <uipath:inputOutput id="createdById4" name="CreatedBy.Id" type="string" elementId="Activity_DF_ManualPaid" />
+        <uipath:inputOutput id="updatedById4" name="UpdatedBy.Id" type="string" elementId="Activity_DF_ManualPaid" />
+        <uipath:inputOutput id="response9" name="response" type="jsonSchema" elementId="Activity_DF_ManualPaid"><![CDATA[{"$schema":"http://json-schema.org/draft-07/schema#","type":"object","properties":{"UpdatedBy":{"title":"Updated by","$ref":"#/definitions/UpdatedBy"},"NetworkStatus":{"title":"Network status","type":"string"},"CreatedBy":{"title":"Created by","$ref":"#/definitions/CreatedBy"},"ClaimType":{"title":"Claim type","type":"string"},"CPTCode":{"title":"Cptcode","type":"string"},"ServiceDate":{"title":"Service date","type":"string"},"AgentReason":{"title":"Agent reason","type":"string"},"PlaceOfService":{"title":"Place of service","type":"string"},"AgentConfidence":{"title":"Agent confidence","type":"number"},"ClaimID":{"title":"Claim ID","type":"string"},"CurrentStatus":{"title":"Current status","type":"string"},"BilledAmount":{"title":"Billed amount","type":"number"},"CreateTime":{"title":"Create time","type":"string"},"DiagnosisCode":{"title":"Diagnosis code","type":"string"},"MemberDOB":{"title":"Member dob","type":"string"},"PriorAuthNumber":{"title":"Prior auth number","type":"string"},"MemberID":{"title":"Member ID","type":"string"},"ProviderName":{"title":"Provider name","type":"string"},"UpdateTime":{"title":"Update time","type":"string"},"RenderingProviderNPI":{"title":"Rendering provider npi","type":"string"},"Id":{"title":"Id","type":"string"},"AgentQueue":{"title":"Agent queue","type":"string"},"MemberSex":{"title":"Member sex","type":"string"}},"definitions":{"UpdatedBy":{"type":"object","properties":{"UpdateTime":{"title":"Updated by update time","type":"string"},"Name":{"title":"Updated by name","type":"string"},"Id":{"title":"Updated by ID","type":"string"},"CreateTime":{"title":"Updated by create time","type":"string"},"IsActive":{"title":"Updated by is active","type":"boolean"},"Type":{"title":"Updated by type","type":"integer"},"Email":{"title":"Updated by email","type":"string"}}},"CreatedBy":{"type":"object","properties":{"Type":{"title":"Created by type","type":"integer"},"UpdateTime":{"title":"Created by update time","type":"string"},"Id":{"title":"Created by ID","type":"string"},"Name":{"title":"Created by name","type":"string"},"Email":{"title":"Created by email","type":"string"},"CreateTime":{"title":"Created by create time","type":"string"},"IsActive":{"title":"Created by is active","type":"boolean"}}}}}]]></uipath:inputOutput>
+        <uipath:inputOutput id="cl_df_manualdeny_err" name="Error" type="jsonSchema" elementId="Activity_DF_ManualDeny"><![CDATA[{"type":"object","properties":{"code":{"type":"string"},"message":{"type":"string"},"detail":{"type":"string"},"category":{"type":"string"},"status":{"type":"number"},"element":{"type":"string"}}}]]></uipath:inputOutput>
+        <uipath:inputOutput id="cl_df_manualdeny_id" name="Id" type="string" elementId="Activity_DF_ManualDeny" />
+        <uipath:inputOutput id="createdById5" name="CreatedBy.Id" type="string" elementId="Activity_DF_ManualDeny" />
+        <uipath:inputOutput id="updatedById5" name="UpdatedBy.Id" type="string" elementId="Activity_DF_ManualDeny" />
+        <uipath:inputOutput id="response10" name="response" type="jsonSchema" elementId="Activity_DF_ManualDeny"><![CDATA[{"$schema":"http://json-schema.org/draft-07/schema#","type":"object","properties":{"UpdatedBy":{"title":"Updated by","$ref":"#/definitions/UpdatedBy"},"NetworkStatus":{"title":"Network status","type":"string"},"CreatedBy":{"title":"Created by","$ref":"#/definitions/CreatedBy"},"ClaimType":{"title":"Claim type","type":"string"},"CPTCode":{"title":"Cptcode","type":"string"},"ServiceDate":{"title":"Service date","type":"string"},"AgentReason":{"title":"Agent reason","type":"string"},"PlaceOfService":{"title":"Place of service","type":"string"},"AgentConfidence":{"title":"Agent confidence","type":"number"},"ClaimID":{"title":"Claim ID","type":"string"},"CurrentStatus":{"title":"Current status","type":"string"},"BilledAmount":{"title":"Billed amount","type":"number"},"CreateTime":{"title":"Create time","type":"string"},"DiagnosisCode":{"title":"Diagnosis code","type":"string"},"MemberDOB":{"title":"Member dob","type":"string"},"PriorAuthNumber":{"title":"Prior auth number","type":"string"},"MemberID":{"title":"Member ID","type":"string"},"ProviderName":{"title":"Provider name","type":"string"},"UpdateTime":{"title":"Update time","type":"string"},"RenderingProviderNPI":{"title":"Rendering provider npi","type":"string"},"Id":{"title":"Id","type":"string"},"AgentQueue":{"title":"Agent queue","type":"string"},"MemberSex":{"title":"Member sex","type":"string"}},"definitions":{"UpdatedBy":{"type":"object","properties":{"UpdateTime":{"title":"Updated by update time","type":"string"},"Name":{"title":"Updated by name","type":"string"},"Id":{"title":"Updated by ID","type":"string"},"CreateTime":{"title":"Updated by create time","type":"string"},"IsActive":{"title":"Updated by is active","type":"boolean"},"Type":{"title":"Updated by type","type":"integer"},"Email":{"title":"Updated by email","type":"string"}}},"CreatedBy":{"type":"object","properties":{"Type":{"title":"Created by type","type":"integer"},"UpdateTime":{"title":"Created by update time","type":"string"},"Id":{"title":"Created by ID","type":"string"},"Name":{"title":"Created by name","type":"string"},"Email":{"title":"Created by email","type":"string"},"CreateTime":{"title":"Created by create time","type":"string"},"IsActive":{"title":"Created by is active","type":"boolean"}}}}}]]></uipath:inputOutput>
+        <uipath:inputOutput id="cl_move_autopay_err" name="Error" type="jsonSchema" elementId="Activity_AutoPay"><![CDATA[{"type":"object","properties":{"code":{"type":"string"},"message":{"type":"string"},"detail":{"type":"string"},"category":{"type":"string"},"status":{"type":"number"},"element":{"type":"string"}}}]]></uipath:inputOutput>
+        <uipath:inputOutput id="cl_move_autopay_resp" name="response" type="jsonSchema" elementId="Activity_AutoPay"><![CDATA[{"$schema":"http://json-schema.org/draft-07/schema#","type":"object","properties":{"kind":{"title":"Resource type identifier","type":"string","description":"Indicates the type of resource being referenced."},"name":{"title":"New name","type":"string","description":"The name given to the moved file or folder. If left blank, the moved file or folder will retain the original name"},"id":{"title":"Unique identifier","type":"string","description":"A unique identifier for the file or folder."},"mimeType":{"title":"Mime type","type":"string","description":"Specifies the MIME type of the file or folder."}},"definitions":{}}]]></uipath:inputOutput>
+        <uipath:inputOutput id="cl_agent_error" name="Error" type="jsonSchema" elementId="Activity_ClaimsAgent"><![CDATA[{"type":"object","properties":{"code":{"type":"string"},"message":{"type":"string"},"detail":{"type":"string"},"category":{"type":"string"},"status":{"type":"number"},"element":{"type":"string"}}}]]></uipath:inputOutput>
+        <uipath:inputOutput id="confidence" name="Confidence" type="number" elementId="Activity_ClaimsAgent" />
+        <uipath:inputOutput id="reason" name="Reason" type="string" elementId="Activity_ClaimsAgent" />
+        <uipath:inputOutput id="queue" name="Queue" type="string" elementId="Activity_ClaimsAgent" />
+        <uipath:inputOutput id="cl_hitl_error" name="Error" type="jsonSchema" elementId="Activity_HITL"><![CDATA[{"type":"object","properties":{"code":{"type":"string"},"message":{"type":"string"},"detail":{"type":"string"},"category":{"type":"string"},"status":{"type":"number"},"element":{"type":"string"}}}]]></uipath:inputOutput>
+        <uipath:inputOutput id="cl_hitl_comment" name="Comment" type="string" elementId="Activity_HITL" />
+        <uipath:inputOutput id="cl_hitl_action" name="Action" type="string" elementId="Activity_HITL" />
+        <uipath:inputOutput id="hitlTask" name="hitlTask" type="jsonSchema" elementId="Activity_HITL"><![CDATA[{"type":"object","displayName":"All Task Properties","properties":{"Id":{"type":"integer","description":"Task identifier"},"Key":{"type":"string","description":"Unique task identifier (UUID)"},"Title":{"type":"string","description":"Task title"},"Status":{"type":"string","description":"Task status: Unassigned, Pending, or Completed"},"Action":{"type":"string","description":"Action taken on the task"},"ActionLabel":{"type":"string","description":"Action display label"},"Priority":{"type":"string","description":"Task priority: Low, Medium, High, or Critical"},"Type":{"type":"string","description":"Task type (e.g. FormTask, AppTask, QuickFormTask)"},"Data":{"type":"object","description":"Task form field values"},"CompletedByUser":{"type":"object","description":"User who completed the task","properties":{"Id":{"type":"integer"},"Name":{"type":"string"},"Surname":{"type":"string"},"UserName":{"type":"string"},"EmailAddress":{"type":"string"},"DisplayName":{"type":"string"},"Type":{"type":"string","description":"User, Robot, DirectoryUser, DirectoryGroup, DirectoryRobot, or DirectoryExternalApplication"},"AuthenticationSource":{"type":"string"}}},"AssignedToUser":{"type":"object","description":"User currently assigned to the task","properties":{"Id":{"type":"integer"},"Name":{"type":"string"},"Surname":{"type":"string"},"UserName":{"type":"string"},"EmailAddress":{"type":"string"},"DisplayName":{"type":"string"},"Type":{"type":"string","description":"User, Robot, DirectoryUser, DirectoryGroup, DirectoryRobot, or DirectoryExternalApplication"},"AuthenticationSource":{"type":"string"}}},"AssignedToUserId":{"type":"integer","description":"ID of the assigned user"},"TaskAssignmentCriteria":{"type":"string","description":"Assignment criteria: SingleUser, Workload, AllUsers, RoundRobin, or Hierarchy"},"TaskAssignees":{"type":"array","description":"List of users assigned to the task","items":{"type":"object","properties":{"Id":{"type":"integer"},"Name":{"type":"string"},"Surname":{"type":"string"},"UserName":{"type":"string"},"EmailAddress":{"type":"string"},"DisplayName":{"type":"string"},"Type":{"type":"string","description":"User, Robot, DirectoryUser, DirectoryGroup, DirectoryRobot, or DirectoryExternalApplication"},"AuthenticationSource":{"type":"string"}}}},"CompletionTime":{"type":"string","description":"Task completion timestamp"},"CreationTime":{"type":"string","description":"Task creation timestamp"},"LastModificationTime":{"type":"string","description":"Last modification timestamp"},"LastAssignedTime":{"type":"string","description":"Last assignment timestamp"},"OrganizationUnitId":{"type":"integer","description":"Folder/organization unit ID"},"OrganizationUnitFullyQualifiedName":{"type":"string","description":"Fully qualified folder name"},"ParentOperationId":{"type":"string","description":"Operation ID that created this task"},"CreatorJobKey":{"type":"string","description":"Key of the job that created this task (UUID)"},"ExternalTag":{"type":"string","description":"External system identifier"},"ProcessingTime":{"type":"integer","description":"Time spent in assigned state"},"WaitJobState":{"type":"string","description":"State of the waiting job"},"WaitJobKey":{"type":"string","description":"Key of the waiting job (UUID)"},"TaskSchemaKey":{"type":"string","description":"Schema key for QuickFormTask (UUID)"},"IsDeleted":{"type":"boolean"},"IsCurrentUserInAllUserAssignedGroup":{"type":"boolean"},"CreatorUserId":{"type":"integer","description":"ID of the user who created the task"},"LastModifierUserId":{"type":"integer","description":"ID of the last user to modify the task"},"DeleterUserId":{"type":"integer"},"DeletionTime":{"type":"string"},"Tags":{"type":"array","description":"Tags associated to the task","items":{"type":"object","properties":{"Name":{"type":"string"},"DisplayName":{"type":"string"},"Value":{"type":"string"},"DisplayValue":{"type":"string"}}}},"TaskDefinitionPropertiesId":{"type":"integer","description":"Task definition properties ID"},"AppTasksMetadata":{"type":"object","description":"App task metadata","properties":{"Id":{"type":"integer"},"AppId":{"type":"string","description":"Associated App ID"},"AppVersion":{"type":"integer","description":"Associated App version"},"AppProcessKey":{"type":"string","description":"App process key (UUID)"},"FolderKey":{"type":"string","description":"Folder key (UUID)"},"Runtime":{"type":"string","description":"Serverless or Unattended"},"AppType":{"type":"string","description":"Custom or Dynamic"},"CreationTime":{"type":"string"},"CreatorUserId":{"type":"integer"},"CreatorUserKey":{"type":"string","description":"Creator user key (UUID)"}}},"TaskSlaDetails":{"type":"array","description":"Task SLA details","items":{"type":"object","properties":{"ExpiryTime":{"type":"string","description":"SLA expiry timestamp"},"StartCriteria":{"type":"string","description":"TaskCreated, TaskAssigned, or TaskCompleted"},"EndCriteria":{"type":"string","description":"TaskCreated, TaskAssigned, or TaskCompleted"},"Status":{"type":"string","description":"OverdueLater, OverdueSoon, Overdue, or CompletedInTime"}}}},"TaskSource":{"type":"object","description":"Task source information","properties":{"SourceName":{"type":"string","description":"Agent, Workflow, Maestro, CaseManagement, or Default"},"SourceId":{"type":"string"},"JobId":{"type":"string"}}}},"$schema":"http://json-schema.org/draft-07/schema#"}]]></uipath:inputOutput>
+        <uipath:inputOutput id="cl_trigger_error" name="Error" type="jsonSchema" elementId="Event_ClaimUploaded"><![CDATA[{"type":"object","properties":{"code":{"type":"string"},"message":{"type":"string"},"detail":{"type":"string"},"category":{"type":"string"},"status":{"type":"number"},"element":{"type":"string"}}}]]></uipath:inputOutput>
+        <uipath:inputOutput id="cl_trigger_id" name="ID" type="string" elementId="Event_ClaimUploaded" />
+        <uipath:inputOutput id="response" name="response" type="jsonSchema" elementId="Event_ClaimUploaded"><![CDATA[{"$schema":"http://json-schema.org/draft-07/schema#","type":"object","properties":{"ParentID":{"title":"In location","type":"string"},"Owner":{"title":"Owner","$ref":"#/definitions/Owner"},"ParentDriveID":{"title":"Drive","type":"string"},"Shared":{"title":"Shared","type":"boolean"},"URL":{"title":"Url","type":"string"},"Extension":{"title":"File extension","type":"string"},"Type":{"title":"Type","type":"string"},"isFolder":{"title":"Is folder","type":"boolean"},"MIMEType":{"title":"Mime type","type":"string"},"FullName":{"title":"Name","type":"string"},"ID":{"title":"Id","type":"string"}},"definitions":{"Owner":{"type":"object","properties":{"Name":{"title":"Owner name","type":"string"},"ID":{"title":"Owner ID","type":"string"},"Email":{"title":"Created by(email)","type":"string"}}}}}]]></uipath:inputOutput>
+      </uipath:variables>
+      <uipath:bindings version="v1">
+        <uipath:binding id="cl_drive_conn" name="uipath-google-drive connection" type="string" default="7bd5ef2d-5e53-49f4-8948-f871f6d7b5c7" resource="Connection" resourceKey="7bd5ef2d-5e53-49f4-8948-f871f6d7b5c7" propertyAttribute="ConnectionId" />
+        <uipath:binding id="cl_drive_folder" name="FolderKey" type="string" default="e2307eb7-a851-4622-957a-fdf5c5bd05bb" resource="Connection" resourceKey="7bd5ef2d-5e53-49f4-8948-f871f6d7b5c7" propertyAttribute="folderKey" />
+        <uipath:binding id="cl_rpa_path" name="folderPath" type="string" resource="process" resourceKey="Claims_RPA_Workflow" propertyAttribute="folderPath" />
+        <uipath:binding id="cl_rpa_name" name="name" type="string" default="Claims_RPA_Workflow" resource="process" resourceKey="Claims_RPA_Workflow" propertyAttribute="name" />
+        <uipath:binding id="cl_agent_path_dup" name="folderPath" type="string" resource="process" resourceSubType="Agent" resourceKey="Claims_LoanIntakeRouterAgent" propertyAttribute="folderPath" />
+        <uipath:binding id="cl_agent_name" name="name" type="string" default="Claims_Agent" resource="process" resourceSubType="Agent" resourceKey="Claims_LoanIntakeRouterAgent" propertyAttribute="name" />
+        <uipath:binding id="cl_ds_conn1" name="uipath-uipath-dataservice connection" type="string" default="93bbe624-4872-4e3d-8d12-20e8ebc15126" resource="Connection" resourceKey="93bbe624-4872-4e3d-8d12-20e8ebc15126" propertyAttribute="ConnectionId" />
+        <uipath:binding id="cl_ds_folder1" name="FolderKey" type="string" default="e2307eb7-a851-4622-957a-fdf5c5bd05bb" resource="Connection" resourceKey="93bbe624-4872-4e3d-8d12-20e8ebc15126" propertyAttribute="folderKey" />
+        <uipath:binding id="cl_ds_conn2" name="uipath-uipath-dataservice connection" type="string" default="258e1132-f27a-485d-b07c-038d01106c10" resource="Connection" resourceKey="258e1132-f27a-485d-b07c-038d01106c10" propertyAttribute="ConnectionId" />
+        <uipath:binding id="cl_ds_folder2" name="FolderKey" type="string" default="9175a31a-52e6-4ab9-bf6f-2fc4dc657394" resource="Connection" resourceKey="258e1132-f27a-485d-b07c-038d01106c10" propertyAttribute="folderKey" />
+        <uipath:binding id="cl_ds_conn3" name="uipath-uipath-dataservice connection" type="string" default="97c48cba-eddc-486a-bd1e-642b2040a2eb" resource="Connection" resourceKey="97c48cba-eddc-486a-bd1e-642b2040a2eb" propertyAttribute="ConnectionId" />
+        <uipath:binding id="cl_ds_folder3" name="FolderKey" type="string" default="9175a31a-52e6-4ab9-bf6f-2fc4dc657394" resource="Connection" resourceKey="97c48cba-eddc-486a-bd1e-642b2040a2eb" propertyAttribute="folderKey" />
+        <uipath:binding id="cl_q1_path" name="folderPath" type="string" resource="queue" resourceKey="CascadeClaims_AutoPay" propertyAttribute="folderPath" />
+        <uipath:binding id="cl_q1_name" name="name" type="string" default="CascadeClaims_AutoPay" resource="queue" resourceKey="CascadeClaims_AutoPay" propertyAttribute="name" />
+        <uipath:binding id="cl_q2_path" name="folderPath" type="string" resource="queue" resourceKey="CascadeClaims_AutoDeny" propertyAttribute="folderPath" />
+        <uipath:binding id="cl_q2_name" name="name" type="string" default="CascadeClaims_AutoDeny" resource="queue" resourceKey="CascadeClaims_AutoDeny" propertyAttribute="name" />
+        <uipath:binding id="cl_q3_path" name="folderPath" type="string" resource="queue" resourceKey="CascadeClaims_SIUReferral" propertyAttribute="folderPath" />
+        <uipath:binding id="cl_q3_name" name="name" type="string" default="CascadeClaims_SIUReferral" resource="queue" resourceKey="CascadeClaims_SIUReferral" propertyAttribute="name" />
+        <uipath:binding id="cl_q4_path" name="folderPath" type="string" resource="queue" resourceKey="CascadeClaims_ManualReview" propertyAttribute="folderPath" />
+        <uipath:binding id="cl_q4_name" name="name" type="string" default="CascadeClaims_ManualReview" resource="queue" resourceKey="CascadeClaims_ManualReview" propertyAttribute="name" />
+        <uipath:binding id="cl_q5_path" name="folderPath" type="string" resource="queue" resourceKey="CascadeClaims_ManualReview" propertyAttribute="folderPath" />
+        <uipath:binding id="bTX6R0OUJ" name="folderPath" type="string" resource="app" resourceKey="ClaimsApprovalApp" propertyAttribute="folderPath" />
+        <uipath:binding id="bfGbrEtDo" name="name" type="string" default="ClaimsApprovalApp" resource="app" resourceKey="ClaimsApprovalApp" propertyAttribute="name" />
+        <uipath:binding id="byIxiPW6X" name="folderPath" type="string" resource="process" resourceSubType="Agent" resourceKey="ClaimsLoanIntakeRouterAgent" propertyAttribute="folderPath" />
+        <uipath:binding id="bDIq3JtIp" name="name" type="string" default="ClaimsAgent" resource="process" resourceSubType="Agent" resourceKey="ClaimsLoanIntakeRouterAgent" propertyAttribute="name" />
+      </uipath:bindings>
+      <uipath:migrationVersion version="15" />
+    </bpmn:extensionElements>
+    <bpmn:startEvent id="Event_ClaimUploaded" name="New Health Claim Uploaded">
+      <bpmn:extensionElements>
+        <uipath:entryPointId value="f18f6b35-9338-4266-ac5a-e08ad430c669" />
+        <uipath:event version="v1">
+          <uipath:type value="Intsvc.EventTrigger" version="v1" />
+          <uipath:context>
+            <uipath:input name="connectorKey" type="string" value="uipath-google-drive" />
+            <uipath:input name="connection" type="string" value="=bindings.cl_drive_conn" />
+            <uipath:input name="folderKey" type="string" value="=bindings.cl_drive_folder" />
+            <uipath:input name="resourceKey" type="string" value="7bd5ef2d-5e53-49f4-8948-f871f6d7b5c7" />
+            <uipath:input name="operation" type="string" value="FILE_CREATED" />
+            <uipath:input name="objectName" type="string" value="File" />
+            <uipath:input name="metadata" type="json"><![CDATA[{"designTimeMetadata":{"connectorLogoUrl":"https://cloud.uipath.com/elements_/scaleunit_/58cb4f17-4581-4130-a2ae-52448b37dc03/v3/element/elements/uipath-google-drive/image","activityDisplayName":"File Created","activityDescription":"Triggers when a new file is created in the drive.","activityHelpUrlTemplate":"https://docs.uipath.com/{0}/activities/other/latest/integration-service/uipath-google-drive-File-Created","activityConfig":{"isCurated":true,"operation":"FILE_CREATED"},"triggerActivity":{"eventFields":{"ParentID":"1g4aCQxaGWoQrlAR4yUSa4Lx2VihF3AAw"},"filterBuilder":{"expression":"(Extension == 'pdf')"}},"designTimeLookups":{"ParentID":[{"id":"1g4aCQxaGWoQrlAR4yUSa4Lx2VihF3AAw","title":"Cascade-Inbox"}],"ParentDriveID":[{"id":"0APMtVLxjNdIyUk9PVA","title":"My Drive"}]}},"metadataState":{"jsonSchema":{"$schema":"http://json-schema.org/draft-07/schema#","type":"object","properties":{"ParentID":{"title":"In location","type":"string"},"Owner":{"title":"Owner","$ref":"#/definitions/Owner"},"ParentDriveID":{"title":"Drive","type":"string"},"Shared":{"title":"Shared","type":"boolean"},"URL":{"title":"Url","type":"string"},"Extension":{"title":"File extension","type":"string"},"Type":{"title":"Type","type":"string"},"isFolder":{"title":"Is folder","type":"boolean"},"MIMEType":{"title":"Mime type","type":"string"},"FullName":{"title":"Name","type":"string"},"ID":{"title":"Id","type":"string"}},"definitions":{"Owner":{"type":"object","properties":{"Name":{"title":"Owner name","type":"string"},"ID":{"title":"Owner ID","type":"string"},"Email":{"title":"Created by(email)","type":"string"}}}}}},"telemetryData":{"operation":"FILE_CREATED","objectName":"File","connectorKey":"uipath-google-drive","connectorName":"Google Drive","primaryKeyName":"ID"},"inputMetadata":{},"errorState":{"hasError":false},"bindings":[{"resource":"Property","key":"FILE_CREATED","value":{"ParentDriveID":{"defaultValue":"0APMtVLxjNdIyUk9PVA","isExpression":false}},"metadata":{"TriggerCreateParameters":"ParentDriveID","DebugQueryParameters":"ParentDriveID","BindingsVersion":"2.2","ObjectName":"File"}}]}]]></uipath:input>
+          </uipath:context>
+          <uipath:input name="body" type="json" target="body"><![CDATA[{"filters":{"expression":"(ParentID == '1g4aCQxaGWoQrlAR4yUSa4Lx2VihF3AAw') && ((Extension == 'pdf'))","variables":{}},"parameters":{"ParentDriveID":"0APMtVLxjNdIyUk9PVA"}}]]></uipath:input>
+          <uipath:output name="ID" type="string" source="=response.ID" var="cl_trigger_id" />
+          <uipath:output name="response" type="jsonSchema" source="=response" var="response" />
+          <uipath:output name="Error" type="jsonSchema" source="=Error" var="cl_trigger_error" />
+        </uipath:event>
+      </bpmn:extensionElements>
+      <bpmn:outgoing>edge_Event_ClaimUploaded-Activity_ExtractClaim</bpmn:outgoing>
+      <bpmn:messageEventDefinition />
+    </bpmn:startEvent>
+    <bpmn:serviceTask id="Activity_ExtractClaim" name="Download and extract Claim Details">
+      <bpmn:extensionElements>
+        <uipath:activity version="v1">
+          <uipath:type value="Orchestrator.StartJob" version="v2" />
+          <uipath:context>
+            <uipath:input name="name" type="string" value="=bindings.cl_rpa_name" />
+            <uipath:input name="folderPath" type="string" value="=bindings.cl_rpa_path" />
+            <uipath:input name="_label" type="string" value="Claims_RPA_Workflow" />
+            <uipath:inputSchema type="jsonSchema"><![CDATA[{"$schema":"http://json-schema.org/draft-07/schema#","type":"object","properties":{"FileURL":{"type":"string"}},"required":[]}]]></uipath:inputSchema>
+          </uipath:context>
+          <uipath:input name="JobArguments" type="json" target="bodyField"><![CDATA[{"FileURL":"=vars.response.URL"}]]></uipath:input>
+          <uipath:output name="Error" type="jsonSchema" source="=Error" var="cl_rpa_error" />
+          <uipath:output name="ClaimID" type="string" source="=ClaimID" var="cl_claimId" />
+          <uipath:output name="ServiceDate" type="string" source="=ServiceDate" var="cl_serviceDate" />
+          <uipath:output name="MemberID" type="string" source="=MemberID" var="cl_memberId" />
+          <uipath:output name="MemberDOB" type="string" source="=MemberDOB" var="cl_memberDob" />
+          <uipath:output name="MemberSex" type="string" source="=MemberSex" var="cl_memberSex" />
+          <uipath:output name="NetworkStatus" type="string" source="=NetworkStatus" var="cl_networkStatus" />
+          <uipath:output name="ProviderName" type="string" source="=ProviderName" var="cl_providerName" />
+          <uipath:output name="RenderingProviderNPI" type="string" source="=RenderingProviderNPI" var="cl_npi" />
+          <uipath:output name="ClaimType" type="string" source="=ClaimType" var="cl_claimType" />
+          <uipath:output name="PlaceOfService" type="string" source="=PlaceOfService" var="cl_pos" />
+          <uipath:output name="CPTCode" type="string" source="=CPTCode" var="cl_cpt" />
+          <uipath:output name="DiagnosisCode" type="string" source="=DiagnosisCode" var="cl_dx" />
+          <uipath:output name="BilledAmount" type="number" source="=BilledAmount" var="cl_billed" />
+          <uipath:output name="PriorAuthNumber" type="string" source="=PriorAuthNumber" var="cl_priorAuth" />
+        </uipath:activity>
+      </bpmn:extensionElements>
+      <bpmn:incoming>edge_Event_ClaimUploaded-Activity_ExtractClaim</bpmn:incoming>
+      <bpmn:outgoing>edge_Activity_ExtractClaim-Activity_ClaimsAgent</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:serviceTask id="Activity_ClaimsAgent" name="Claims Decision Agent">
+      <bpmn:extensionElements>
+        <uipath:activity version="v1">
+          <uipath:type value="Orchestrator.StartAgentJob" version="v2" />
+          <uipath:context>
+            <uipath:input name="name" type="string" value="=bindings.bDIq3JtIp" />
+            <uipath:input name="folderPath" type="string" value="=bindings.byIxiPW6X" />
+            <uipath:input name="_label" type="string" value="ClaimsAgent" />
+            <uipath:inputSchema type="jsonSchema"><![CDATA[{"$schema":"http://json-schema.org/draft-07/schema#","type":"object","properties":{"ClaimID":{"type":"string"},"ServiceDate":{"type":"string"},"MemberID":{"type":"string"},"MemberDOB":{"type":"string"},"MemberSex":{"type":"string"},"NetworkStatus":{"type":"string"},"ProviderName":{"type":"string"},"RenderingProviderNPI":{"type":"string"},"ClaimType":{"type":"string"},"PlaceOfService":{"type":"string"},"CPTCode":{"type":"string"},"DiagnosisCode":{"type":"string"},"BilledAmount":{"type":"number"},"PriorAuthNumber":{"type":"string"}},"required":[]}]]></uipath:inputSchema>
+          </uipath:context>
+          <uipath:input name="JobArguments" type="json" target="bodyField"><![CDATA[{"ClaimID":"=vars.cl_claimId","ServiceDate":"=vars.cl_serviceDate","MemberID":"=vars.cl_memberId","MemberDOB":"=vars.cl_memberDob","MemberSex":"=vars.cl_memberSex","NetworkStatus":"=vars.cl_networkStatus","ProviderName":"=vars.cl_providerName","RenderingProviderNPI":"=vars.cl_npi","ClaimType":"=vars.cl_claimType","PlaceOfService":"=vars.cl_pos","CPTCode":"=vars.cl_cpt","DiagnosisCode":"=vars.cl_dx","BilledAmount":"=vars.cl_billed","PriorAuthNumber":"=vars.cl_priorAuth"}]]></uipath:input>
+          <uipath:output name="Error" type="jsonSchema" source="=Error" var="cl_agent_error" />
+          <uipath:output name="Confidence" type="number" source="=Confidence" var="confidence" />
+          <uipath:output name="Reason" type="string" source="=Reason" var="reason" />
+          <uipath:output name="Queue" type="string" source="=Queue" var="queue" />
+        </uipath:activity>
+      </bpmn:extensionElements>
+      <bpmn:incoming>edge_Activity_ExtractClaim-Activity_ClaimsAgent</bpmn:incoming>
+      <bpmn:outgoing>edge_Activity_ClaimsAgent-Gateway_Decision</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:exclusiveGateway id="Gateway_Decision" name="Route by Decision">
+      <bpmn:incoming>edge_Activity_ClaimsAgent-Gateway_Decision</bpmn:incoming>
+      <bpmn:outgoing>edge_Gateway_Decision-Activity_AutoPay</bpmn:outgoing>
+      <bpmn:outgoing>edge_Gateway_Decision-Activity_AutoDeny</bpmn:outgoing>
+      <bpmn:outgoing>edge_Gateway_Decision-Activity_SIUReferral</bpmn:outgoing>
+      <bpmn:outgoing>edge_Gateway_Decision-Activity_HITL</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:sendTask id="Activity_AutoPay" name="Auto Pay">
+      <bpmn:extensionElements>
+        <uipath:activity version="v1">
+          <uipath:type value="Intsvc.ActivityExecution" version="v1" />
+          <uipath:context>
+            <uipath:input name="connectorKey" type="string" value="uipath-google-drive" />
+            <uipath:input name="connection" type="string" value="=bindings.cl_drive_conn" />
+            <uipath:input name="folderKey" type="string" value="=bindings.cl_drive_folder" />
+            <uipath:input name="resourceKey" type="string" value="7bd5ef2d-5e53-49f4-8948-f871f6d7b5c7" />
+            <uipath:input name="operation" type="string" value="MoveFileorFolderV2" />
+            <uipath:input name="objectName" type="string" value="moveFileorFolderV2" />
+            <uipath:input name="method" type="string" value="PATCH" />
+            <uipath:input name="path" type="string" value="/moveFileorFolderV2" />
+            <uipath:input name="metadata" type="json"><![CDATA[{"designTimeMetadata":{"activityDesignerVersion":"2","activityDisplayName":"Move File or Folder","activityConfig":{"isCurated":true,"operation":null},"designTimeLookups":{"addParents":[{"id":"1KICp1jEmJ2UOvJolwFczyOfiagkLnwm3","title":"Cascade-AutoPaid"}]}},"metadataState":{"jsonSchema":{"$schema":"http://json-schema.org/draft-07/schema#","type":"object","properties":{"kind":{"title":"Resource type identifier","type":"string","description":"Indicates the type of resource being referenced."},"name":{"title":"New name","type":"string","description":"The name given to the moved file or folder. If left blank, the moved file or folder will retain the original name"},"id":{"title":"Unique identifier","type":"string","description":"A unique identifier for the file or folder."},"mimeType":{"title":"Mime type","type":"string","description":"Specifies the MIME type of the file or folder."}},"definitions":{}}},"telemetryData":{"operationType":"Update","objectName":"moveFileorFolderV2","objectDisplayName":"Move File or Folder","connectorKey":"uipath-google-drive","connectorName":"Google Drive","primaryKeyName":""},"inputMetadata":{},"errorState":{"hasError":false},"bindings":[]}]]></uipath:input>
+          </uipath:context>
+          <uipath:input name="alreadyExists" type="string" value="replace" target="query" />
+          <uipath:input name="addParents" type="string" value="1KICp1jEmJ2UOvJolwFczyOfiagkLnwm3" target="query" />
+          <uipath:input name="fileId" type="string" value="=vars.response.ID" target="query" />
+          <uipath:output name="response" type="jsonSchema" source="=response" var="cl_move_autopay_resp" />
+          <uipath:output name="Error" type="jsonSchema" source="=Error" var="cl_move_autopay_err" />
+        </uipath:activity>
+      </bpmn:extensionElements>
+      <bpmn:incoming>edge_Gateway_Decision-Activity_AutoPay</bpmn:incoming>
+      <bpmn:outgoing>edge_Activity_AutoPay-Activity_DF_AutoPay</bpmn:outgoing>
+    </bpmn:sendTask>
+    <bpmn:sendTask id="Activity_DF_AutoPay" name="Log Auto-Pay to Data Fabric">
+      <bpmn:documentation>Persists the claim and auto-pay decision to the CascadeClaim entity. CurrentStatus is "auto-paid".</bpmn:documentation>
+      <bpmn:extensionElements>
+        <uipath:activity version="v1">
+          <uipath:type value="Intsvc.ActivityExecution" version="v1" />
+          <uipath:context>
+            <uipath:input name="connectorKey" type="string" value="uipath-uipath-dataservice" />
+            <uipath:input name="connection" type="string" value="=bindings.cl_ds_conn3" />
+            <uipath:input name="folderKey" type="string" value="=bindings.cl_ds_folder3" />
+            <uipath:input name="resourceKey" type="string" value="97c48cba-eddc-486a-bd1e-642b2040a2eb" />
+            <uipath:input name="operation" type="string" value="CreateEntityRecordCurated" />
+            <uipath:input name="objectName" type="string" value="CreateEntityRecordCurated" />
+            <uipath:input name="method" type="string" value="POST" />
+            <uipath:input name="path" type="string" value="/v2/{entityName}/CreateEntityRecord" />
+            <uipath:input name="metadata" type="json"><![CDATA[{"designTimeMetadata":{"activityDesignerVersion":"2","activityDisplayName":"Create Entity Record","activityConfig":{"isCurated":true,"operation":null},"designTimeLookups":{"entityName":[{"id":"CascadeClaim","title":"CascadeClaim"}]},"manageProperties":["NetworkStatus","ClaimType","CPTCode","ServiceDate","AgentReason","PlaceOfService","AgentConfidence","ClaimID","CurrentStatus","BilledAmount","DiagnosisCode","MemberDOB","PriorAuthNumber","MemberID","ProviderName","RenderingProviderNPI","AgentQueue","MemberSex"]},"metadataState":{"jsonSchema":{"$schema":"http://json-schema.org/draft-07/schema#","type":"object","properties":{"UpdatedBy":{"title":"Updated by","$ref":"#/definitions/UpdatedBy"},"NetworkStatus":{"title":"Network status","type":"string"},"CreatedBy":{"title":"Created by","$ref":"#/definitions/CreatedBy"},"ClaimType":{"title":"Claim type","type":"string"},"CPTCode":{"title":"Cptcode","type":"string"},"ServiceDate":{"title":"Service date","type":"string"},"AgentReason":{"title":"Agent reason","type":"string"},"PlaceOfService":{"title":"Place of service","type":"string"},"AgentConfidence":{"title":"Agent confidence","type":"number"},"ClaimID":{"title":"Claim ID","type":"string"},"CurrentStatus":{"title":"Current status","type":"string"},"BilledAmount":{"title":"Billed amount","type":"number"},"CreateTime":{"title":"Create time","type":"string"},"DiagnosisCode":{"title":"Diagnosis code","type":"string"},"MemberDOB":{"title":"Member dob","type":"string"},"PriorAuthNumber":{"title":"Prior auth number","type":"string"},"MemberID":{"title":"Member ID","type":"string"},"ProviderName":{"title":"Provider name","type":"string"},"UpdateTime":{"title":"Update time","type":"string"},"RenderingProviderNPI":{"title":"Rendering provider npi","type":"string"},"Id":{"title":"Id","type":"string"},"AgentQueue":{"title":"Agent queue","type":"string"},"MemberSex":{"title":"Member sex","type":"string"}},"definitions":{"UpdatedBy":{"type":"object","properties":{"UpdateTime":{"title":"Updated by update time","type":"string"},"Name":{"title":"Updated by name","type":"string"},"Id":{"title":"Updated by ID","type":"string"},"CreateTime":{"title":"Updated by create time","type":"string"},"IsActive":{"title":"Updated by is active","type":"boolean"},"Type":{"title":"Updated by type","type":"integer"},"Email":{"title":"Updated by email","type":"string"}}},"CreatedBy":{"type":"object","properties":{"Type":{"title":"Created by type","type":"integer"},"UpdateTime":{"title":"Created by update time","type":"string"},"Id":{"title":"Created by ID","type":"string"},"Name":{"title":"Created by name","type":"string"},"Email":{"title":"Created by email","type":"string"},"CreateTime":{"title":"Created by create time","type":"string"},"IsActive":{"title":"Created by is active","type":"boolean"}}}}}},"telemetryData":{"operationType":"Create","objectName":"CreateEntityRecordCurated","objectDisplayName":"Record","connectorKey":"uipath-uipath-dataservice","connectorName":"Data Fabric","primaryKeyName":"CreatedBy.Id,UpdatedBy.Id,Id"},"inputMetadata":{},"errorState":{"hasError":false},"bindings":[]}]]></uipath:input>
+          </uipath:context>
+          <uipath:input name="entityName" type="string" value="CascadeClaim" target="path" />
+          <uipath:input name="expansionLevel" type="string" value="3" target="query" />
+          <uipath:input name="body" type="json" target="body"><![CDATA[{"ClaimID":"=vars.cl_claimId","ServiceDate":"=vars.cl_serviceDate","MemberID":"=vars.cl_memberId","MemberDOB":"=vars.cl_memberDob","MemberSex":"=vars.cl_memberSex","NetworkStatus":"=vars.cl_networkStatus","ProviderName":"=vars.cl_providerName","RenderingProviderNPI":"=vars.cl_npi","ClaimType":"=vars.cl_claimType","PlaceOfService":"=vars.cl_pos","CPTCode":"=vars.cl_cpt","DiagnosisCode":"=vars.cl_dx","BilledAmount":"=vars.cl_billed","PriorAuthNumber":"=vars.cl_priorAuth","CurrentStatus":"auto-paid","AgentReason":"=vars.reason","AgentConfidence":"=vars.confidence","AgentQueue":"=vars.queue"}]]></uipath:input>
+          <uipath:output name="CreatedBy.Id" type="string" source="=response.CreatedBy.Id" var="createdById2" />
+          <uipath:output name="UpdatedBy.Id" type="string" source="=response.UpdatedBy.Id" var="updatedById2" />
+          <uipath:output name="Id" type="string" source="=response.Id" var="cl_df_autopay_id" />
+          <uipath:output name="response" type="jsonSchema" source="=response" var="response7" />
+          <uipath:output name="Error" type="jsonSchema" source="=Error" var="cl_df_autopay_err" />
+        </uipath:activity>
+      </bpmn:extensionElements>
+      <bpmn:incoming>edge_Activity_AutoPay-Activity_DF_AutoPay</bpmn:incoming>
+      <bpmn:outgoing>edge_Activity_DF_AutoPay-Activity_Q_AutoPay</bpmn:outgoing>
+    </bpmn:sendTask>
+    <bpmn:sendTask id="Activity_Q_AutoPay" name="Add to Queue: Auto-Pay">
+      <bpmn:extensionElements>
+        <uipath:activity version="v1">
+          <uipath:type value="Orchestrator.CreateQueueItem" version="v2" />
+          <uipath:context>
+            <uipath:input name="name" type="string" value="=bindings.cl_q1_name" />
+            <uipath:input name="folderPath" type="string" value="=bindings.cl_q1_path" />
+            <uipath:input name="_label" type="string" value="CascadeClaims_AutoPay" />
+            <uipath:inputSchema type="jsonSchema"><![CDATA[{"$schema":"http://json-schema.org/draft-07/schema#","type":"object","properties":{"SpecificContent":{"type":"object"},"DueDate":{"type":"datetime"},"DeferDate":{"type":"datetime"},"Priority":{"type":"dropdown"},"Reference":{"type":"string"}},"required":[]}]]></uipath:inputSchema>
+          </uipath:context>
+          <uipath:input name="ItemData" type="json" target="body"><![CDATA[{"SpecificContent":{"ClaimID":"=vars.cl_claimId","ServiceDate":"=vars.cl_serviceDate","MemberID":"=vars.cl_memberId","NetworkStatus":"=vars.cl_networkStatus","ProviderName":"=vars.cl_providerName","ClaimType":"=vars.cl_claimType","CPTCode":"=vars.cl_cpt","DiagnosisCode":"=vars.cl_dx","BilledAmount":"=vars.cl_billed","PriorAuthNumber":"=vars.cl_priorAuth","AgentQueue":"=vars.queue","AgentReason":"=vars.reason","AgentConfidence":"=vars.confidence","CurrentStatus":"auto-paid"},"DueDate":null,"DeferDate":null,"Priority":null,"Reference":"=vars.cl_claimId"}]]></uipath:input>
+          <uipath:output name="response" type="jsonSchema" source="=result" var="response2" />
+          <uipath:output name="Error" type="jsonSchema" source="=Error" var="cl_q_autopay_err" />
+        </uipath:activity>
+      </bpmn:extensionElements>
+      <bpmn:incoming>edge_Activity_DF_AutoPay-Activity_Q_AutoPay</bpmn:incoming>
+    </bpmn:sendTask>
+    <bpmn:sendTask id="Activity_AutoDeny" name="Auto Deny">
+      <bpmn:extensionElements>
+        <uipath:activity version="v1">
+          <uipath:type value="Intsvc.ActivityExecution" version="v1" />
+          <uipath:context>
+            <uipath:input name="connectorKey" type="string" value="uipath-google-drive" />
+            <uipath:input name="connection" type="string" value="=bindings.cl_drive_conn" />
+            <uipath:input name="folderKey" type="string" value="=bindings.cl_drive_folder" />
+            <uipath:input name="resourceKey" type="string" value="7bd5ef2d-5e53-49f4-8948-f871f6d7b5c7" />
+            <uipath:input name="operation" type="string" value="MoveFileorFolderV2" />
+            <uipath:input name="objectName" type="string" value="moveFileorFolderV2" />
+            <uipath:input name="method" type="string" value="PATCH" />
+            <uipath:input name="path" type="string" value="/moveFileorFolderV2" />
+            <uipath:input name="metadata" type="json"><![CDATA[{"designTimeMetadata":{"activityDesignerVersion":"2","activityDisplayName":"Move File or Folder","activityConfig":{"isCurated":true,"operation":null},"designTimeLookups":{"addParents":[{"id":"1GDZGftl5aWTnOn4IPfYO_IHq0d9ElN8s","title":"Cascade-AutoDenied"}]}},"metadataState":{"jsonSchema":{"$schema":"http://json-schema.org/draft-07/schema#","type":"object","properties":{"kind":{"type":"string"},"name":{"type":"string"},"id":{"type":"string"},"mimeType":{"type":"string"}}}},"telemetryData":{"operationType":"Update","objectName":"moveFileorFolderV2","objectDisplayName":"Move File or Folder","connectorKey":"uipath-google-drive","connectorName":"Google Drive","primaryKeyName":""},"inputMetadata":{},"errorState":{"hasError":false},"bindings":[]}]]></uipath:input>
+          </uipath:context>
+          <uipath:input name="alreadyExists" type="string" value="replace" target="query" />
+          <uipath:input name="addParents" type="string" value="1GDZGftl5aWTnOn4IPfYO_IHq0d9ElN8s" target="query" />
+          <uipath:input name="fileId" type="string" value="=vars.response.ID" target="query" />
+          <uipath:output name="response" type="jsonSchema" source="=response" var="cl_move_autodeny_resp" />
+          <uipath:output name="Error" type="jsonSchema" source="=Error" var="cl_move_autodeny_err" />
+        </uipath:activity>
+      </bpmn:extensionElements>
+      <bpmn:incoming>edge_Gateway_Decision-Activity_AutoDeny</bpmn:incoming>
+      <bpmn:outgoing>edge_Activity_AutoDeny-Activity_DF_AutoDeny</bpmn:outgoing>
+    </bpmn:sendTask>
+    <bpmn:sendTask id="Activity_DF_AutoDeny" name="Log Auto-Deny to Data Fabric">
+      <bpmn:documentation>Persists the claim and auto-deny decision. CurrentStatus is "auto-denied".</bpmn:documentation>
+      <bpmn:extensionElements>
+        <uipath:activity version="v1">
+          <uipath:type value="Intsvc.ActivityExecution" version="v1" />
+          <uipath:context>
+            <uipath:input name="connectorKey" type="string" value="uipath-uipath-dataservice" />
+            <uipath:input name="connection" type="string" value="=bindings.cl_ds_conn3" />
+            <uipath:input name="folderKey" type="string" value="=bindings.cl_ds_folder3" />
+            <uipath:input name="resourceKey" type="string" value="97c48cba-eddc-486a-bd1e-642b2040a2eb" />
+            <uipath:input name="operation" type="string" value="CreateEntityRecordCurated" />
+            <uipath:input name="objectName" type="string" value="CreateEntityRecordCurated" />
+            <uipath:input name="method" type="string" value="POST" />
+            <uipath:input name="path" type="string" value="/v2/{entityName}/CreateEntityRecord" />
+            <uipath:input name="metadata" type="json"><![CDATA[{"designTimeMetadata":{"activityDesignerVersion":"2","activityDisplayName":"Create Entity Record","activityConfig":{"isCurated":true,"operation":null},"designTimeLookups":{"entityName":[{"id":"CascadeClaim","title":"CascadeClaim"}]},"manageProperties":["NetworkStatus","ClaimType","CPTCode","ServiceDate","AgentReason","PlaceOfService","AgentConfidence","ClaimID","CurrentStatus","BilledAmount","DiagnosisCode","MemberDOB","PriorAuthNumber","MemberID","ProviderName","RenderingProviderNPI","AgentQueue","MemberSex"]},"metadataState":{"jsonSchema":{"$schema":"http://json-schema.org/draft-07/schema#","type":"object","properties":{"UpdatedBy":{"title":"Updated by","$ref":"#/definitions/UpdatedBy"},"NetworkStatus":{"title":"Network status","type":"string"},"CreatedBy":{"title":"Created by","$ref":"#/definitions/CreatedBy"},"ClaimType":{"title":"Claim type","type":"string"},"CPTCode":{"title":"Cptcode","type":"string"},"ServiceDate":{"title":"Service date","type":"string"},"AgentReason":{"title":"Agent reason","type":"string"},"PlaceOfService":{"title":"Place of service","type":"string"},"AgentConfidence":{"title":"Agent confidence","type":"number"},"ClaimID":{"title":"Claim ID","type":"string"},"CurrentStatus":{"title":"Current status","type":"string"},"BilledAmount":{"title":"Billed amount","type":"number"},"CreateTime":{"title":"Create time","type":"string"},"DiagnosisCode":{"title":"Diagnosis code","type":"string"},"MemberDOB":{"title":"Member dob","type":"string"},"PriorAuthNumber":{"title":"Prior auth number","type":"string"},"MemberID":{"title":"Member ID","type":"string"},"ProviderName":{"title":"Provider name","type":"string"},"UpdateTime":{"title":"Update time","type":"string"},"RenderingProviderNPI":{"title":"Rendering provider npi","type":"string"},"Id":{"title":"Id","type":"string"},"AgentQueue":{"title":"Agent queue","type":"string"},"MemberSex":{"title":"Member sex","type":"string"}},"definitions":{"UpdatedBy":{"type":"object","properties":{"UpdateTime":{"title":"Updated by update time","type":"string"},"Name":{"title":"Updated by name","type":"string"},"Id":{"title":"Updated by ID","type":"string"},"CreateTime":{"title":"Updated by create time","type":"string"},"IsActive":{"title":"Updated by is active","type":"boolean"},"Type":{"title":"Updated by type","type":"integer"},"Email":{"title":"Updated by email","type":"string"}}},"CreatedBy":{"type":"object","properties":{"Type":{"title":"Created by type","type":"integer"},"UpdateTime":{"title":"Created by update time","type":"string"},"Id":{"title":"Created by ID","type":"string"},"Name":{"title":"Created by name","type":"string"},"Email":{"title":"Created by email","type":"string"},"CreateTime":{"title":"Created by create time","type":"string"},"IsActive":{"title":"Created by is active","type":"boolean"}}}}}},"telemetryData":{"operationType":"Create","objectName":"CreateEntityRecordCurated","connectorKey":"uipath-uipath-dataservice","primaryKeyName":"CreatedBy.Id,UpdatedBy.Id,Id"},"inputMetadata":{},"errorState":{"hasError":false},"bindings":[]}]]></uipath:input>
+          </uipath:context>
+          <uipath:input name="entityName" type="string" value="CascadeClaim" target="path" />
+          <uipath:input name="expansionLevel" type="string" value="3" target="query" />
+          <uipath:input name="body" type="json" target="body"><![CDATA[{"ClaimID":"=vars.cl_claimId","ServiceDate":"=vars.cl_serviceDate","MemberID":"=vars.cl_memberId","MemberDOB":"=vars.cl_memberDob","MemberSex":"=vars.cl_memberSex","NetworkStatus":"=vars.cl_networkStatus","ProviderName":"=vars.cl_providerName","RenderingProviderNPI":"=vars.cl_npi","ClaimType":"=vars.cl_claimType","PlaceOfService":"=vars.cl_pos","CPTCode":"=vars.cl_cpt","DiagnosisCode":"=vars.cl_dx","BilledAmount":"=vars.cl_billed","PriorAuthNumber":"=vars.cl_priorAuth","AgentReason":"=vars.reason","CurrentStatus":"auto-denied","AgentConfidence":"=vars.confidence","AgentQueue":"=vars.queue"}]]></uipath:input>
+          <uipath:output name="CreatedBy.Id" type="string" source="=response.CreatedBy.Id" var="createdById" />
+          <uipath:output name="UpdatedBy.Id" type="string" source="=response.UpdatedBy.Id" var="updatedById" />
+          <uipath:output name="Id" type="string" source="=response.Id" var="cl_df_autodeny_id" />
+          <uipath:output name="response" type="jsonSchema" source="=response" var="response6" />
+          <uipath:output name="Error" type="jsonSchema" source="=Error" var="cl_df_autodeny_err" />
+        </uipath:activity>
+      </bpmn:extensionElements>
+      <bpmn:incoming>edge_Activity_AutoDeny-Activity_DF_AutoDeny</bpmn:incoming>
+      <bpmn:outgoing>edge_Activity_DF_AutoDeny-Activity_Q_AutoDeny</bpmn:outgoing>
+    </bpmn:sendTask>
+    <bpmn:sendTask id="Activity_Q_AutoDeny" name="Add to Queue: Auto-Deny">
+      <bpmn:extensionElements>
+        <uipath:activity version="v1">
+          <uipath:type value="Orchestrator.CreateQueueItem" version="v2" />
+          <uipath:context>
+            <uipath:input name="name" type="string" value="=bindings.cl_q2_name" />
+            <uipath:input name="folderPath" type="string" value="=bindings.cl_q2_path" />
+            <uipath:input name="_label" type="string" value="CascadeClaims_AutoDeny" />
+            <uipath:inputSchema type="jsonSchema"><![CDATA[{"$schema":"http://json-schema.org/draft-07/schema#","type":"object","properties":{"SpecificContent":{"type":"object"},"DueDate":{"type":"datetime"},"DeferDate":{"type":"datetime"},"Priority":{"type":"dropdown"},"Reference":{"type":"string"}},"required":[]}]]></uipath:inputSchema>
+          </uipath:context>
+          <uipath:input name="ItemData" type="json" target="body"><![CDATA[{"SpecificContent":{"ClaimID":"=vars.cl_claimId","ServiceDate":"=vars.cl_serviceDate","MemberID":"=vars.cl_memberId","NetworkStatus":"=vars.cl_networkStatus","ProviderName":"=vars.cl_providerName","ClaimType":"=vars.cl_claimType","CPTCode":"=vars.cl_cpt","DiagnosisCode":"=vars.cl_dx","BilledAmount":"=vars.cl_billed","PriorAuthNumber":"=vars.cl_priorAuth","AgentQueue":"=vars.queue","AgentReason":"=vars.reason","AgentConfidence":"=vars.confidence","CurrentStatus":"auto-denied"},"DueDate":null,"DeferDate":null,"Priority":null,"Reference":"=vars.cl_claimId"}]]></uipath:input>
+          <uipath:output name="response" type="jsonSchema" source="=result" var="response3" />
+          <uipath:output name="Error" type="jsonSchema" source="=Error" var="cl_q_autodeny_err" />
+        </uipath:activity>
+      </bpmn:extensionElements>
+      <bpmn:incoming>edge_Activity_DF_AutoDeny-Activity_Q_AutoDeny</bpmn:incoming>
+    </bpmn:sendTask>
+    <bpmn:sendTask id="Activity_SIUReferral" name="SIU Referral">
+      <bpmn:extensionElements>
+        <uipath:activity version="v1">
+          <uipath:type value="Intsvc.ActivityExecution" version="v1" />
+          <uipath:context>
+            <uipath:input name="connectorKey" type="string" value="uipath-google-drive" />
+            <uipath:input name="connection" type="string" value="=bindings.cl_drive_conn" />
+            <uipath:input name="folderKey" type="string" value="=bindings.cl_drive_folder" />
+            <uipath:input name="resourceKey" type="string" value="7bd5ef2d-5e53-49f4-8948-f871f6d7b5c7" />
+            <uipath:input name="operation" type="string" value="MoveFileorFolderV2" />
+            <uipath:input name="objectName" type="string" value="moveFileorFolderV2" />
+            <uipath:input name="method" type="string" value="PATCH" />
+            <uipath:input name="path" type="string" value="/moveFileorFolderV2" />
+            <uipath:input name="metadata" type="json"><![CDATA[{"designTimeMetadata":{"activityDesignerVersion":"2","activityDisplayName":"Move File or Folder","activityConfig":{"isCurated":true,"operation":null},"designTimeLookups":{"addParents":[{"id":"12YBY-k8PBfdJvyZtG5PTs2LL4XwdSgRn","title":"Cascade-SIUReferral"}]}},"metadataState":{"jsonSchema":{"type":"object"}},"telemetryData":{"operationType":"Update","objectName":"moveFileorFolderV2","connectorKey":"uipath-google-drive"},"inputMetadata":{},"errorState":{"hasError":false},"bindings":[]}]]></uipath:input>
+          </uipath:context>
+          <uipath:input name="alreadyExists" type="string" value="replace" target="query" />
+          <uipath:input name="addParents" type="string" value="12YBY-k8PBfdJvyZtG5PTs2LL4XwdSgRn" target="query" />
+          <uipath:input name="fileId" type="string" value="=vars.response.ID" target="query" />
+          <uipath:output name="response" type="jsonSchema" source="=response" var="cl_move_siu_resp" />
+          <uipath:output name="Error" type="jsonSchema" source="=Error" var="cl_move_siu_err" />
+        </uipath:activity>
+      </bpmn:extensionElements>
+      <bpmn:incoming>edge_Gateway_Decision-Activity_SIUReferral</bpmn:incoming>
+      <bpmn:outgoing>edge_Activity_SIUReferral-Activity_DF_SIUReferral</bpmn:outgoing>
+    </bpmn:sendTask>
+    <bpmn:sendTask id="Activity_DF_SIUReferral" name="Log SIU Referral to Data Fabric">
+      <bpmn:documentation>Persists the claim flagged for Special Investigation Unit review. CurrentStatus is "siu-referral".</bpmn:documentation>
+      <bpmn:extensionElements>
+        <uipath:activity version="v1">
+          <uipath:type value="Intsvc.ActivityExecution" version="v1" />
+          <uipath:context>
+            <uipath:input name="connectorKey" type="string" value="uipath-uipath-dataservice" />
+            <uipath:input name="connection" type="string" value="=bindings.cl_ds_conn3" />
+            <uipath:input name="folderKey" type="string" value="=bindings.cl_ds_folder3" />
+            <uipath:input name="resourceKey" type="string" value="97c48cba-eddc-486a-bd1e-642b2040a2eb" />
+            <uipath:input name="operation" type="string" value="CreateEntityRecordCurated" />
+            <uipath:input name="objectName" type="string" value="CreateEntityRecordCurated" />
+            <uipath:input name="method" type="string" value="POST" />
+            <uipath:input name="path" type="string" value="/v2/{entityName}/CreateEntityRecord" />
+            <uipath:input name="metadata" type="json"><![CDATA[{"designTimeMetadata":{"activityDesignerVersion":"2","activityDisplayName":"Create Entity Record","activityConfig":{"isCurated":true,"operation":null},"designTimeLookups":{"entityName":[{"id":"CascadeClaim","title":"CascadeClaim"}]},"manageProperties":["NetworkStatus","ClaimType","CPTCode","ServiceDate","AgentReason","PlaceOfService","AgentConfidence","ClaimID","CurrentStatus","BilledAmount","DiagnosisCode","MemberDOB","PriorAuthNumber","MemberID","ProviderName","RenderingProviderNPI","AgentQueue","MemberSex"]},"metadataState":{"jsonSchema":{"$schema":"http://json-schema.org/draft-07/schema#","type":"object","properties":{"UpdatedBy":{"title":"Updated by","$ref":"#/definitions/UpdatedBy"},"NetworkStatus":{"title":"Network status","type":"string"},"CreatedBy":{"title":"Created by","$ref":"#/definitions/CreatedBy"},"ClaimType":{"title":"Claim type","type":"string"},"CPTCode":{"title":"Cptcode","type":"string"},"ServiceDate":{"title":"Service date","type":"string"},"AgentReason":{"title":"Agent reason","type":"string"},"PlaceOfService":{"title":"Place of service","type":"string"},"AgentConfidence":{"title":"Agent confidence","type":"number"},"ClaimID":{"title":"Claim ID","type":"string"},"CurrentStatus":{"title":"Current status","type":"string"},"BilledAmount":{"title":"Billed amount","type":"number"},"CreateTime":{"title":"Create time","type":"string"},"DiagnosisCode":{"title":"Diagnosis code","type":"string"},"MemberDOB":{"title":"Member dob","type":"string"},"PriorAuthNumber":{"title":"Prior auth number","type":"string"},"MemberID":{"title":"Member ID","type":"string"},"ProviderName":{"title":"Provider name","type":"string"},"UpdateTime":{"title":"Update time","type":"string"},"RenderingProviderNPI":{"title":"Rendering provider npi","type":"string"},"Id":{"title":"Id","type":"string"},"AgentQueue":{"title":"Agent queue","type":"string"},"MemberSex":{"title":"Member sex","type":"string"}},"definitions":{"UpdatedBy":{"type":"object","properties":{"UpdateTime":{"title":"Updated by update time","type":"string"},"Name":{"title":"Updated by name","type":"string"},"Id":{"title":"Updated by ID","type":"string"},"CreateTime":{"title":"Updated by create time","type":"string"},"IsActive":{"title":"Updated by is active","type":"boolean"},"Type":{"title":"Updated by type","type":"integer"},"Email":{"title":"Updated by email","type":"string"}}},"CreatedBy":{"type":"object","properties":{"Type":{"title":"Created by type","type":"integer"},"UpdateTime":{"title":"Created by update time","type":"string"},"Id":{"title":"Created by ID","type":"string"},"Name":{"title":"Created by name","type":"string"},"Email":{"title":"Created by email","type":"string"},"CreateTime":{"title":"Created by create time","type":"string"},"IsActive":{"title":"Created by is active","type":"boolean"}}}}}},"telemetryData":{"operationType":"Create","objectName":"CreateEntityRecordCurated","connectorKey":"uipath-uipath-dataservice","primaryKeyName":"CreatedBy.Id,UpdatedBy.Id,Id"},"inputMetadata":{},"errorState":{"hasError":false},"bindings":[]}]]></uipath:input>
+          </uipath:context>
+          <uipath:input name="entityName" type="string" value="CascadeClaim" target="path" />
+          <uipath:input name="expansionLevel" type="string" value="3" target="query" />
+          <uipath:input name="body" type="json" target="body"><![CDATA[{"ClaimID":"=vars.cl_claimId","ServiceDate":"=vars.cl_serviceDate","MemberID":"=vars.cl_memberId","MemberDOB":"=vars.cl_memberDob","MemberSex":"=vars.cl_memberSex","NetworkStatus":"=vars.cl_networkStatus","ProviderName":"=vars.cl_providerName","RenderingProviderNPI":"=vars.cl_npi","ClaimType":"=vars.cl_claimType","PlaceOfService":"=vars.cl_pos","CPTCode":"=vars.cl_cpt","DiagnosisCode":"=vars.cl_dx","BilledAmount":"=vars.cl_billed","PriorAuthNumber":"=vars.cl_priorAuth","CurrentStatus":"siu-referral","AgentQueue":"=vars.queue","AgentConfidence":"=vars.confidence","AgentReason":"=vars.reason"}]]></uipath:input>
+          <uipath:output name="CreatedBy.Id" type="string" source="=response.CreatedBy.Id" var="createdById3" />
+          <uipath:output name="UpdatedBy.Id" type="string" source="=response.UpdatedBy.Id" var="updatedById3" />
+          <uipath:output name="Id" type="string" source="=response.Id" var="cl_df_siu_id" />
+          <uipath:output name="response" type="jsonSchema" source="=response" var="response8" />
+          <uipath:output name="Error" type="jsonSchema" source="=Error" var="cl_df_siu_err" />
+        </uipath:activity>
+      </bpmn:extensionElements>
+      <bpmn:incoming>edge_Activity_SIUReferral-Activity_DF_SIUReferral</bpmn:incoming>
+      <bpmn:outgoing>edge_Activity_DF_SIUReferral-Activity_Q_SIUReferral</bpmn:outgoing>
+    </bpmn:sendTask>
+    <bpmn:sendTask id="Activity_Q_SIUReferral" name="Add to Queue: SIU Referral">
+      <bpmn:extensionElements>
+        <uipath:activity version="v1">
+          <uipath:type value="Orchestrator.CreateQueueItem" version="v2" />
+          <uipath:context>
+            <uipath:input name="name" type="string" value="=bindings.cl_q3_name" />
+            <uipath:input name="folderPath" type="string" value="=bindings.cl_q3_path" />
+            <uipath:input name="_label" type="string" value="CascadeClaims_SIUReferral" />
+            <uipath:inputSchema type="jsonSchema"><![CDATA[{"$schema":"http://json-schema.org/draft-07/schema#","type":"object","properties":{"SpecificContent":{"type":"object"},"DueDate":{"type":"datetime"},"DeferDate":{"type":"datetime"},"Priority":{"type":"dropdown"},"Reference":{"type":"string"}},"required":[]}]]></uipath:inputSchema>
+          </uipath:context>
+          <uipath:input name="ItemData" type="json" target="body"><![CDATA[{"SpecificContent":{"ClaimID":"=vars.cl_claimId","ServiceDate":"=vars.cl_serviceDate","MemberID":"=vars.cl_memberId","NetworkStatus":"=vars.cl_networkStatus","ProviderName":"=vars.cl_providerName","ClaimType":"=vars.cl_claimType","CPTCode":"=vars.cl_cpt","DiagnosisCode":"=vars.cl_dx","BilledAmount":"=vars.cl_billed","PriorAuthNumber":"=vars.cl_priorAuth","AgentQueue":"=vars.queue","AgentReason":"=vars.reason","AgentConfidence":"=vars.confidence","CurrentStatus":"siu-referral"},"DueDate":null,"DeferDate":null,"Priority":null,"Reference":"=vars.cl_claimId"}]]></uipath:input>
+          <uipath:output name="response" type="jsonSchema" source="=result" var="response4" />
+          <uipath:output name="Error" type="jsonSchema" source="=Error" var="cl_q_siu_err" />
+        </uipath:activity>
+      </bpmn:extensionElements>
+      <bpmn:incoming>edge_Activity_DF_SIUReferral-Activity_Q_SIUReferral</bpmn:incoming>
+    </bpmn:sendTask>
+    <bpmn:userTask id="Activity_HITL" name="Adjudicator Review">
+      <bpmn:documentation>Human-in-the-loop adjudication step for claims that did not meet auto-decision confidence thresholds. Adjudicator reviews the claim details and the agent's recommendation, then approves payment or denies the claim.</bpmn:documentation>
+      <bpmn:extensionElements>
+        <uipath:activity version="v1">
+          <uipath:type value="Actions.HITL" version="v2" />
+          <uipath:context>
+            <uipath:input name="name" type="string" value="=bindings.bfGbrEtDo" />
+            <uipath:input name="folderPath" type="string" value="=bindings.bTX6R0OUJ" />
+            <uipath:input name="_label" type="string" value="ClaimsApprovalApp" />
+            <uipath:input name="taskTitle" type="string" value="Cascade Claim Review" />
+            <uipath:input name="assignmentCriteria" type="string" value="user" />
+            <uipath:input name="recipient" type="json" />
+            <uipath:input name="priority" type="string" value="Medium" />
+            <uipath:input name="labels" type="string" />
+            <uipath:input name="actionCatalogName" type="string" />
+            <uipath:input name="enableActionableNotifications" type="boolean" value="false" />
+            <uipath:input name="StartCriteria" type="string" value="0" />
+            <uipath:input name="EndCriteria" type="string" value="2" />
+            <uipath:input name="Timer" type="number" value="240" />
+            <uipath:input name="ActionDataOutcome" type="string" value="0" />
+            <uipath:inputSchema type="jsonSchema"><![CDATA[{"$schema":"http://json-schema.org/draft-07/schema#","type":"object","properties":{"Content":{"type":"string"},"Comment":{"type":"string"}},"required":[]}]]></uipath:inputSchema>
+          </uipath:context>
+          <uipath:input name="HitlTaskArguments" type="json" target="bodyField"><![CDATA[{"Content":"=\"CLAIM \" + vars.cl_claimId + \" | Service \" + vars.cl_serviceDate + \" | Member \" + vars.cl_memberId + \" | Network \" + vars.cl_networkStatus + \" | Provider \" + vars.cl_providerName + \" (NPI \" + vars.cl_npi + \") | POS \" + vars.cl_pos + \" | \" + vars.cl_claimType + \" | CPT \" + vars.cl_cpt + \" | DX \" + vars.cl_dx + \" | Billed $\" + vars.cl_billed + \" | Auth \" + vars.cl_priorAuth","Comment":null}]]></uipath:input>
+          <uipath:output name="Error" type="jsonSchema" source="=Error" var="cl_hitl_error" />
+          <uipath:output name="Comment" type="string" source="=Comment" var="cl_hitl_comment" />
+          <uipath:output name="Action" type="string" source="=Action" var="cl_hitl_action" options="[{&#34;value&#34;:&#34;approve&#34;,&#34;label&#34;:&#34;approve&#34;},{&#34;value&#34;:&#34;reject&#34;,&#34;label&#34;:&#34;reject&#34;}]" />
+          <uipath:output name="hitlTask" type="jsonSchema" source="=hitlTask" var="hitlTask" />
+        </uipath:activity>
+      </bpmn:extensionElements>
+      <bpmn:incoming>edge_Gateway_Decision-Activity_HITL</bpmn:incoming>
+      <bpmn:outgoing>edge_Activity_HITL-Gateway_Human</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:exclusiveGateway id="Gateway_Human" name="Human Decision">
+      <bpmn:incoming>edge_Activity_HITL-Gateway_Human</bpmn:incoming>
+      <bpmn:outgoing>edge_Gateway_Human-Activity_ManualPaid</bpmn:outgoing>
+      <bpmn:outgoing>edge_Gateway_Human-Activity_ManualDeny</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:sendTask id="Activity_ManualPaid" name="Manual Paid">
+      <bpmn:extensionElements>
+        <uipath:activity version="v1">
+          <uipath:type value="Intsvc.ActivityExecution" version="v1" />
+          <uipath:context>
+            <uipath:input name="connectorKey" type="string" value="uipath-google-drive" />
+            <uipath:input name="connection" type="string" value="=bindings.cl_drive_conn" />
+            <uipath:input name="folderKey" type="string" value="=bindings.cl_drive_folder" />
+            <uipath:input name="resourceKey" type="string" value="7bd5ef2d-5e53-49f4-8948-f871f6d7b5c7" />
+            <uipath:input name="operation" type="string" value="MoveFileorFolderV2" />
+            <uipath:input name="objectName" type="string" value="moveFileorFolderV2" />
+            <uipath:input name="method" type="string" value="PATCH" />
+            <uipath:input name="path" type="string" value="/moveFileorFolderV2" />
+            <uipath:input name="metadata" type="json"><![CDATA[{"designTimeMetadata":{"activityDesignerVersion":"2","activityDisplayName":"Move File or Folder","activityConfig":{"isCurated":true,"operation":null},"designTimeLookups":{"addParents":[{"id":"1nC19ICx6GkLnkuU14QYzKxTZpLOCFsU-","title":"Cascade-ManualReview"}]}},"metadataState":{"jsonSchema":{"type":"object"}},"telemetryData":{"operationType":"Update","objectName":"moveFileorFolderV2","connectorKey":"uipath-google-drive"},"inputMetadata":{},"errorState":{"hasError":false},"bindings":[]}]]></uipath:input>
+          </uipath:context>
+          <uipath:input name="alreadyExists" type="string" value="replace" target="query" />
+          <uipath:input name="addParents" type="string" value="1nC19ICx6GkLnkuU14QYzKxTZpLOCFsU-" target="query" />
+          <uipath:input name="fileId" type="string" value="=vars.response.ID" target="query" />
+          <uipath:output name="response" type="jsonSchema" source="=response" var="cl_move_manualpaid_resp" />
+          <uipath:output name="Error" type="jsonSchema" source="=Error" var="cl_move_manualpaid_err" />
+        </uipath:activity>
+      </bpmn:extensionElements>
+      <bpmn:incoming>edge_Gateway_Human-Activity_ManualPaid</bpmn:incoming>
+      <bpmn:outgoing>edge_Activity_ManualPaid-Activity_DF_ManualPaid</bpmn:outgoing>
+    </bpmn:sendTask>
+    <bpmn:sendTask id="Activity_DF_ManualPaid" name="Log Manual Paid to Data Fabric">
+      <bpmn:documentation>Persists the claim after a human adjudicator approves payment. CurrentStatus is "manually-paid".</bpmn:documentation>
+      <bpmn:extensionElements>
+        <uipath:activity version="v1">
+          <uipath:type value="Intsvc.ActivityExecution" version="v1" />
+          <uipath:context>
+            <uipath:input name="connectorKey" type="string" value="uipath-uipath-dataservice" />
+            <uipath:input name="connection" type="string" value="=bindings.cl_ds_conn3" />
+            <uipath:input name="folderKey" type="string" value="=bindings.cl_ds_folder3" />
+            <uipath:input name="resourceKey" type="string" value="97c48cba-eddc-486a-bd1e-642b2040a2eb" />
+            <uipath:input name="operation" type="string" value="CreateEntityRecordCurated" />
+            <uipath:input name="objectName" type="string" value="CreateEntityRecordCurated" />
+            <uipath:input name="method" type="string" value="POST" />
+            <uipath:input name="path" type="string" value="/v2/{entityName}/CreateEntityRecord" />
+            <uipath:input name="metadata" type="json"><![CDATA[{"designTimeMetadata":{"activityDesignerVersion":"2","activityDisplayName":"Create Entity Record","activityConfig":{"isCurated":true,"operation":null},"designTimeLookups":{"entityName":[{"id":"CascadeClaim","title":"CascadeClaim"}]},"manageProperties":["NetworkStatus","ClaimType","CPTCode","ServiceDate","AgentReason","PlaceOfService","AgentConfidence","ClaimID","CurrentStatus","BilledAmount","DiagnosisCode","MemberDOB","PriorAuthNumber","MemberID","ProviderName","RenderingProviderNPI","AgentQueue","MemberSex"]},"metadataState":{"jsonSchema":{"$schema":"http://json-schema.org/draft-07/schema#","type":"object","properties":{"UpdatedBy":{"title":"Updated by","$ref":"#/definitions/UpdatedBy"},"NetworkStatus":{"title":"Network status","type":"string"},"CreatedBy":{"title":"Created by","$ref":"#/definitions/CreatedBy"},"ClaimType":{"title":"Claim type","type":"string"},"CPTCode":{"title":"Cptcode","type":"string"},"ServiceDate":{"title":"Service date","type":"string"},"AgentReason":{"title":"Agent reason","type":"string"},"PlaceOfService":{"title":"Place of service","type":"string"},"AgentConfidence":{"title":"Agent confidence","type":"number"},"ClaimID":{"title":"Claim ID","type":"string"},"CurrentStatus":{"title":"Current status","type":"string"},"BilledAmount":{"title":"Billed amount","type":"number"},"CreateTime":{"title":"Create time","type":"string"},"DiagnosisCode":{"title":"Diagnosis code","type":"string"},"MemberDOB":{"title":"Member dob","type":"string"},"PriorAuthNumber":{"title":"Prior auth number","type":"string"},"MemberID":{"title":"Member ID","type":"string"},"ProviderName":{"title":"Provider name","type":"string"},"UpdateTime":{"title":"Update time","type":"string"},"RenderingProviderNPI":{"title":"Rendering provider npi","type":"string"},"Id":{"title":"Id","type":"string"},"AgentQueue":{"title":"Agent queue","type":"string"},"MemberSex":{"title":"Member sex","type":"string"}},"definitions":{"UpdatedBy":{"type":"object","properties":{"UpdateTime":{"title":"Updated by update time","type":"string"},"Name":{"title":"Updated by name","type":"string"},"Id":{"title":"Updated by ID","type":"string"},"CreateTime":{"title":"Updated by create time","type":"string"},"IsActive":{"title":"Updated by is active","type":"boolean"},"Type":{"title":"Updated by type","type":"integer"},"Email":{"title":"Updated by email","type":"string"}}},"CreatedBy":{"type":"object","properties":{"Type":{"title":"Created by type","type":"integer"},"UpdateTime":{"title":"Created by update time","type":"string"},"Id":{"title":"Created by ID","type":"string"},"Name":{"title":"Created by name","type":"string"},"Email":{"title":"Created by email","type":"string"},"CreateTime":{"title":"Created by create time","type":"string"},"IsActive":{"title":"Created by is active","type":"boolean"}}}}}},"telemetryData":{"operationType":"Create","objectName":"CreateEntityRecordCurated","connectorKey":"uipath-uipath-dataservice","primaryKeyName":"CreatedBy.Id,UpdatedBy.Id,Id"},"inputMetadata":{},"errorState":{"hasError":false},"bindings":[]}]]></uipath:input>
+          </uipath:context>
+          <uipath:input name="entityName" type="string" value="CascadeClaim" target="path" />
+          <uipath:input name="expansionLevel" type="string" value="3" target="query" />
+          <uipath:input name="body" type="json" target="body"><![CDATA[{"ClaimID":"=vars.cl_claimId","ServiceDate":"=vars.cl_serviceDate","MemberID":"=vars.cl_memberId","MemberDOB":"=vars.cl_memberDob","MemberSex":"=vars.cl_memberSex","NetworkStatus":"=vars.cl_networkStatus","ProviderName":"=vars.cl_providerName","RenderingProviderNPI":"=vars.cl_npi","ClaimType":"=vars.cl_claimType","PlaceOfService":"=vars.cl_pos","CPTCode":"=vars.cl_cpt","DiagnosisCode":"=vars.cl_dx","BilledAmount":"=vars.cl_billed","PriorAuthNumber":"=vars.cl_priorAuth","CurrentStatus":"manually-paid","AgentReason":"=vars.reason","AgentConfidence":"=vars.confidence","AgentQueue":"=vars.queue"}]]></uipath:input>
+          <uipath:output name="CreatedBy.Id" type="string" source="=response.CreatedBy.Id" var="createdById4" />
+          <uipath:output name="UpdatedBy.Id" type="string" source="=response.UpdatedBy.Id" var="updatedById4" />
+          <uipath:output name="Id" type="string" source="=response.Id" var="cl_df_manualpaid_id" />
+          <uipath:output name="response" type="jsonSchema" source="=response" var="response9" />
+          <uipath:output name="Error" type="jsonSchema" source="=Error" var="cl_df_manualpaid_err" />
+        </uipath:activity>
+      </bpmn:extensionElements>
+      <bpmn:incoming>edge_Activity_ManualPaid-Activity_DF_ManualPaid</bpmn:incoming>
+      <bpmn:outgoing>edge_Activity_DF_ManualPaid-Activity_Q_ManualPaid</bpmn:outgoing>
+    </bpmn:sendTask>
+    <bpmn:sendTask id="Activity_Q_ManualPaid" name="Add to Queue: Manual Review">
+      <bpmn:extensionElements>
+        <uipath:activity version="v1">
+          <uipath:type value="Orchestrator.CreateQueueItem" version="v2" />
+          <uipath:context>
+            <uipath:input name="name" type="string" value="=bindings.cl_q4_name" />
+            <uipath:input name="folderPath" type="string" value="=bindings.cl_q4_path" />
+            <uipath:input name="_label" type="string" value="CascadeClaims_ManualReview" />
+            <uipath:inputSchema type="jsonSchema"><![CDATA[{"$schema":"http://json-schema.org/draft-07/schema#","type":"object","properties":{"SpecificContent":{"type":"object"},"DueDate":{"type":"datetime"},"DeferDate":{"type":"datetime"},"Priority":{"type":"dropdown"},"Reference":{"type":"string"}},"required":[]}]]></uipath:inputSchema>
+          </uipath:context>
+          <uipath:input name="ItemData" type="json" target="body"><![CDATA[{"SpecificContent":{"ClaimID":"=vars.cl_claimId","ServiceDate":"=vars.cl_serviceDate","MemberID":"=vars.cl_memberId","NetworkStatus":"=vars.cl_networkStatus","ProviderName":"=vars.cl_providerName","ClaimType":"=vars.cl_claimType","CPTCode":"=vars.cl_cpt","DiagnosisCode":"=vars.cl_dx","BilledAmount":"=vars.cl_billed","PriorAuthNumber":"=vars.cl_priorAuth","AgentQueue":"=vars.queue","AgentReason":"=vars.reason","AgentConfidence":"=vars.confidence","CurrentStatus":"manually-paid"},"DueDate":null,"DeferDate":null,"Priority":null,"Reference":"=vars.cl_claimId"}]]></uipath:input>
+          <uipath:output name="response" type="jsonSchema" source="=result" var="response5" />
+          <uipath:output name="Error" type="jsonSchema" source="=Error" var="cl_q_manualpaid_err" />
+        </uipath:activity>
+      </bpmn:extensionElements>
+      <bpmn:incoming>edge_Activity_DF_ManualPaid-Activity_Q_ManualPaid</bpmn:incoming>
+    </bpmn:sendTask>
+    <bpmn:sendTask id="Activity_ManualDeny" name="Manual Deny">
+      <bpmn:extensionElements>
+        <uipath:activity version="v1">
+          <uipath:type value="Intsvc.ActivityExecution" version="v1" />
+          <uipath:context>
+            <uipath:input name="connectorKey" type="string" value="uipath-google-drive" />
+            <uipath:input name="connection" type="string" value="=bindings.cl_drive_conn" />
+            <uipath:input name="folderKey" type="string" value="=bindings.cl_drive_folder" />
+            <uipath:input name="resourceKey" type="string" value="7bd5ef2d-5e53-49f4-8948-f871f6d7b5c7" />
+            <uipath:input name="operation" type="string" value="MoveFileorFolderV2" />
+            <uipath:input name="objectName" type="string" value="moveFileorFolderV2" />
+            <uipath:input name="method" type="string" value="PATCH" />
+            <uipath:input name="path" type="string" value="/moveFileorFolderV2" />
+            <uipath:input name="metadata" type="json"><![CDATA[{"designTimeMetadata":{"activityDesignerVersion":"2","activityDisplayName":"Move File or Folder","activityConfig":{"isCurated":true,"operation":null},"designTimeLookups":{"addParents":[{"id":"1GDZGftl5aWTnOn4IPfYO_IHq0d9ElN8s","title":"Cascade-AutoDenied"}]}},"metadataState":{"jsonSchema":{"type":"object"}},"telemetryData":{"operationType":"Update","objectName":"moveFileorFolderV2","connectorKey":"uipath-google-drive"},"inputMetadata":{},"errorState":{"hasError":false},"bindings":[]}]]></uipath:input>
+          </uipath:context>
+          <uipath:input name="alreadyExists" type="string" value="replace" target="query" />
+          <uipath:input name="fileId" type="string" value="=vars.response.ID" target="query" />
+          <uipath:input name="addParents" type="string" value="1GDZGftl5aWTnOn4IPfYO_IHq0d9ElN8s" target="query" />
+          <uipath:output name="response" type="jsonSchema" source="=response" var="cl_move_manualdeny_resp" />
+          <uipath:output name="Error" type="jsonSchema" source="=Error" var="cl_move_manualdeny_err" />
+        </uipath:activity>
+      </bpmn:extensionElements>
+      <bpmn:incoming>edge_Gateway_Human-Activity_ManualDeny</bpmn:incoming>
+      <bpmn:outgoing>edge_Activity_ManualDeny-Activity_DF_ManualDeny</bpmn:outgoing>
+    </bpmn:sendTask>
+    <bpmn:sendTask id="Activity_DF_ManualDeny" name="Log Manual Deny to Data Fabric">
+      <bpmn:documentation>Persists the claim after a human adjudicator denies payment. CurrentStatus is "manually-denied".</bpmn:documentation>
+      <bpmn:extensionElements>
+        <uipath:activity version="v1">
+          <uipath:type value="Intsvc.ActivityExecution" version="v1" />
+          <uipath:context>
+            <uipath:input name="connectorKey" type="string" value="uipath-uipath-dataservice" />
+            <uipath:input name="connection" type="string" value="=bindings.cl_ds_conn3" />
+            <uipath:input name="folderKey" type="string" value="=bindings.cl_ds_folder3" />
+            <uipath:input name="resourceKey" type="string" value="97c48cba-eddc-486a-bd1e-642b2040a2eb" />
+            <uipath:input name="operation" type="string" value="CreateEntityRecordCurated" />
+            <uipath:input name="objectName" type="string" value="CreateEntityRecordCurated" />
+            <uipath:input name="method" type="string" value="POST" />
+            <uipath:input name="path" type="string" value="/v2/{entityName}/CreateEntityRecord" />
+            <uipath:input name="metadata" type="json"><![CDATA[{"designTimeMetadata":{"activityDesignerVersion":"2","activityDisplayName":"Create Entity Record","activityConfig":{"isCurated":true,"operation":null},"designTimeLookups":{"entityName":[{"id":"CascadeClaim","title":"CascadeClaim"}]},"manageProperties":["NetworkStatus","ClaimType","CPTCode","ServiceDate","AgentReason","PlaceOfService","AgentConfidence","ClaimID","CurrentStatus","BilledAmount","DiagnosisCode","MemberDOB","PriorAuthNumber","MemberID","ProviderName","RenderingProviderNPI","AgentQueue","MemberSex"]},"metadataState":{"jsonSchema":{"$schema":"http://json-schema.org/draft-07/schema#","type":"object","properties":{"UpdatedBy":{"title":"Updated by","$ref":"#/definitions/UpdatedBy"},"NetworkStatus":{"title":"Network status","type":"string"},"CreatedBy":{"title":"Created by","$ref":"#/definitions/CreatedBy"},"ClaimType":{"title":"Claim type","type":"string"},"CPTCode":{"title":"Cptcode","type":"string"},"ServiceDate":{"title":"Service date","type":"string"},"AgentReason":{"title":"Agent reason","type":"string"},"PlaceOfService":{"title":"Place of service","type":"string"},"AgentConfidence":{"title":"Agent confidence","type":"number"},"ClaimID":{"title":"Claim ID","type":"string"},"CurrentStatus":{"title":"Current status","type":"string"},"BilledAmount":{"title":"Billed amount","type":"number"},"CreateTime":{"title":"Create time","type":"string"},"DiagnosisCode":{"title":"Diagnosis code","type":"string"},"MemberDOB":{"title":"Member dob","type":"string"},"PriorAuthNumber":{"title":"Prior auth number","type":"string"},"MemberID":{"title":"Member ID","type":"string"},"ProviderName":{"title":"Provider name","type":"string"},"UpdateTime":{"title":"Update time","type":"string"},"RenderingProviderNPI":{"title":"Rendering provider npi","type":"string"},"Id":{"title":"Id","type":"string"},"AgentQueue":{"title":"Agent queue","type":"string"},"MemberSex":{"title":"Member sex","type":"string"}},"definitions":{"UpdatedBy":{"type":"object","properties":{"UpdateTime":{"title":"Updated by update time","type":"string"},"Name":{"title":"Updated by name","type":"string"},"Id":{"title":"Updated by ID","type":"string"},"CreateTime":{"title":"Updated by create time","type":"string"},"IsActive":{"title":"Updated by is active","type":"boolean"},"Type":{"title":"Updated by type","type":"integer"},"Email":{"title":"Updated by email","type":"string"}}},"CreatedBy":{"type":"object","properties":{"Type":{"title":"Created by type","type":"integer"},"UpdateTime":{"title":"Created by update time","type":"string"},"Id":{"title":"Created by ID","type":"string"},"Name":{"title":"Created by name","type":"string"},"Email":{"title":"Created by email","type":"string"},"CreateTime":{"title":"Created by create time","type":"string"},"IsActive":{"title":"Created by is active","type":"boolean"}}}}}},"telemetryData":{"operationType":"Create","objectName":"CreateEntityRecordCurated","connectorKey":"uipath-uipath-dataservice","primaryKeyName":"CreatedBy.Id,UpdatedBy.Id,Id"},"inputMetadata":{},"errorState":{"hasError":false},"bindings":[]}]]></uipath:input>
+          </uipath:context>
+          <uipath:input name="entityName" type="string" value="CascadeClaim" target="path" />
+          <uipath:input name="expansionLevel" type="string" value="3" target="query" />
+          <uipath:input name="body" type="json" target="body"><![CDATA[{"ClaimID":"=vars.cl_claimId","ServiceDate":"=vars.cl_serviceDate","MemberID":"=vars.cl_memberId","MemberDOB":"=vars.cl_memberDob","MemberSex":"=vars.cl_memberSex","NetworkStatus":"=vars.cl_networkStatus","ProviderName":"=vars.cl_providerName","RenderingProviderNPI":"=vars.cl_npi","ClaimType":"=vars.cl_claimType","PlaceOfService":"=vars.cl_pos","CPTCode":"=vars.cl_cpt","DiagnosisCode":"=vars.cl_dx","BilledAmount":"=vars.cl_billed","PriorAuthNumber":"=vars.cl_priorAuth","CurrentStatus":"manually-denied","AgentReason":"=vars.reason","AgentConfidence":"=vars.confidence","AgentQueue":"=vars.queue"}]]></uipath:input>
+          <uipath:output name="CreatedBy.Id" type="string" source="=response.CreatedBy.Id" var="createdById5" />
+          <uipath:output name="UpdatedBy.Id" type="string" source="=response.UpdatedBy.Id" var="updatedById5" />
+          <uipath:output name="Id" type="string" source="=response.Id" var="cl_df_manualdeny_id" />
+          <uipath:output name="response" type="jsonSchema" source="=response" var="response10" />
+          <uipath:output name="Error" type="jsonSchema" source="=Error" var="cl_df_manualdeny_err" />
+        </uipath:activity>
+      </bpmn:extensionElements>
+      <bpmn:incoming>edge_Activity_ManualDeny-Activity_DF_ManualDeny</bpmn:incoming>
+      <bpmn:outgoing>edge_Activity_DF_ManualDeny-Activity_Q_ManualDeny</bpmn:outgoing>
+    </bpmn:sendTask>
+    <bpmn:sendTask id="Activity_Q_ManualDeny" name="Add to Queue: Manual Review (Denied)">
+      <bpmn:extensionElements>
+        <uipath:activity version="v1">
+          <uipath:type value="Orchestrator.CreateQueueItem" version="v2" />
+          <uipath:context>
+            <uipath:input name="name" type="string" value="=bindings.cl_q4_name" />
+            <uipath:input name="folderPath" type="string" value="=bindings.cl_q5_path" />
+            <uipath:input name="_label" type="string" value="CascadeClaims_ManualReview" />
+            <uipath:inputSchema type="jsonSchema"><![CDATA[{"$schema":"http://json-schema.org/draft-07/schema#","type":"object","properties":{"SpecificContent":{"type":"object"},"DueDate":{"type":"datetime"},"DeferDate":{"type":"datetime"},"Priority":{"type":"dropdown"},"Reference":{"type":"string"}},"required":[]}]]></uipath:inputSchema>
+          </uipath:context>
+          <uipath:input name="ItemData" type="json" target="body"><![CDATA[{"SpecificContent":{"ClaimID":"=vars.cl_claimId","ServiceDate":"=vars.cl_serviceDate","MemberID":"=vars.cl_memberId","NetworkStatus":"=vars.cl_networkStatus","ProviderName":"=vars.cl_providerName","ClaimType":"=vars.cl_claimType","CPTCode":"=vars.cl_cpt","DiagnosisCode":"=vars.cl_dx","BilledAmount":"=vars.cl_billed","PriorAuthNumber":"=vars.cl_priorAuth","AgentQueue":"=vars.queue","AgentReason":"=vars.reason","AgentConfidence":"=vars.confidence","CurrentStatus":"manually-denied"},"DueDate":null,"DeferDate":null,"Priority":null,"Reference":"=vars.cl_claimId"}]]></uipath:input>
+          <uipath:output name="Error" type="jsonSchema" source="=Error" var="cl_q_manualdeny_err" />
+        </uipath:activity>
+      </bpmn:extensionElements>
+      <bpmn:incoming>edge_Activity_DF_ManualDeny-Activity_Q_ManualDeny</bpmn:incoming>
+    </bpmn:sendTask>
+    <bpmn:sequenceFlow id="edge_Event_ClaimUploaded-Activity_ExtractClaim" sourceRef="Event_ClaimUploaded" targetRef="Activity_ExtractClaim" />
+    <bpmn:sequenceFlow id="edge_Activity_ExtractClaim-Activity_ClaimsAgent" sourceRef="Activity_ExtractClaim" targetRef="Activity_ClaimsAgent" />
+    <bpmn:sequenceFlow id="edge_Activity_ClaimsAgent-Gateway_Decision" sourceRef="Activity_ClaimsAgent" targetRef="Gateway_Decision" />
+    <bpmn:sequenceFlow id="edge_Gateway_Decision-Activity_AutoPay" name="Auto-Pay" sourceRef="Gateway_Decision" targetRef="Activity_AutoPay">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">=vars.queue == "auto-pay" &amp;&amp; vars.confidence &gt;= 0.9</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="edge_Gateway_Decision-Activity_AutoDeny" name="Auto-Deny" sourceRef="Gateway_Decision" targetRef="Activity_AutoDeny">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">=vars.queue == "auto-deny" &amp;&amp; vars.confidence &gt;= 0.9</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="edge_Gateway_Decision-Activity_SIUReferral" name="SIU Referral" sourceRef="Gateway_Decision" targetRef="Activity_SIUReferral">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">=vars.queue == "siu-referral" &amp;&amp; vars.confidence &gt;= 0.9</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="edge_Gateway_Decision-Activity_HITL" name="Manual Review" sourceRef="Gateway_Decision" targetRef="Activity_HITL">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">=vars.queue == null || vars.queue == "manual-review" || vars.confidence == null || vars.confidence &lt; 0.9 || (vars.queue != "auto-pay" &amp;&amp; vars.queue != "auto-deny" &amp;&amp; vars.queue != "siu-referral")</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="edge_Activity_HITL-Gateway_Human" sourceRef="Activity_HITL" targetRef="Gateway_Human" />
+    <bpmn:sequenceFlow id="edge_Gateway_Human-Activity_ManualPaid" name="Approved" sourceRef="Gateway_Human" targetRef="Activity_ManualPaid">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">=vars.cl_hitl_action == "approve"</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="edge_Gateway_Human-Activity_ManualDeny" name="Denied" sourceRef="Gateway_Human" targetRef="Activity_ManualDeny">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">=vars.cl_hitl_action == "reject"</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="edge_Activity_AutoPay-Activity_DF_AutoPay" sourceRef="Activity_AutoPay" targetRef="Activity_DF_AutoPay" />
+    <bpmn:sequenceFlow id="edge_Activity_DF_AutoPay-Activity_Q_AutoPay" sourceRef="Activity_DF_AutoPay" targetRef="Activity_Q_AutoPay" />
+    <bpmn:sequenceFlow id="edge_Activity_AutoDeny-Activity_DF_AutoDeny" sourceRef="Activity_AutoDeny" targetRef="Activity_DF_AutoDeny" />
+    <bpmn:sequenceFlow id="edge_Activity_DF_AutoDeny-Activity_Q_AutoDeny" sourceRef="Activity_DF_AutoDeny" targetRef="Activity_Q_AutoDeny" />
+    <bpmn:sequenceFlow id="edge_Activity_SIUReferral-Activity_DF_SIUReferral" sourceRef="Activity_SIUReferral" targetRef="Activity_DF_SIUReferral" />
+    <bpmn:sequenceFlow id="edge_Activity_DF_SIUReferral-Activity_Q_SIUReferral" sourceRef="Activity_DF_SIUReferral" targetRef="Activity_Q_SIUReferral" />
+    <bpmn:sequenceFlow id="edge_Activity_ManualPaid-Activity_DF_ManualPaid" sourceRef="Activity_ManualPaid" targetRef="Activity_DF_ManualPaid" />
+    <bpmn:sequenceFlow id="edge_Activity_DF_ManualPaid-Activity_Q_ManualPaid" sourceRef="Activity_DF_ManualPaid" targetRef="Activity_Q_ManualPaid" />
+    <bpmn:sequenceFlow id="edge_Activity_ManualDeny-Activity_DF_ManualDeny" sourceRef="Activity_ManualDeny" targetRef="Activity_DF_ManualDeny" />
+    <bpmn:sequenceFlow id="edge_Activity_DF_ManualDeny-Activity_Q_ManualDeny" sourceRef="Activity_DF_ManualDeny" targetRef="Activity_Q_ManualDeny" />
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="BPMNDiagram_Claims">
+    <bpmndi:BPMNPlane id="BPMNPlane_Claims" bpmnElement="Process_Claims">
+      <bpmndi:BPMNShape id="S_Event_ClaimUploaded" bpmnElement="Event_ClaimUploaded">
+        <dc:Bounds x="100" y="400" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="100" y="441" width="36" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_Activity_ExtractClaim" bpmnElement="Activity_ExtractClaim">
+        <dc:Bounds x="184" y="378" width="120" height="80" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="184" y="463" width="120" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_Activity_ClaimsAgent" bpmnElement="Activity_ClaimsAgent">
+        <dc:Bounds x="354" y="378" width="120" height="80" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="354" y="463" width="120" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_Gateway_Decision" bpmnElement="Gateway_Decision">
+        <dc:Bounds x="524" y="393" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="524" y="448" width="50" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_Activity_AutoPay" bpmnElement="Activity_AutoPay">
+        <dc:Bounds x="624" y="178" width="120" height="80" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="624" y="263" width="120" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_Activity_DF_AutoPay" bpmnElement="Activity_DF_AutoPay">
+        <dc:Bounds x="784" y="178" width="120" height="80" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="784" y="263" width="120" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_Activity_Q_AutoPay" bpmnElement="Activity_Q_AutoPay">
+        <dc:Bounds x="944" y="178" width="120" height="80" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="944" y="263" width="120" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_Activity_AutoDeny" bpmnElement="Activity_AutoDeny">
+        <dc:Bounds x="624" y="298" width="120" height="80" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="624" y="383" width="120" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_Activity_DF_AutoDeny" bpmnElement="Activity_DF_AutoDeny">
+        <dc:Bounds x="784" y="298" width="120" height="80" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="784" y="383" width="120" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_Activity_Q_AutoDeny" bpmnElement="Activity_Q_AutoDeny">
+        <dc:Bounds x="944" y="298" width="120" height="80" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="944" y="383" width="120" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_Activity_SIUReferral" bpmnElement="Activity_SIUReferral">
+        <dc:Bounds x="624" y="418" width="120" height="80" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="624" y="503" width="120" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_Activity_DF_SIUReferral" bpmnElement="Activity_DF_SIUReferral">
+        <dc:Bounds x="784" y="418" width="120" height="80" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="784" y="503" width="120" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_Activity_Q_SIUReferral" bpmnElement="Activity_Q_SIUReferral">
+        <dc:Bounds x="944" y="418" width="120" height="80" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="944" y="503" width="120" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_Activity_HITL" bpmnElement="Activity_HITL">
+        <dc:Bounds x="624" y="538" width="120" height="80" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="624" y="623" width="120" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_Gateway_Human" bpmnElement="Gateway_Human">
+        <dc:Bounds x="784" y="553" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="784" y="608" width="50" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_Activity_ManualPaid" bpmnElement="Activity_ManualPaid">
+        <dc:Bounds x="884" y="538" width="120" height="80" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="884" y="623" width="120" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_Activity_DF_ManualPaid" bpmnElement="Activity_DF_ManualPaid">
+        <dc:Bounds x="1044" y="538" width="120" height="80" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1044" y="623" width="120" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_Activity_Q_ManualPaid" bpmnElement="Activity_Q_ManualPaid">
+        <dc:Bounds x="1204" y="538" width="120" height="80" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1204" y="623" width="120" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_Activity_ManualDeny" bpmnElement="Activity_ManualDeny">
+        <dc:Bounds x="884" y="678" width="120" height="80" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="884" y="763" width="120" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_Activity_DF_ManualDeny" bpmnElement="Activity_DF_ManualDeny">
+        <dc:Bounds x="1044" y="678" width="120" height="80" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1044" y="763" width="120" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_Activity_Q_ManualDeny" bpmnElement="Activity_Q_ManualDeny">
+        <dc:Bounds x="1204" y="678" width="120" height="80" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1204" y="763" width="120" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="BPMNEdge_edge_Event_ClaimUploaded-Activity_ExtractClaim" bpmnElement="edge_Event_ClaimUploaded-Activity_ExtractClaim">
+        <di:waypoint x="136" y="418" />
+        <di:waypoint x="184" y="418" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="BPMNEdge_edge_Activity_ExtractClaim-Activity_ClaimsAgent" bpmnElement="edge_Activity_ExtractClaim-Activity_ClaimsAgent">
+        <di:waypoint x="304" y="418" />
+        <di:waypoint x="354" y="418" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="BPMNEdge_edge_Activity_ClaimsAgent-Gateway_Decision" bpmnElement="edge_Activity_ClaimsAgent-Gateway_Decision">
+        <di:waypoint x="474" y="418" />
+        <di:waypoint x="524" y="418" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="BPMNEdge_edge_Gateway_Decision-Activity_AutoPay" bpmnElement="edge_Gateway_Decision-Activity_AutoPay">
+        <di:waypoint x="549" y="393" />
+        <di:waypoint x="549" y="218" />
+        <di:waypoint x="624" y="218" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="BPMNEdge_edge_Gateway_Decision-Activity_AutoDeny" bpmnElement="edge_Gateway_Decision-Activity_AutoDeny">
+        <di:waypoint x="574" y="418" />
+        <di:waypoint x="600" y="418" />
+        <di:waypoint x="600" y="338" />
+        <di:waypoint x="624" y="338" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="BPMNEdge_edge_Gateway_Decision-Activity_SIUReferral" bpmnElement="edge_Gateway_Decision-Activity_SIUReferral">
+        <di:waypoint x="574" y="418" />
+        <di:waypoint x="600" y="418" />
+        <di:waypoint x="600" y="458" />
+        <di:waypoint x="624" y="458" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="BPMNEdge_edge_Gateway_Decision-Activity_HITL" bpmnElement="edge_Gateway_Decision-Activity_HITL">
+        <di:waypoint x="549" y="443" />
+        <di:waypoint x="549" y="578" />
+        <di:waypoint x="624" y="578" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="BPMNEdge_edge_Activity_HITL-Gateway_Human" bpmnElement="edge_Activity_HITL-Gateway_Human">
+        <di:waypoint x="744" y="578" />
+        <di:waypoint x="784" y="578" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="BPMNEdge_edge_Gateway_Human-Activity_ManualPaid" bpmnElement="edge_Gateway_Human-Activity_ManualPaid">
+        <di:waypoint x="834" y="578" />
+        <di:waypoint x="884" y="578" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="BPMNEdge_edge_Gateway_Human-Activity_ManualDeny" bpmnElement="edge_Gateway_Human-Activity_ManualDeny">
+        <di:waypoint x="809" y="603" />
+        <di:waypoint x="809" y="718" />
+        <di:waypoint x="884" y="718" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="BPMNEdge_edge_Activity_AutoPay-Activity_DF_AutoPay" bpmnElement="edge_Activity_AutoPay-Activity_DF_AutoPay">
+        <di:waypoint x="744" y="218" />
+        <di:waypoint x="784" y="218" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="BPMNEdge_edge_Activity_DF_AutoPay-Activity_Q_AutoPay" bpmnElement="edge_Activity_DF_AutoPay-Activity_Q_AutoPay">
+        <di:waypoint x="904" y="218" />
+        <di:waypoint x="944" y="218" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="BPMNEdge_edge_Activity_AutoDeny-Activity_DF_AutoDeny" bpmnElement="edge_Activity_AutoDeny-Activity_DF_AutoDeny">
+        <di:waypoint x="744" y="338" />
+        <di:waypoint x="784" y="338" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="BPMNEdge_edge_Activity_DF_AutoDeny-Activity_Q_AutoDeny" bpmnElement="edge_Activity_DF_AutoDeny-Activity_Q_AutoDeny">
+        <di:waypoint x="904" y="338" />
+        <di:waypoint x="944" y="338" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="BPMNEdge_edge_Activity_SIUReferral-Activity_DF_SIUReferral" bpmnElement="edge_Activity_SIUReferral-Activity_DF_SIUReferral">
+        <di:waypoint x="744" y="458" />
+        <di:waypoint x="784" y="458" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="BPMNEdge_edge_Activity_DF_SIUReferral-Activity_Q_SIUReferral" bpmnElement="edge_Activity_DF_SIUReferral-Activity_Q_SIUReferral">
+        <di:waypoint x="904" y="458" />
+        <di:waypoint x="944" y="458" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="BPMNEdge_edge_Activity_ManualPaid-Activity_DF_ManualPaid" bpmnElement="edge_Activity_ManualPaid-Activity_DF_ManualPaid">
+        <di:waypoint x="1004" y="578" />
+        <di:waypoint x="1044" y="578" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="BPMNEdge_edge_Activity_DF_ManualPaid-Activity_Q_ManualPaid" bpmnElement="edge_Activity_DF_ManualPaid-Activity_Q_ManualPaid">
+        <di:waypoint x="1164" y="578" />
+        <di:waypoint x="1204" y="578" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="BPMNEdge_edge_Activity_ManualDeny-Activity_DF_ManualDeny" bpmnElement="edge_Activity_ManualDeny-Activity_DF_ManualDeny">
+        <di:waypoint x="1004" y="718" />
+        <di:waypoint x="1044" y="718" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="BPMNEdge_edge_Activity_DF_ManualDeny-Activity_Q_ManualDeny" bpmnElement="edge_Activity_DF_ManualDeny-Activity_Q_ManualDeny">
+        <di:waypoint x="1164" y="718" />
+        <di:waypoint x="1204" y="718" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

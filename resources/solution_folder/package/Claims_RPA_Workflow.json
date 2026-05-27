@@ -1,0 +1,26 @@
+{
+  "docVersion": "1.0.0",
+  "resource": {
+    "name": "Claims_RPA_Workflow",
+    "kind": "package",
+    "apiVersion": "orchestrator.uipath.com/v1",
+    "projectKey": "906dbf71-9a05-4a87-983c-e6337a019aff",
+    "isOverridable": true,
+    "dependencies": [],
+    "runtimeDependencies": [],
+    "files": [],
+    "folders": [
+      {
+        "fullyQualifiedName": "solution_folder"
+      }
+    ],
+    "spec": {
+      "fileName": null,
+      "fileReference": null,
+      "name": "Claims_RPA_Workflow",
+      "description": null
+    },
+    "locks": [],
+    "key": "60463253-12a6-463c-8a3b-3b6b751bf70a"
+  }
+}

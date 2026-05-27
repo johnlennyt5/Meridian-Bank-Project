@@ -1,0 +1,84 @@
+{
+  "$schema": "https://cloud.uipath.com/draft/2024-12/entry-point",
+  "$id": "entry-points.json",
+  "entryPoints": [
+    {
+      "filePath": "Main.xaml",
+      "uniqueId": "d5b4dfc4-aea3-4461-85a8-96043e99648d",
+      "type": "Process",
+      "input": {
+        "type": "object",
+        "properties": {
+          "FileURL": {
+            "type": "string",
+            "description": "Google Drive URL of the claim PDF in Cascade-Inbox. Set by the BPMN trigger from vars.response.URL."
+          }
+        },
+        "required": []
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "ClaimID": {
+            "type": "string",
+            "description": "Unique claim identifier extracted from the PDF (e.g., CL-2026-DEMO-001)."
+          },
+          "ServiceDate": {
+            "type": "string",
+            "description": "Date the medical service was rendered (YYYY-MM-DD)"
+          },
+          "MemberID": {
+            "type": "string",
+            "description": "Cascade Health member identifier (CHP-XXXXXXXX)."
+          },
+          "MemberDOB": {
+            "type": "string",
+            "description": "Member date of birth (YYYY-MM-DD). Persisted for audit; excluded from agent routing logic"
+          },
+          "MemberSex": {
+            "type": "string",
+            "description": "Member sex (M or F). Persisted for audit; excluded from agent routing logic."
+          },
+          "NetworkStatus": {
+            "type": "string",
+            "description": "In-Network or Out-of-Network. Critical for routing — out-of-network non-emergency triggers auto-deny"
+          },
+          "ProviderName": {
+            "type": "string",
+            "description": "Rendering provider's name."
+          },
+          "RenderingProviderNPI": {
+            "type": "string",
+            "description": "National Provider Identifier — 10-digit federal provider ID. Persisted for audit."
+          },
+          "ClaimType": {
+            "type": "string",
+            "description": "Outpatient subcategory (Outpatient Visit, Lab, Imaging, Therapy, Procedure)."
+          },
+          "PlaceOfService": {
+            "type": "string",
+            "description": "CMS POS code: 11 Office, 22 Outpatient Hospital, 23 ER, 81 Independent Lab."
+          },
+          "CPTCode": {
+            "type": "string",
+            "description": "HCPCS/CPT procedure code (e.g., 99213)."
+          },
+          "DiagnosisCode": {
+            "type": "string",
+            "description": "ICD-9 diagnosis code (e.g., 4019)."
+          },
+          "PriorAuthNumber": {
+            "type": "string",
+            "description": "Prior authorization number (PA-2026-XXXXX) or \"N/A\" if not required."
+          },
+          "BilledAmount": {
+            "type": "number",
+            "minimum": -1.7976931348623157E+308,
+            "maximum": 1.7976931348623157E+308,
+            "description": "Total amount billed in USD. Drives the SIU and manual-review thresholds."
+          }
+        }
+      }
+    }
+  ]
+}

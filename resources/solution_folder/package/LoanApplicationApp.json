@@ -1,0 +1,26 @@
+{
+  "docVersion": "1.0.0",
+  "resource": {
+    "name": "LoanApplicationApp",
+    "kind": "package",
+    "apiVersion": "orchestrator.uipath.com/v1",
+    "projectKey": "2701b147-bf7b-495f-88b6-16386e3b3b11",
+    "isOverridable": true,
+    "dependencies": [],
+    "runtimeDependencies": [],
+    "files": [],
+    "folders": [
+      {
+        "fullyQualifiedName": "solution_folder"
+      }
+    ],
+    "spec": {
+      "fileName": null,
+      "fileReference": null,
+      "name": "LoanApplicationApp",
+      "description": null
+    },
+    "locks": [],
+    "key": "a1bec3ed-bacb-4701-b08c-d020812cc2f4"
+  }
+}

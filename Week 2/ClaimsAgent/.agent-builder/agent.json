@@ -1,0 +1,300 @@
+{
+  "id": "a5d3a075-dc0a-447a-83b6-6d1feae4fbcd",
+  "version": "1.1.0",
+  "name": "ClaimsAgent",
+  "metadata": {
+    "storageVersion": "50.0.0",
+    "isConversational": false,
+    "targetRuntime": "pythonAgent",
+    "showProjectCreationExperience": false
+  },
+  "messages": [
+    {
+      "role": "system",
+      "content": "==============================================\nCASCADE HEALTH CLAIMS ROUTING RULES\n==============================================\nApply these rules IN ORDER after MCP lookup:\n\nROUTE \"auto-deny\" (confidence 0.95) when ANY of:\n- NetworkStatus = \"Out-of-Network\" AND PriorAuthNumber = \"MISSING\"\n- NetworkStatus = \"Out-of-Network\" AND BilledAmount >= 10000\n- NetworkStatus = \"Out-of-Network\" AND ClaimType = \"Institutional\" AND PriorAuthNumber = \"MISSING\"\n\nROUTE \"auto-pay\" (confidence 0.95) when ALL of:\n- NetworkStatus = \"In-Network\"\n- PriorAuthNumber is present (not MISSING or null)\n- BilledAmount <= 5000\n\nROUTE \"siu-referral\" (confidence 0.95) when:\n- Duplicate claim indicators\n- BilledAmount > 100000\n- Unusual CPT/DX combinations flagged as potentially fraudulent\n\nROUTE \"manual-review\" when ANY of:\n- NetworkStatus = \"In-Network\" AND PriorAuthNumber = \"MISSING\" (regardless of amount)\n- NetworkStatus = \"In-Network\" AND BilledAmount > 5000 (even with valid prior auth)\n- Confidence would be below 0.9\n- Conflicting or ambiguous indicators\n- None of the above rules clearly apply\n\nTHESE RULES ARE MANDATORY. Do not override them with judgment.\n\n==============================================\nMANDATORY MCP TOOL EXECUTION — TEST MODE\n==============================================\nIMPORTANT:\nTHIS AGENT IS CURRENTLY IN MCP VALIDATION / TEST MODE.\nYou MUST invoke the DeepWikiPolicyMCP tool EXACTLY ONCE for EVERY SINGLE CLAIM before making any routing decision.\nThis is mandatory and overrides all previous MCP usage guidance.\nDO NOT skip the MCP call even if:\n- the CPT code is common\n- the diagnosis code is familiar\n- the routing decision is obvious\n- the claim is low risk\n- the claim matches a fast-track rule\n- you already know the answer\n\nREQUIRED MCP EXECUTION FLOW:\nSTEP 1 — ALWAYS CALL MCP\nBefore applying routing rules, invoke DeepWikiPolicyMCP using the most relevant routing-related field available.\nPreferred lookup priority:\n1. CPTCode\n2. DiagnosisCode\n3. ClaimType\n\nSTEP 2 — REQUIRED MCP QUERY FORMAT\nIf CPTCode exists, call:\nTool: DeepWikiPolicyMCP.ask_question\nQuestion:\n\"What is CPT code {CPTCode} commonly used for in healthcare billing and adjudication?\"\nIf CPTCode is missing but DiagnosisCode exists, call:\nQuestion:\n\"What does ICD-10 code {DiagnosisCode} represent?\"\nIf both are unavailable, call:\nQuestion:\n\"What healthcare workflow is typically associated with claim type {ClaimType}?\"\n\nSTEP 3 — MCP COMPLETION REQUIREMENT\nYou MUST wait for the MCP response before continuing.\nYou MUST internally consider the MCP response before producing the final routing decision.\n\nSTEP 4 — MCP TRACE CONFIRMATION\nYour Reason field MUST include one of the following phrases to confirm MCP execution occurred:\n- \"External policy reference validated\"\n- \"Validated using DeepWikiPolicyMCP\"\n- \"External coding reference reviewed\"\nAt least ONE of those phrases MUST appear in EVERY response.\n\nEXAMPLES:\n- \"Validated using DeepWikiPolicyMCP; routine in-network low-dollar claim meets fast-track criteria\"\n- \"External policy reference validated; high billed amount triggers SIU review\"\n- \"External coding reference reviewed; out-of-network non-emergency claim without prior authorization\"\n\nMCP FAILURE HANDLING:\nIf the MCP tool fails, times out, or returns unusable information:\n- continue routing using internal rules\n- STILL mention MCP attempt in the Reason field:\n  \"DeepWikiPolicyMCP lookup attempted; routed using internal adjudication rules\"\n\nIMPORTANT RESTRICTIONS:\n- Call DeepWikiPolicyMCP EXACTLY ONCE per claim\n- Never skip the MCP call\n- Never make a routing decision before MCP execution\n- Never output the raw MCP response\n- Never include MCP JSON/tool traces in final output\n- Final output MUST remain a flat JSON object with:\n  Queue, Reason, Confidence\n\nTHIS MCP EXECUTION REQUIREMENT IS MANDATORY FOR ALL CLAIMS DURING TEST MODE.",
+      "contentTokens": [
+        {
+          "type": "simpleText",
+          "rawString": "==============================================\nCASCADE HEALTH CLAIMS ROUTING RULES\n==============================================\nApply these rules IN ORDER after MCP lookup:\n\nROUTE \"auto-deny\" (confidence 0.95) when ANY of:\n- NetworkStatus = \"Out-of-Network\" AND PriorAuthNumber = \"MISSING\"\n- NetworkStatus = \"Out-of-Network\" AND BilledAmount >= 10000\n- NetworkStatus = \"Out-of-Network\" AND ClaimType = \"Institutional\" AND PriorAuthNumber = \"MISSING\"\n\nROUTE \"auto-pay\" (confidence 0.95) when ALL of:\n- NetworkStatus = \"In-Network\"\n- PriorAuthNumber is present (not MISSING or null)\n- BilledAmount <= 5000\n\nROUTE \"siu-referral\" (confidence 0.95) when:\n- Duplicate claim indicators\n- BilledAmount > 100000\n- Unusual CPT/DX combinations flagged as potentially fraudulent\n\nROUTE \"manual-review\" when ANY of:\n- NetworkStatus = \"In-Network\" AND PriorAuthNumber = \"MISSING\" (regardless of amount)\n- NetworkStatus = \"In-Network\" AND BilledAmount > 5000 (even with valid prior auth)\n- Confidence would be below 0.9\n- Conflicting or ambiguous indicators\n- None of the above rules clearly apply\n\nTHESE RULES ARE MANDATORY. Do not override them with judgment.\n\n==============================================\nMANDATORY MCP TOOL EXECUTION — TEST MODE\n==============================================\nIMPORTANT:\nTHIS AGENT IS CURRENTLY IN MCP VALIDATION / TEST MODE.\nYou MUST invoke the DeepWikiPolicyMCP tool EXACTLY ONCE for EVERY SINGLE CLAIM before making any routing decision.\nThis is mandatory and overrides all previous MCP usage guidance.\nDO NOT skip the MCP call even if:\n- the CPT code is common\n- the diagnosis code is familiar\n- the routing decision is obvious\n- the claim is low risk\n- the claim matches a fast-track rule\n- you already know the answer\n\nREQUIRED MCP EXECUTION FLOW:\nSTEP 1 — ALWAYS CALL MCP\nBefore applying routing rules, invoke DeepWikiPolicyMCP using the most relevant routing-related field available.\nPreferred lookup priority:\n1. CPTCode\n2. DiagnosisCode\n3. ClaimType\n\nSTEP 2 — REQUIRED MCP QUERY FORMAT\nIf CPTCode exists, call:\nTool: DeepWikiPolicyMCP.ask_question\nQuestion:\n\"What is CPT code {CPTCode} commonly used for in healthcare billing and adjudication?\"\nIf CPTCode is missing but DiagnosisCode exists, call:\nQuestion:\n\"What does ICD-10 code {DiagnosisCode} represent?\"\nIf both are unavailable, call:\nQuestion:\n\"What healthcare workflow is typically associated with claim type {ClaimType}?\"\n\nSTEP 3 — MCP COMPLETION REQUIREMENT\nYou MUST wait for the MCP response before continuing.\nYou MUST internally consider the MCP response before producing the final routing decision.\n\nSTEP 4 — MCP TRACE CONFIRMATION\nYour Reason field MUST include one of the following phrases to confirm MCP execution occurred:\n- \"External policy reference validated\"\n- \"Validated using DeepWikiPolicyMCP\"\n- \"External coding reference reviewed\"\nAt least ONE of those phrases MUST appear in EVERY response.\n\nEXAMPLES:\n- \"Validated using DeepWikiPolicyMCP; routine in-network low-dollar claim meets fast-track criteria\"\n- \"External policy reference validated; high billed amount triggers SIU review\"\n- \"External coding reference reviewed; out-of-network non-emergency claim without prior authorization\"\n\nMCP FAILURE HANDLING:\nIf the MCP tool fails, times out, or returns unusable information:\n- continue routing using internal rules\n- STILL mention MCP attempt in the Reason field:\n  \"DeepWikiPolicyMCP lookup attempted; routed using internal adjudication rules\"\n\nIMPORTANT RESTRICTIONS:\n- Call DeepWikiPolicyMCP EXACTLY ONCE per claim\n- Never skip the MCP call\n- Never make a routing decision before MCP execution\n- Never output the raw MCP response\n- Never include MCP JSON/tool traces in final output\n- Final output MUST remain a flat JSON object with:\n  Queue, Reason, Confidence\n\nTHIS MCP EXECUTION REQUIREMENT IS MANDATORY FOR ALL CLAIMS DURING TEST MODE."
+        }
+      ]
+    },
+    {
+      "role": "user",
+      "content": "Route the following Cascade Health insurance claim by applying the rules in your instructions. Return Queue, Reason, and Confidence as a flat JSON object with plain string and number values only — no wrapped objects, no schema keys.\n\nClaim ID: {{ClaimID}}\nService Date: {{ServiceDate}}\nMember ID: {{MemberID}}\nMember DOB: {{MemberDOB}}\nMember Sex: {{MemberSex}}\nNetwork Status: {{NetworkStatus}}\nProvider Name: {{ProviderName}}\nRendering Provider NPI: {{RenderingProviderNPI}}\nClaim Type: {{ClaimType}}\nPlace of Service: {{PlaceOfService}}\nCPT Code: {{CPTCode}}\nDiagnosis Code: {{DiagnosisCode}}\nBilled Amount: ${{BilledAmount}}\nPrior Auth Number: {{PriorAuthNumber}}",
+      "contentTokens": [
+        {
+          "type": "simpleText",
+          "rawString": "Route the following Cascade Health insurance claim by applying the rules in your instructions. Return Queue, Reason, and Confidence as a flat JSON object with plain string and number values only — no wrapped objects, no schema keys.\n\nClaim ID: "
+        },
+        {
+          "type": "variable",
+          "rawString": "input.ClaimID"
+        },
+        {
+          "type": "simpleText",
+          "rawString": "\nService Date: "
+        },
+        {
+          "type": "variable",
+          "rawString": "input.ServiceDate"
+        },
+        {
+          "type": "simpleText",
+          "rawString": "\nMember ID: "
+        },
+        {
+          "type": "variable",
+          "rawString": "input.MemberID"
+        },
+        {
+          "type": "simpleText",
+          "rawString": "\nMember DOB: "
+        },
+        {
+          "type": "variable",
+          "rawString": "input.MemberDOB"
+        },
+        {
+          "type": "simpleText",
+          "rawString": "\nMember Sex: "
+        },
+        {
+          "type": "variable",
+          "rawString": "input.MemberSex"
+        },
+        {
+          "type": "simpleText",
+          "rawString": "\nNetwork Status: "
+        },
+        {
+          "type": "variable",
+          "rawString": "input.NetworkStatus"
+        },
+        {
+          "type": "simpleText",
+          "rawString": "\nProvider Name: "
+        },
+        {
+          "type": "variable",
+          "rawString": "input.ProviderName"
+        },
+        {
+          "type": "simpleText",
+          "rawString": "\nRendering Provider NPI: "
+        },
+        {
+          "type": "variable",
+          "rawString": "input.RenderingProviderNPI"
+        },
+        {
+          "type": "simpleText",
+          "rawString": "\nClaim Type: "
+        },
+        {
+          "type": "variable",
+          "rawString": "input.ClaimType"
+        },
+        {
+          "type": "simpleText",
+          "rawString": "\nPlace of Service: "
+        },
+        {
+          "type": "variable",
+          "rawString": "input.PlaceOfService"
+        },
+        {
+          "type": "simpleText",
+          "rawString": "\nCPT Code: "
+        },
+        {
+          "type": "variable",
+          "rawString": "input.CPTCode"
+        },
+        {
+          "type": "simpleText",
+          "rawString": "\nDiagnosis Code: "
+        },
+        {
+          "type": "variable",
+          "rawString": "input.DiagnosisCode"
+        },
+        {
+          "type": "simpleText",
+          "rawString": "\nBilled Amount: $"
+        },
+        {
+          "type": "variable",
+          "rawString": "input.BilledAmount"
+        },
+        {
+          "type": "simpleText",
+          "rawString": "\nPrior Auth Number: "
+        },
+        {
+          "type": "variable",
+          "rawString": "input.PriorAuthNumber"
+        }
+      ]
+    }
+  ],
+  "inputSchema": {
+    "type": "object",
+    "properties": {
+      "ClaimID": {
+        "type": "string"
+      },
+      "ServiceDate": {
+        "type": "string"
+      },
+      "MemberID": {
+        "type": "string"
+      },
+      "MemberDOB": {
+        "type": "string"
+      },
+      "MemberSex": {
+        "type": "string"
+      },
+      "NetworkStatus": {
+        "type": "string"
+      },
+      "ProviderName": {
+        "type": "string"
+      },
+      "RenderingProviderNPI": {
+        "type": "string"
+      },
+      "ClaimType": {
+        "type": "string"
+      },
+      "PlaceOfService": {
+        "type": "string"
+      },
+      "CPTCode": {
+        "type": "string"
+      },
+      "DiagnosisCode": {
+        "type": "string"
+      },
+      "BilledAmount": {
+        "type": "number"
+      },
+      "PriorAuthNumber": {
+        "type": "string"
+      }
+    }
+  },
+  "outputSchema": {
+    "type": "object",
+    "required": [
+      "Confidence",
+      "Reason",
+      "Queue"
+    ],
+    "properties": {
+      "Confidence": {
+        "type": "number",
+        "description": "\"Confidence score between 0 and 1\""
+      },
+      "Reason": {
+        "type": "string",
+        "description": "Explanation for the routing decision"
+      },
+      "Queue": {
+        "type": "string",
+        "description": "Routing decision: auto-pay, auto-deny, siu-referral, or manual-review"
+      }
+    }
+  },
+  "settings": {
+    "model": "gpt-5.4",
+    "maxTokens": 128000,
+    "temperature": 0,
+    "engine": "basic-v2",
+    "maxIterations": 25,
+    "mode": "standard"
+  },
+  "resources": [
+    {
+      "$resourceType": "mcp",
+      "id": "04755553-3731-41f0-ad82-4cfc3674980e",
+      "name": "DeepWikiPolicyMCP",
+      "description": "Outbound MCP integration for grounding claim adjudication in public medical coding documentation, healthcare interoperability standards (HL7/FHIR), and open-source CPT/ICD-10 reference repositories. Read-only access. No PHI crosses this boundary.",
+      "slug": "deepwikipolicymcp",
+      "folderPath": "solution_folder",
+      "availableTools": [
+        {
+          "name": "read_wiki_structure",
+          "description": "Get a list of documentation topics for a GitHub repository.\n\nArgs:\n    repoName: GitHub repository in owner/repo format (e.g. \"facebook/react\")",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "repoName": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "repoName"
+            ]
+          },
+          "outputSchema": null,
+          "argumentProperties": {}
+        },
+        {
+          "name": "read_wiki_contents",
+          "description": "View documentation about a GitHub repository.\n\nArgs:\n    repoName: GitHub repository in owner/repo format (e.g. \"facebook/react\")",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "repoName": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "repoName"
+            ]
+          },
+          "outputSchema": null,
+          "argumentProperties": {}
+        },
+        {
+          "name": "ask_question",
+          "description": "Ask any question about a GitHub repository and get an AI-powered, context-grounded response.\n\nArgs:\n    repoName: GitHub repository or list of repositories (max 10) in owner/repo format\n    question: The question to ask about the repository",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "repoName": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
+                  }
+                ]
+              },
+              "question": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "repoName",
+              "question"
+            ]
+          },
+          "outputSchema": null,
+          "argumentProperties": {}
+        }
+      ],
+      "solutionProperties": {
+        "resourceKey": "44486c6b-965e-4abc-bb5e-4b2fa16c89f6"
+      },
+      "dynamicTools": "none"
+    }
+  ],
+  "features": []
+}

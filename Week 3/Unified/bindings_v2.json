@@ -1,0 +1,466 @@
+{
+  "version": "2.0",
+  "resources": [
+    {
+      "resource": "EventTrigger",
+      "key": "b60356ea-190c-455f-974a-56cde0f65394",
+      "id": "EventTriggerb60356ea-190c-455f-974a-56cde0f65394",
+      "value": {
+        "ConnectionId": {
+          "defaultValue": "b60356ea-190c-455f-974a-56cde0f65394",
+          "isExpression": false
+        },
+        "EntryPointUniqueId": {
+          "defaultValue": "1bc6f026-3083-4e0e-ab9f-a87bdb8ee79d",
+          "isExpression": false
+        }
+      },
+      "metadata": {
+        "UseConnectionService": "true",
+        "Connector": "uipath-google-drive",
+        "ActivityName": "Document Uploaded",
+        "BindingsVersion": "2.2",
+        "ObjectName": "File",
+        "Operation": "FILE_CREATED",
+        "FilterExpression": "(ParentID == '1str1EjPPljhN1aGd-BqSXivgOQ0_yaCm')"
+      }
+    },
+    {
+      "resource": "Property",
+      "key": "FILE_CREATED",
+      "value": {
+        "ParentDriveID": {
+          "defaultValue": "0APMtVLxjNdIyUk9PVA",
+          "isExpression": false
+        }
+      },
+      "metadata": {
+        "TriggerCreateParameters": "ParentDriveID",
+        "DebugQueryParameters": "ParentDriveID",
+        "BindingsVersion": "2.2",
+        "ObjectName": "File",
+        "ActivityName": "Document Uploaded",
+        "ParentResourceKey": "EventTrigger.b60356ea-190c-455f-974a-56cde0f65394"
+      },
+      "id": "Property_Event_FileUploaded"
+    },
+    {
+      "resource": "Connection",
+      "key": "97c48cba-eddc-486a-bd1e-642b2040a2eb",
+      "id": "Connection97c48cba-eddc-486a-bd1e-642b2040a2eb",
+      "value": {
+        "ConnectionId": {
+          "defaultValue": "97c48cba-eddc-486a-bd1e-642b2040a2eb",
+          "isExpression": false,
+          "displayName": "uipath-uipath-dataservice connection"
+        }
+      },
+      "metadata": {
+        "ActivityName": "Write DecisionEvent (Audit Trail)",
+        "BindingsVersion": "2.2",
+        "DisplayLabel": "uipath-uipath-dataservice connection",
+        "UseConnectionService": "true",
+        "Connector": "uipath-uipath-dataservice"
+      }
+    },
+    {
+      "resource": "process",
+      "key": "Claims_RPA_Workflow",
+      "id": "processClaims_RPA_Workflow",
+      "value": {
+        "folderPath": {
+          "isExpression": false,
+          "displayName": "Folder path"
+        },
+        "name": {
+          "defaultValue": "Claims_RPA_Workflow",
+          "isExpression": false,
+          "displayName": "Process name"
+        }
+      },
+      "metadata": {
+        "ActivityName": "Extract Claim Details",
+        "BindingsVersion": "2.2",
+        "DisplayLabel": "name",
+        "SolutionsSupport": "true"
+      }
+    },
+    {
+      "resource": "process",
+      "key": "RPA Workflow",
+      "id": "processRPA Workflow",
+      "value": {
+        "folderPath": {
+          "isExpression": false,
+          "displayName": "Folder path"
+        },
+        "name": {
+          "defaultValue": "RPA Workflow",
+          "isExpression": false,
+          "displayName": "Process name"
+        }
+      },
+      "metadata": {
+        "ActivityName": "Extract Loan Details",
+        "BindingsVersion": "2.2",
+        "DisplayLabel": "name",
+        "SolutionsSupport": "true"
+      }
+    },
+    {
+      "resource": "process",
+      "key": "ClaimsLoanAgent",
+      "id": "processClaimsLoanAgent",
+      "value": {
+        "folderPath": {
+          "isExpression": false,
+          "displayName": "Folder path"
+        },
+        "name": {
+          "defaultValue": "ClaimsAgent",
+          "isExpression": false,
+          "displayName": "Process name"
+        }
+      },
+      "metadata": {
+        "ActivityName": "Intake — Claims Agent",
+        "BindingsVersion": "2.2",
+        "DisplayLabel": "name",
+        "SolutionsSupport": "true",
+        "subType": "Agent"
+      }
+    },
+    {
+      "resource": "process",
+      "key": "LoanAgent",
+      "id": "processLoanAgent",
+      "value": {
+        "folderPath": {
+          "isExpression": false,
+          "displayName": "Folder path"
+        },
+        "name": {
+          "defaultValue": "LoanAgent",
+          "isExpression": false,
+          "displayName": "Process name"
+        }
+      },
+      "metadata": {
+        "ActivityName": "Intake — Loan Agent",
+        "BindingsVersion": "2.2",
+        "DisplayLabel": "name",
+        "SolutionsSupport": "true",
+        "subType": "Agent"
+      }
+    },
+    {
+      "resource": "process",
+      "key": "IntakeRouterAgent",
+      "id": "processIntakeRouterAgent",
+      "value": {
+        "folderPath": {
+          "isExpression": false,
+          "displayName": "Folder path"
+        },
+        "name": {
+          "defaultValue": "IntakeRouterAgent",
+          "isExpression": false,
+          "displayName": "Process name"
+        }
+      },
+      "metadata": {
+        "ActivityName": "Intake Router Agent",
+        "BindingsVersion": "2.2",
+        "DisplayLabel": "name",
+        "SolutionsSupport": "true",
+        "subType": "Agent"
+      }
+    },
+    {
+      "resource": "process",
+      "key": "RiskScoringAgent",
+      "id": "processRiskScoringAgent",
+      "value": {
+        "folderPath": {
+          "isExpression": false,
+          "displayName": "Folder path"
+        },
+        "name": {
+          "defaultValue": "RiskScoringAgent",
+          "isExpression": false,
+          "displayName": "Process name"
+        }
+      },
+      "metadata": {
+        "ActivityName": "Risk Scoring Agent",
+        "BindingsVersion": "2.2",
+        "DisplayLabel": "name",
+        "SolutionsSupport": "true",
+        "subType": "Agent"
+      }
+    },
+    {
+      "resource": "process",
+      "key": "ComplianceCheckAgent",
+      "id": "processComplianceCheckAgent",
+      "value": {
+        "folderPath": {
+          "isExpression": false,
+          "displayName": "Folder path"
+        },
+        "name": {
+          "defaultValue": "ComplianceCheckAgent",
+          "isExpression": false,
+          "displayName": "Process name"
+        }
+      },
+      "metadata": {
+        "ActivityName": "Compliance Check Agent",
+        "BindingsVersion": "2.2",
+        "DisplayLabel": "name",
+        "SolutionsSupport": "true",
+        "subType": "Agent"
+      }
+    },
+    {
+      "resource": "process",
+      "key": "CustomerCommunicationAgent",
+      "id": "processCustomerCommunicationAgent",
+      "value": {
+        "folderPath": {
+          "isExpression": false,
+          "displayName": "Folder path"
+        },
+        "name": {
+          "defaultValue": "CustomerCommunicationAgent",
+          "isExpression": false,
+          "displayName": "Process name"
+        }
+      },
+      "metadata": {
+        "ActivityName": "Customer Communication Agent",
+        "BindingsVersion": "2.2",
+        "DisplayLabel": "name",
+        "SolutionsSupport": "true",
+        "subType": "Agent"
+      }
+    },
+    {
+      "resource": "app",
+      "key": "MeridianReviewApp",
+      "id": "appMeridianReviewApp",
+      "value": {
+        "folderPath": {
+          "isExpression": false,
+          "displayName": "Folder path"
+        },
+        "name": {
+          "defaultValue": "MeridianReviewApp",
+          "isExpression": false,
+          "displayName": "App name"
+        }
+      },
+      "metadata": {
+        "ActivityName": "Human Review — Action Center",
+        "BindingsVersion": "2.2",
+        "DisplayLabel": "name",
+        "SolutionsSupport": "true"
+      }
+    },
+    {
+      "resource": "queue",
+      "key": "CascadeClaims_AutoPay",
+      "id": "queueCascadeClaims_AutoPay",
+      "value": {
+        "folderPath": {
+          "isExpression": false,
+          "displayName": "Folder path"
+        },
+        "name": {
+          "defaultValue": "CascadeClaims_AutoPay",
+          "isExpression": false,
+          "displayName": "Queue"
+        }
+      },
+      "metadata": {
+        "ActivityName": "Queue: CascadeClaims_AutoPay",
+        "BindingsVersion": "2.2",
+        "DisplayLabel": "name",
+        "SolutionsSupport": "true"
+      }
+    },
+    {
+      "resource": "queue",
+      "key": "LoanApplications_AutoApprove",
+      "id": "queueLoanApplications_AutoApprove",
+      "value": {
+        "folderPath": {
+          "isExpression": false,
+          "displayName": "Folder path"
+        },
+        "name": {
+          "defaultValue": "LoanApplications_AutoApprove",
+          "isExpression": false,
+          "displayName": "Queue"
+        }
+      },
+      "metadata": {
+        "ActivityName": "Queue: LoanApplications_AutoApprove",
+        "BindingsVersion": "2.2",
+        "DisplayLabel": "name",
+        "SolutionsSupport": "true"
+      }
+    },
+    {
+      "resource": "queue",
+      "key": "CascadeClaims_AutoDeny",
+      "id": "queueCascadeClaims_AutoDeny",
+      "value": {
+        "folderPath": {
+          "isExpression": false,
+          "displayName": "Folder path"
+        },
+        "name": {
+          "defaultValue": "CascadeClaims_AutoDeny",
+          "isExpression": false,
+          "displayName": "Queue"
+        }
+      },
+      "metadata": {
+        "ActivityName": "Queue: CascadeClaims_AutoDeny",
+        "BindingsVersion": "2.2",
+        "DisplayLabel": "name",
+        "SolutionsSupport": "true"
+      }
+    },
+    {
+      "resource": "queue",
+      "key": "LoanApplications_Reject",
+      "id": "queueLoanApplications_Reject",
+      "value": {
+        "folderPath": {
+          "isExpression": false,
+          "displayName": "Folder path"
+        },
+        "name": {
+          "defaultValue": "LoanApplications_Reject",
+          "isExpression": false,
+          "displayName": "Queue"
+        }
+      },
+      "metadata": {
+        "ActivityName": "Queue: LoanApplications_Reject",
+        "BindingsVersion": "2.2",
+        "DisplayLabel": "name",
+        "SolutionsSupport": "true"
+      }
+    },
+    {
+      "resource": "queue",
+      "key": "CascadeClaims_SIUReferral",
+      "id": "queueCascadeClaims_SIUReferral",
+      "value": {
+        "folderPath": {
+          "isExpression": false,
+          "displayName": "Folder path"
+        },
+        "name": {
+          "defaultValue": "CascadeClaims_SIUReferral",
+          "isExpression": false,
+          "displayName": "Queue"
+        }
+      },
+      "metadata": {
+        "ActivityName": "Queue: CascadeClaims_SIUReferral",
+        "BindingsVersion": "2.2",
+        "DisplayLabel": "name",
+        "SolutionsSupport": "true"
+      }
+    },
+    {
+      "resource": "queue",
+      "key": "LoanApplications_HighValueReview",
+      "id": "queueLoanApplications_HighValueReview",
+      "value": {
+        "folderPath": {
+          "isExpression": false,
+          "displayName": "Folder path"
+        },
+        "name": {
+          "defaultValue": "LoanApplications_HighValueReview",
+          "isExpression": false,
+          "displayName": "Queue"
+        }
+      },
+      "metadata": {
+        "ActivityName": "Queue: LoanApplications_HighValueReview",
+        "BindingsVersion": "2.2",
+        "DisplayLabel": "name",
+        "SolutionsSupport": "true"
+      }
+    },
+    {
+      "resource": "queue",
+      "key": "CascadeClaims_ManualReview",
+      "id": "queueCascadeClaims_ManualReview",
+      "value": {
+        "folderPath": {
+          "isExpression": false,
+          "displayName": "Folder path"
+        },
+        "name": {
+          "defaultValue": "CascadeClaims_ManualReview",
+          "isExpression": false,
+          "displayName": "Queue"
+        }
+      },
+      "metadata": {
+        "ActivityName": "Queue: CascadeClaims_ManualReview",
+        "BindingsVersion": "2.2",
+        "DisplayLabel": "name",
+        "SolutionsSupport": "true"
+      }
+    },
+    {
+      "resource": "queue",
+      "key": "LoanApplications_ManualReview",
+      "id": "queueLoanApplications_ManualReview",
+      "value": {
+        "folderPath": {
+          "isExpression": false,
+          "displayName": "Folder path"
+        },
+        "name": {
+          "defaultValue": "LoanApplications_ManualReview",
+          "isExpression": false,
+          "displayName": "Queue"
+        }
+      },
+      "metadata": {
+        "ActivityName": "Queue: LoanApplications_ManualReview",
+        "BindingsVersion": "2.2",
+        "DisplayLabel": "name",
+        "SolutionsSupport": "true"
+      }
+    },
+    {
+      "resource": "Connection",
+      "key": "b60356ea-190c-455f-974a-56cde0f65394",
+      "id": "Connectionb60356ea-190c-455f-974a-56cde0f65394",
+      "value": {
+        "ConnectionId": {
+          "defaultValue": "b60356ea-190c-455f-974a-56cde0f65394",
+          "isExpression": false,
+          "displayName": "uipath-google-drive connection"
+        }
+      },
+      "metadata": {
+        "ActivityName": "Document Uploaded",
+        "BindingsVersion": "2.2",
+        "DisplayLabel": "uipath-google-drive connection",
+        "UseConnectionService": "true",
+        "Connector": "uipath-google-drive"
+      }
+    }
+  ]
+}

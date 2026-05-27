@@ -1,0 +1,26 @@
+{
+  "docVersion": "1.0.0",
+  "resource": {
+    "name": "ComplianceCheckAgent",
+    "kind": "package",
+    "apiVersion": "orchestrator.uipath.com/v1",
+    "projectKey": "b0daaaa9-f11c-4896-9f14-459e63bb2c9e",
+    "isOverridable": true,
+    "dependencies": [],
+    "runtimeDependencies": [],
+    "files": [],
+    "folders": [
+      {
+        "fullyQualifiedName": "solution_folder"
+      }
+    ],
+    "spec": {
+      "fileName": null,
+      "fileReference": null,
+      "name": "ComplianceCheckAgent",
+      "description": null
+    },
+    "locks": [],
+    "key": "0497f317-07d1-42a3-8ed8-4a6ffe4f9d33"
+  }
+}

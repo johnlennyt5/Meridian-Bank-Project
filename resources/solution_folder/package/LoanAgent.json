@@ -1,0 +1,26 @@
+{
+  "docVersion": "1.0.0",
+  "resource": {
+    "name": "LoanAgent",
+    "kind": "package",
+    "apiVersion": "orchestrator.uipath.com/v1",
+    "projectKey": "cebd260c-5b39-4acf-808f-cc35aea020ac",
+    "isOverridable": true,
+    "dependencies": [],
+    "runtimeDependencies": [],
+    "files": [],
+    "folders": [
+      {
+        "fullyQualifiedName": "solution_folder"
+      }
+    ],
+    "spec": {
+      "fileName": null,
+      "fileReference": null,
+      "name": "LoanAgent",
+      "description": null
+    },
+    "locks": [],
+    "key": "65e0a60d-7c15-468f-affb-345ab4b7c3a5"
+  }
+}
